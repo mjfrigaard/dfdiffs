@@ -224,7 +224,6 @@ stackcallr::call_tree_dir("../R", root = "create_comparison_report", max_depth =
     ├─create_modified_data
     ├─create_empty_tbl
     ├─compare_columns
-    ├─class_diffs
     └─compare_summary
 
 ### Running `create_comparison_report()`

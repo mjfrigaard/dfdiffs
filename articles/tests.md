@@ -126,8 +126,7 @@ stackcallr::call_tree_dir("../R", root = "mod_compare_server", max_depth = 2)
     │ ├─select_cols
     │ ├─diff_values_by_key
     │ ├─rename_join_col
-    │ ├─create_new_column
-    │ └─class_diffs
+    │ └─create_new_column
     ├─select_cols
     ├─changed_react_theme
     ├─left_join_base
@@ -137,7 +136,6 @@ stackcallr::call_tree_dir("../R", root = "mod_compare_server", max_depth = 2)
       ├─create_modified_data
       ├─create_empty_tbl
       ├─compare_columns
-      ├─class_diffs
       └─compare_summary
 
 The download-handler tests for
