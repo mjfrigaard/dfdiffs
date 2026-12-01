@@ -259,16 +259,12 @@ The source above is for display only (`eval=FALSE`). The examples below call the
 
 The call tree below was generated from the package source with [stackcallr](https://github.com/mjfrigaard/stackcallr) (`pak::pak("mjfrigaard/stackcallr")`). Only functions defined in `dfdiffs` are shown.
 
-```{r call-tree-create_new_data, eval=FALSE}
-stackcallr::call_tree_dir("R", root = "create_new_data")
-```
-
-```
-█─create_new_data
-├─anti_join_base
-├─select_cols
-├─rename_join_col
-└─create_new_column
+```{r}
+#| label: call-tree-create_new_data
+#| eval: !expr requireNamespace("stackcallr", quietly = TRUE)
+#| collapse: false
+#| comment: ""
+stackcallr::call_tree_dir("../R", root = "create_new_data")
 ```
 
 ## Worked examples

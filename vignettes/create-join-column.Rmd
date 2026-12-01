@@ -40,18 +40,12 @@ create_join_column(df, by_colums, new_by_column_name)
 
 `create_join_column()` calls one other `dfdiffs` function, `select_cols()`, to pull out the columns being combined before pasting them together. Inside the Shiny app, the select module (`mod_select_server()`) calls `create_join_column()` to build the `join_column` from the columns chosen in the *Select Join Columns* panel. The call tree below was generated from the package source with [stackcallr](https://github.com/mjfrigaard/stackcallr) (`pak::pak("mjfrigaard/stackcallr")`). Only functions defined in `dfdiffs` are shown.
 
-```{r call-tree-mod_select_server, eval=FALSE}
-stackcallr::call_tree_dir("R", root = "mod_select_server")
-```
-
-```
-█─mod_select_server
-├─select_cols
-├─base_react_theme
-├─comp_react_theme
-├─info_react_theme
-└─█─create_join_column
-  └─select_cols
+```{r}
+#| label: call-tree-mod_select_server
+#| eval: !expr requireNamespace("stackcallr", quietly = TRUE)
+#| collapse: false
+#| comment: ""
+stackcallr::call_tree_dir("../R", root = "mod_select_server")
 ```
 
 ## Test data

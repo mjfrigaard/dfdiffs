@@ -68,28 +68,20 @@ Each Shiny module test targets a module's server function, but those server func
 
 The trees were generated from the package source with [stackcallr](https://github.com/mjfrigaard/stackcallr) (`pak::pak("mjfrigaard/stackcallr")`). Only functions defined in `dfdiffs` are shown.
 
-```{r call-tree-tests, eval=FALSE}
-library(stackcallr)
-call_tree_dir("R", root = "mod_upload_server")
-call_tree_dir("R", root = "mod_select_server")
+```{r}
+#| label: call-tree-mod_upload_server
+#| eval: !expr requireNamespace("stackcallr", quietly = TRUE)
+#| collapse: false
+#| comment: ""
+stackcallr::call_tree_dir("../R", root = "mod_upload_server")
 ```
 
-```
-█─mod_upload_server
-├─█─upload_data
-│ └─load_flat_file
-├─base_react_theme
-└─comp_react_theme
-```
-
-```
-█─mod_select_server
-├─select_cols
-├─base_react_theme
-├─comp_react_theme
-├─info_react_theme
-└─█─create_join_column
-  └─select_cols
+```{r}
+#| label: call-tree-mod_select_server
+#| eval: !expr requireNamespace("stackcallr", quietly = TRUE)
+#| collapse: false
+#| comment: ""
+stackcallr::call_tree_dir("../R", root = "mod_select_server")
 ```
 
 The full tree for `mod_compare_server()` is long, so `max_depth = 2` stops it two levels below the module:

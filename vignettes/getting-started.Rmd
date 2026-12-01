@@ -64,43 +64,32 @@ library(gtsummary)
 
 The four comparison functions are built from a few small helpers, and the same functions power the package's Shiny app. I generated the call trees in this section from the package source with [stackcallr](https://github.com/mjfrigaard/stackcallr) (`pak::pak("mjfrigaard/stackcallr")`), and they only show functions defined in `dfdiffs`.
 
-```{r call-tree-getting-started, eval=FALSE}
-library(stackcallr)
-call_tree_dir("R", root = "create_new_data")
-call_tree_dir("R", root = "create_deleted_data")
-call_tree_dir("R", root = "create_changed_data")
-call_tree_dir("R", root = "create_modified_data")
-```
-
 `create_new_data()` and `create_deleted_data()` answer the first two questions (new rows and deleted rows), and both rely on the same four helpers: `anti_join_base()`, `select_cols()`, `rename_join_col()`, and `create_new_column()`. These helpers are written in base R, so no external comparison package is involved:
 
-```
-█─create_new_data
-├─anti_join_base
-├─select_cols
-├─rename_join_col
-└─create_new_column
+```{r}
+#| label: call-tree-create_new_data
+#| eval: !expr requireNamespace("stackcallr", quietly = TRUE)
+#| collapse: false
+#| comment: ""
+stackcallr::call_tree_dir("../R", root = "create_new_data")
 ```
 
-```
-█─create_deleted_data
-├─anti_join_base
-├─select_cols
-├─rename_join_col
-└─create_new_column
+```{r}
+#| label: call-tree-create_deleted_data
+#| eval: !expr requireNamespace("stackcallr", quietly = TRUE)
+#| collapse: false
+#| comment: ""
+stackcallr::call_tree_dir("../R", root = "create_deleted_data")
 ```
 
 `create_changed_data()` and `create_modified_data()` answer the third question (changed values), and both build on `diff_values_by_key()`. `diff_values_by_key()` compares matched rows column by column with `compare_values()`, which is tolerance-aware for numeric and date-time values and label-aware for factors. Any class mismatches are recorded with `class_diffs()`. The call tree for `create_changed_data()` is shown below:
 
-```
-█─create_changed_data
-├─select_cols
-├─█─diff_values_by_key
-│ ├─compare_values
-│ └─class_diffs
-├─rename_join_col
-├─create_new_column
-└─class_diffs
+```{r}
+#| label: call-tree-create_changed_data
+#| eval: !expr requireNamespace("stackcallr", quietly = TRUE)
+#| collapse: false
+#| comment: ""
+stackcallr::call_tree_dir("../R", root = "create_changed_data")
 ```
 
 The Shiny app (`launch_app()`) wires these functions together with three modules (upload, select, and compare), and each module has a UI function and a server function. `app_ui()` and `app_server()` assemble the modules. Setting `modules_only = TRUE` shows only this structure:

@@ -99,16 +99,12 @@ create_deleted_data <- function(compare, base, by = NULL, by_col = NULL, cols = 
 
 `create_deleted_data()` relies on the same four helpers as `create_new_data()`: `anti_join_base()`, `select_cols()`, `rename_join_col()` (which renames the join column), and `create_new_column()` (which builds the join column from the `by` columns, as shown in the [create-new-data](create-new-data.html#create_new_column) vignette). The call tree below was generated from the package source with [stackcallr](https://github.com/mjfrigaard/stackcallr) (`pak::pak("mjfrigaard/stackcallr")`). Only functions defined in `dfdiffs` are shown.
 
-```{r call-tree-create_deleted_data, eval=FALSE}
-stackcallr::call_tree_dir("R", root = "create_deleted_data")
-```
-
-```
-█─create_deleted_data
-├─anti_join_base
-├─select_cols
-├─rename_join_col
-└─create_new_column
+```{r}
+#| label: call-tree-create_deleted_data
+#| eval: !expr requireNamespace("stackcallr", quietly = TRUE)
+#| collapse: false
+#| comment: ""
+stackcallr::call_tree_dir("../R", root = "create_deleted_data")
 ```
 
 ## Worked examples

@@ -106,19 +106,12 @@ The difference is what the function does with matched rows. `create_new_data()` 
 
 `create_changed_data()` is built on `diff_values_by_key()`, a base R engine that uses `compare_values()` to compare matched rows column by column. It also uses the same `rename_join_col()` and `create_new_column()` helpers as the other comparison functions. The call tree below was generated from the package source with [stackcallr](https://github.com/mjfrigaard/stackcallr) (`pak::pak("mjfrigaard/stackcallr")`). Only functions defined in `dfdiffs` are shown.
 
-```{r call-tree-create_changed_data, eval=FALSE}
-stackcallr::call_tree_dir("R", root = "create_changed_data")
-```
-
-```
-█─create_changed_data
-├─select_cols
-├─█─diff_values_by_key
-│ ├─compare_values
-│ └─class_diffs
-├─rename_join_col
-├─create_new_column
-└─class_diffs
+```{r}
+#| label: call-tree-create_changed_data
+#| eval: !expr requireNamespace("stackcallr", quietly = TRUE)
+#| collapse: false
+#| comment: ""
+stackcallr::call_tree_dir("../R", root = "create_changed_data")
 ```
 
 ## Worked examples
@@ -258,19 +251,12 @@ knitr::kable(modified$diffs, caption = "modified$diffs") |>
 
 `create_modified_data()` is built on the same `diff_values_by_key()` engine as `create_changed_data()`. The call tree below was generated with [stackcallr](https://github.com/mjfrigaard/stackcallr) (`pak::pak("mjfrigaard/stackcallr")`). Only functions defined in `dfdiffs` are shown.
 
-```{r call-tree-create_modified_data, eval=FALSE}
-stackcallr::call_tree_dir("R", root = "create_modified_data")
-```
-
-```
-█─create_modified_data
-├─select_cols
-├─█─diff_values_by_key
-│ ├─compare_values
-│ └─class_diffs
-├─rename_join_col
-├─create_new_column
-└─class_diffs
+```{r}
+#| label: call-tree-create_modified_data
+#| eval: !expr requireNamespace("stackcallr", quietly = TRUE)
+#| collapse: false
+#| comment: ""
+stackcallr::call_tree_dir("../R", root = "create_modified_data")
 ```
 
 ## Worked examples
