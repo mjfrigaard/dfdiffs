@@ -150,7 +150,7 @@ generated from the package source with
 
 ``` r
 
-stackcallr::call_tree_dir("R", root = "create_changed_data")
+stackcallr::call_tree_dir("../R", root = "create_changed_data")
 ```
 
     █─create_changed_data
@@ -159,8 +159,7 @@ stackcallr::call_tree_dir("R", root = "create_changed_data")
     │ ├─compare_values
     │ └─class_diffs
     ├─rename_join_col
-    ├─create_new_column
-    └─class_diffs
+    └─create_new_column
 
 ### Worked examples
 
@@ -354,7 +353,7 @@ The call tree below was generated with
 
 ``` r
 
-stackcallr::call_tree_dir("R", root = "create_modified_data")
+stackcallr::call_tree_dir("../R", root = "create_modified_data")
 ```
 
     █─create_modified_data
@@ -363,8 +362,7 @@ stackcallr::call_tree_dir("R", root = "create_modified_data")
     │ ├─compare_values
     │ └─class_diffs
     ├─rename_join_col
-    ├─create_new_column
-    └─class_diffs
+    └─create_new_column
 
 ### Worked examples
 

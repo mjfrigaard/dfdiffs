@@ -160,7 +160,7 @@ I generated the call tree below from the package source with <a href="https://gi
 (<code>pak::pak("mjfrigaard/stackcallr")</code>), and it only shows
 functions defined in <code>dfdiffs</code>.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"R"</span>, root <span class="op">=</span> <span class="st">"compare_data"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"compare_data"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>█─compare_data
 ├─█─create_new_data
 │ ├─anti_join_base
@@ -178,9 +178,7 @@ functions defined in <code>dfdiffs</code>.</p>
 │ │ ├─compare_values
 │ │ └─class_diffs
 │ ├─rename_join_col
-│ ├─create_new_column
-│ └─class_diffs
-├─class_diffs
+│ └─create_new_column
 └─compare_columns</code></pre>
 <p>The Shiny app’s compare module (<code><a href="../reference/mod_compare_server.html">mod_compare_server()</a></code>)
 orchestrates three comparison functions: <code><a href="../reference/create_new_data.html">create_new_data()</a></code>,

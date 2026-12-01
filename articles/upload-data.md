@@ -159,7 +159,7 @@ The call trees below were generated from the package source with
 
 ``` r
 
-stackcallr::call_tree_dir("R", root = "mod_upload_server")
+stackcallr::call_tree_dir("../R", root = "mod_upload_server")
 ```
 
     █─mod_upload_server
@@ -174,7 +174,7 @@ runs the module’s UI and server functions together in a standalone app:
 
 ``` r
 
-stackcallr::call_tree_dir("R", root = "launch_upload_demo")
+stackcallr::call_tree_dir("../R", root = "launch_upload_demo")
 ```
 
     █─launch_upload_demo

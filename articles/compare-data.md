@@ -91,7 +91,7 @@ defined in `dfdiffs`.
 
 ``` r
 
-stackcallr::call_tree_dir("R", root = "compare_data")
+stackcallr::call_tree_dir("../R", root = "compare_data")
 ```
 
     █─compare_data
@@ -111,9 +111,7 @@ stackcallr::call_tree_dir("R", root = "compare_data")
     │ │ ├─compare_values
     │ │ └─class_diffs
     │ ├─rename_join_col
-    │ ├─create_new_column
-    │ └─class_diffs
-    ├─class_diffs
+    │ └─create_new_column
     └─compare_columns
 
 The Shiny app’s compare module

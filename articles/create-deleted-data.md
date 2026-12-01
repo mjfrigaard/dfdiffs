@@ -148,7 +148,7 @@ with [stackcallr](https://github.com/mjfrigaard/stackcallr)
 
 ``` r
 
-stackcallr::call_tree_dir("R", root = "create_deleted_data")
+stackcallr::call_tree_dir("../R", root = "create_deleted_data")
 ```
 
     █─create_deleted_data

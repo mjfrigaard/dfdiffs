@@ -54,15 +54,6 @@ trees in this section from the package source with
 (`pak::pak("mjfrigaard/stackcallr")`), and they only show functions
 defined in `dfdiffs`.
 
-``` r
-
-library(stackcallr)
-call_tree_dir("R", root = "create_new_data")
-call_tree_dir("R", root = "create_deleted_data")
-call_tree_dir("R", root = "create_changed_data")
-call_tree_dir("R", root = "create_modified_data")
-```
-
 [`create_new_data()`](https://mjfrigaard.github.io/dfdiffs/reference/create_new_data.md)
 and
 [`create_deleted_data()`](https://mjfrigaard.github.io/dfdiffs/reference/create_deleted_data.md)
@@ -76,11 +67,21 @@ and
 These helpers are written in base R, so no external comparison package
 is involved:
 
+``` r
+
+stackcallr::call_tree_dir("../R", root = "create_new_data")
+```
+
     █─create_new_data
     ├─anti_join_base
     ├─select_cols
     ├─rename_join_col
     └─create_new_column
+
+``` r
+
+stackcallr::call_tree_dir("../R", root = "create_deleted_data")
+```
 
     █─create_deleted_data
     ├─anti_join_base
@@ -102,14 +103,18 @@ label-aware for factors. Any class mismatches are recorded with
 [`create_changed_data()`](https://mjfrigaard.github.io/dfdiffs/reference/create_changed_data.md)
 is shown below:
 
+``` r
+
+stackcallr::call_tree_dir("../R", root = "create_changed_data")
+```
+
     █─create_changed_data
     ├─select_cols
     ├─█─diff_values_by_key
     │ ├─compare_values
     │ └─class_diffs
     ├─rename_join_col
-    ├─create_new_column
-    └─class_diffs
+    └─create_new_column
 
 The Shiny app
 ([`launch_app()`](https://mjfrigaard.github.io/dfdiffs/reference/launch_app.md))

@@ -372,14 +372,14 @@ indirectly. For example, the compare module tests also run
 (<code>pak::pak("mjfrigaard/stackcallr")</code>). Only functions defined
 in <code>dfdiffs</code> are shown.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mjfrigaard.github.io/stackcallr/" class="external-link">stackcallr</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"R"</span>, root <span class="op">=</span> <span class="st">"mod_upload_server"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"R"</span>, root <span class="op">=</span> <span class="st">"mod_select_server"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"mod_upload_server"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>█─mod_upload_server
 ├─█─upload_data
 │ └─load_flat_file
 ├─base_react_theme
 └─comp_react_theme</code></pre>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"mod_select_server"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>█─mod_select_server
 ├─select_cols
 ├─base_react_theme
@@ -389,7 +389,7 @@ in <code>dfdiffs</code> are shown.</p>
   └─select_cols</code></pre>
 <p>The full tree for <code><a href="../reference/mod_compare_server.html">mod_compare_server()</a></code> is long, so
 <code>max_depth = 2</code> stops it two levels below the module:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"mod_compare_server"</span>, max_depth <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
 <pre><code>█─mod_compare_server
 ├─compare_columns

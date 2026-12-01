@@ -371,7 +371,7 @@ The call tree below was generated from the package source with
 
 ``` r
 
-stackcallr::call_tree_dir("R", root = "create_new_data")
+stackcallr::call_tree_dir("../R", root = "create_new_data")
 ```
 
     █─create_new_data

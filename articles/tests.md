@@ -78,9 +78,7 @@ The trees were generated from the package source with
 
 ``` r
 
-library(stackcallr)
-call_tree_dir("R", root = "mod_upload_server")
-call_tree_dir("R", root = "mod_select_server")
+stackcallr::call_tree_dir("../R", root = "mod_upload_server")
 ```
 
     █─mod_upload_server
@@ -88,6 +86,11 @@ call_tree_dir("R", root = "mod_select_server")
     │ └─load_flat_file
     ├─base_react_theme
     └─comp_react_theme
+
+``` r
+
+stackcallr::call_tree_dir("../R", root = "mod_select_server")
+```
 
     █─mod_select_server
     ├─select_cols

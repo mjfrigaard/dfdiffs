@@ -645,15 +645,14 @@ with <a href="https://github.com/mjfrigaard/stackcallr" class="external-link">st
 (<code>pak::pak("mjfrigaard/stackcallr")</code>). Only functions defined
 in <code>dfdiffs</code> are shown.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"R"</span>, root <span class="op">=</span> <span class="st">"create_changed_data"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"create_changed_data"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>█─create_changed_data
 ├─select_cols
 ├─█─diff_values_by_key
 │ ├─compare_values
 │ └─class_diffs
 ├─rename_join_col
-├─create_new_column
-└─class_diffs</code></pre>
+└─create_new_column</code></pre>
 </div>
 <div class="section level3">
 <h3 id="worked-examples">Worked examples<a class="anchor" aria-label="anchor" href="#worked-examples"></a>
@@ -2121,15 +2120,14 @@ with <a href="https://github.com/mjfrigaard/stackcallr" class="external-link">st
 (<code>pak::pak("mjfrigaard/stackcallr")</code>). Only functions defined
 in <code>dfdiffs</code> are shown.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"R"</span>, root <span class="op">=</span> <span class="st">"create_modified_data"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"create_modified_data"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>█─create_modified_data
 ├─select_cols
 ├─█─diff_values_by_key
 │ ├─compare_values
 │ └─class_diffs
 ├─rename_join_col
-├─create_new_column
-└─class_diffs</code></pre>
+└─create_new_column</code></pre>
 </div>
 <div class="section level3">
 <h3 id="worked-examples-1">Worked examples<a class="anchor" aria-label="anchor" href="#worked-examples-1"></a>

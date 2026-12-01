@@ -123,7 +123,7 @@ call tree below was generated from the package source with <a href="https://gith
 (<code>pak::pak("mjfrigaard/stackcallr")</code>). Only functions defined
 in <code>dfdiffs</code> are shown.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"R"</span>, root <span class="op">=</span> <span class="st">"mod_select_server"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"mod_select_server"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>█─mod_select_server
 ├─select_cols
 ├─base_react_theme
@@ -175,7 +175,7 @@ the files in that folder.</p>
 <span><span class="co">#&gt;    ...</span></span>
 <span><span class="co">#&gt; $ first_visit_date: IDate, format: "2021-05-15" "2021-10-05" ...</span></span>
 <span><span class="co">#&gt; $ status : chr "Active" "Active" "Active" "Active" ...</span></span>
-<span><span class="co">#&gt; - attr(*, ".internal.selfref")=&lt;pointer: 0x596c2652e1a0&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt; - attr(*, ".internal.selfref")=&lt;pointer: 0x5e99b66381a0&gt;</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="roster-pull-2022">Roster pull (2022)<a class="anchor" aria-label="anchor" href="#roster-pull-2022"></a>
@@ -211,7 +211,7 @@ the files in that folder.</p>
 <span><span class="co">#&gt;    ...</span></span>
 <span><span class="co">#&gt; $ first_visit_date: IDate, format: "2021-05-15" "2021-10-05" ...</span></span>
 <span><span class="co">#&gt; $ status : chr "Active" "Active" "Active" "Active" ...</span></span>
-<span><span class="co">#&gt; - attr(*, ".internal.selfref")=&lt;pointer: 0x596c2652e1a0&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt; - attr(*, ".internal.selfref")=&lt;pointer: 0x5e99b66381a0&gt;</span></span></code></pre></div>
 <p>Suppose we want a join column that identifies unique rows by
 <code>first_name</code>, <code>last_name</code>, and
 <code>enroll_year</code>. The code below creates

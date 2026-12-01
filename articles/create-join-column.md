@@ -45,7 +45,7 @@ source with [stackcallr](https://github.com/mjfrigaard/stackcallr)
 
 ``` r
 
-stackcallr::call_tree_dir("R", root = "mod_select_server")
+stackcallr::call_tree_dir("../R", root = "mod_select_server")
 ```
 
     █─mod_select_server
@@ -105,7 +105,7 @@ str(roster_2021)
 #>    ...
 #> $ first_visit_date: IDate, format: "2021-05-15" "2021-10-05" ...
 #> $ status : chr "Active" "Active" "Active" "Active" ...
-#> - attr(*, ".internal.selfref")=<pointer: 0x596c2652e1a0>
+#> - attr(*, ".internal.selfref")=<pointer: 0x5e99b66381a0>
 ```
 
 #### Roster pull (2022)
@@ -147,7 +147,7 @@ str(roster_2022)
 #>    ...
 #> $ first_visit_date: IDate, format: "2021-05-15" "2021-10-05" ...
 #> $ status : chr "Active" "Active" "Active" "Active" ...
-#> - attr(*, ".internal.selfref")=<pointer: 0x596c2652e1a0>
+#> - attr(*, ".internal.selfref")=<pointer: 0x5e99b66381a0>
 ```
 
 Suppose we want a join column that identifies unique rows by
