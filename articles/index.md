@@ -5,6 +5,8 @@
 - [change-frequency-from-proc-compare](https://mjfrigaard.github.io/dfdiffs/articles/change-frequency-from-proc-compare.md):
 - [changed-modified-data](https://mjfrigaard.github.io/dfdiffs/articles/changed-modified-data.md):
 - [compare-data](https://mjfrigaard.github.io/dfdiffs/articles/compare-data.md):
+- [Code
+  complexity](https://mjfrigaard.github.io/dfdiffs/articles/complexity.md):
 - [create-comparison-report](https://mjfrigaard.github.io/dfdiffs/articles/create-comparison-report.md):
 - [create-deleted-data](https://mjfrigaard.github.io/dfdiffs/articles/create-deleted-data.md):
 - [create-join-column](https://mjfrigaard.github.io/dfdiffs/articles/create-join-column.md):
