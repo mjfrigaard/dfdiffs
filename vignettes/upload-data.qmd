@@ -1,13 +1,14 @@
 ---
 title: "upload-data"
-output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{upload-data}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r setup, include = FALSE}
+```{r}
+#| label: setup
+#| include: false
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
@@ -21,7 +22,10 @@ options(
 
 The data we want to compare rarely arrives in a single format. It might be a CSV export, a SAS or SPSS dataset, a Stata file, or an Excel workbook. This vignette walks through `upload_data()`, the function that reads each of these file types into the `dfdiffs` Shiny application.
 
-```{r pkgs, message=FALSE, warning=FALSE}
+```{r}
+#| label: pkgs
+#| message: false
+#| warning: false
 library(dfdiffs)
 library(shiny)
 library(data.table)
@@ -41,7 +45,9 @@ library(gtsummary)
 
 The test files for each format are stored in the `inst/extdata/` folder:
 
-```{r extdata-folder, echo=FALSE}
+```{r}
+#| label: extdata-folder
+#| echo: false
 fs::dir_tree("../inst/extdata/", recurse = TRUE)
 ```
 
@@ -50,7 +56,8 @@ fs::dir_tree("../inst/extdata/", recurse = TRUE)
 
 `load_flat_file()` chooses a reader based on the file extension. Text files (`.txt`, `.csv`, and `.tsv`) are read with `data.table::fread()`, and SAS, SPSS, and Stata files are read with `haven`. Every result is returned as a tibble.
 
-```{r load_flat_file}
+```{r}
+#| label: load_flat_file
 load_flat_file <- function(path) {
   ext <- tools::file_ext(path)
   data <- switch(ext,
@@ -69,7 +76,8 @@ load_flat_file <- function(path) {
 
 `upload_data()` adds support for Excel workbooks on top of `load_flat_file()`. For `.xlsx` files, pass the name of the sheet to the `sheet` argument.
 
-```{r upload_data}
+```{r}
+#| label: upload_data
 upload_data <- function(path, sheet = NULL) {
   ext <- tools::file_ext(path)
   if (ext == "xlsx") {
@@ -112,14 +120,16 @@ stackcallr::call_tree_dir("../R", root = "launch_upload_demo")
 
 We'll start by listing the CSV files in the 2021 site roster folder.
 
-```{r lahman_2010_csv_paths}
+```{r}
+#| label: lahman_2010_csv_paths
 roster2021_csv_paths <- list.files(path = "../inst/extdata/csv/site-roster/2021", full.names = TRUE, pattern = ".csv$")
 head(roster2021_csv_paths)
 ```
 
 The fourth path (`roster2021_csv_paths[4]`) is the full `Roster.csv` file. We'll pass it to `load_flat_file()` and check the result with `glimpse()`.
 
-```{r test-load_flat_file-1}
+```{r}
+#| label: test-load_flat_file-1
 roster_2021 <- load_flat_file(path = roster2021_csv_paths[4])
 glimpse(roster_2021)
 ```
@@ -128,14 +138,16 @@ glimpse(roster_2021)
 
 The 2022 site roster folder follows the same layout.
 
-```{r lahman_2015_csv_paths}
+```{r}
+#| label: lahman_2015_csv_paths
 roster2022_csv_paths <- list.files(path = "../inst/extdata/csv/site-roster/2022", full.names = TRUE, pattern = ".csv$")
 head(roster2022_csv_paths)
 ```
 
 We'll load `roster2022_csv_paths[4]` the same way.
 
-```{r test-master_2015}
+```{r}
+#| label: test-master_2015
 roster_csv_2022 <- load_flat_file(path = roster2022_csv_paths[4])
 glimpse(roster_csv_2022)
 ```
@@ -144,7 +156,8 @@ glimpse(roster_csv_2022)
 
 `load_flat_file()` works with `purrr::map()`, so we can import every 2021 CSV at once. The code below stores each file in a named list (`roster2021_csv_files`) and prints the column names of each one.
 
-```{r lahman_2010_csv_files}
+```{r}
+#| label: lahman_2010_csv_files
 roster2021_csv_files <- map(.x = roster2021_csv_paths,
   .f = load_flat_file) %>%
   set_names(x = ., nm = basename(roster2021_csv_paths))
@@ -153,7 +166,8 @@ map(roster2021_csv_files, names)
 
 We can also stack the files into a single tibble with `map_df()`. The `source` column records which file each row came from, and `count()` shows the number of rows per file.
 
-```{r tbl_2010_csv_files}
+```{r}
+#| label: tbl_2010_csv_files
 tbl_2021_csv_files <- roster2021_csv_paths %>%
   set_names() %>%
   map_df(.x = .,
@@ -167,7 +181,8 @@ tbl_2021_csv_files %>% count(source)
 
 `load_flat_file()` handles `.dta`, `.sas7bdat`, `.sav`, `.tsv`, and `.txt` files the same way, so we can loop over all five formats instead of repeating the same steps for each one. The code below loads every file in each format's folder and counts the rows per file.
 
-```{r other-formats}
+```{r}
+#| label: other-formats
 formats <- c("dta", "sas7bdat", "sav", "tsv", "txt")
 format_tbls <- map(formats, function(ext) {
   paths <- list.files(path = paste0("../inst/extdata/", ext),

@@ -1,16 +1,14 @@
 ---
 title: "similar-work"
-output: 
-  rmarkdown::html_vignette:
-    toc: yes
-    toc_depth: 4
 vignette: >
   %\VignetteIndexEntry{similar-work}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r setup, include = FALSE}
+```{r}
+#| label: setup
+#| include: false
 library(knitr)
 knitr::opts_chunk$set(
   collapse = TRUE,
@@ -33,13 +31,19 @@ extdata_folder <- "../inst/extdata/"
 
 First, we'll load `dfdiffs`.
 
-```{r dfdiffs, echo = TRUE}
+```{r}
+#| label: dfdiffs
+#| echo: true
 library(dfdiffs)
 ```
 
 We'll also need packages for importing and exporting data, iteration, and string wrangling.
 
-```{r more-pkgs, message=FALSE, warning=FALSE, echo = TRUE}
+```{r}
+#| label: more-pkgs
+#| message: false
+#| warning: false
+#| echo: true
 library(readr)
 library(stringr)
 library(purrr)
@@ -48,7 +52,11 @@ library(glue)
 
 The packages below are used for building tables.
 
-```{r tbl-pkgs, message=FALSE, warning=FALSE, echo = TRUE}
+```{r}
+#| label: tbl-pkgs
+#| message: false
+#| warning: false
+#| echo: true
 library(labelled)
 library(gtsummary)
 library(kableExtra)
@@ -57,7 +65,11 @@ library(kableExtra)
 
 The packages below offer comparison functions similar to those in `dfdiffs`.
 
-```{r similar-pkgs, message=FALSE, warning=FALSE, echo = TRUE}
+```{r}
+#| label: similar-pkgs
+#| message: false
+#| warning: false
+#| echo: true
 library(arsenal) # comparedf
 library(diffdf)  # diffdf
 library(janitor) # compare_df_cols
@@ -75,7 +87,9 @@ To check for new data, we'll use `T1Data` and `T2Data`. The `create_new_data()` 
 
 The `NewData` dataset stores the expected result, so we can check it against the output from `create_new_data()`.
 
-```{r T1Data-T2Data-NewData, echo=TRUE}
+```{r}
+#| label: T1Data-T2Data-NewData
+#| echo: true
 T1Data <- dfdiffs::T1Data
 T2Data <- dfdiffs::T2Data
 T1T2New <- create_new_data(compare = T2Data, base = T1Data)
@@ -84,7 +98,9 @@ T1T2New |>
   kableExtra::kable_paper()
 ```
 
-```{r NewData, echo=TRUE}
+```{r}
+#| label: NewData
+#| echo: true
 NewData <- dfdiffs::NewData
 NewData |> 
   knitr::kable(caption = "New data (Comparison)") |> 
@@ -94,7 +110,8 @@ NewData |>
 
 Comparing the two tables with `waldo::compare()` shows the only differences are the formats of the date columns.
 
-```{r waldo-compare-T1T2New-NewData}
+```{r}
+#| label: waldo-compare-T1T2New-NewData
 waldo::compare(x = T1T2New, y = NewData)
 ```
 
@@ -105,7 +122,8 @@ To test for deleted data, we'll use `CompleteData`, `IncompleteData`, and `Delet
 
 `CompleteData` is the complete (baseline) dataset.
 
-```{r CompleteData}
+```{r}
+#| label: CompleteData
 CompleteData <- dfdiffs::CompleteData
 CompleteData |> 
   knitr::kable(caption = "CompleteData") |> 
@@ -115,7 +133,8 @@ CompleteData |>
 
 `IncompleteData` is `CompleteData` with some of its rows removed.
 
-```{r IncompleteData}
+```{r}
+#| label: IncompleteData
 IncompleteData <- dfdiffs::IncompleteData
 IncompleteData |> 
   knitr::kable(caption = "IncompleteData") |> 
@@ -125,7 +144,9 @@ IncompleteData |>
 
 `create_deleted_data()` returns the rows in `CompleteData` that are missing from `IncompleteData`. We'll sort the result by `subject` before printing it.
 
-```{r CompleteData-IncompleteData, echo = TRUE}
+```{r}
+#| label: CompleteData-IncompleteData
+#| echo: true
 IncompCompDiff <- create_deleted_data(
   compare = IncompleteData,
   base = CompleteData)
@@ -137,7 +158,8 @@ IncompCompDiff |>
 
 The output above should match the data stored in `DeletedData`.
 
-```{r DeletedData}
+```{r}
+#| label: DeletedData
 DeletedData <- dfdiffs::DeletedData
 DeletedData |> 
   knitr::kable(caption = "DeletedData") |> 
@@ -146,7 +168,8 @@ DeletedData |>
 
 We can confirm the two tables are identical with `waldo::compare()`.
 
-```{r waldo-compare-IncompCompDiff-DeletedData}
+```{r}
+#| label: waldo-compare-IncompCompDiff-DeletedData
 waldo::compare(x = IncompCompDiff, y = DeletedData)
 ```
 
@@ -154,7 +177,9 @@ waldo::compare(x = IncompCompDiff, y = DeletedData)
 
 To check for changed values between two datasets, we'll pass `InitialData` and `ChangedData` to `create_modified_data()`.
 
-```{r InitialData-ChangedData, echo=TRUE}
+```{r}
+#| label: InitialData-ChangedData
+#| echo: true
 InitialData <- dfdiffs::InitialData
 ChangedData <- dfdiffs::ChangedData
 mods <- create_modified_data(
@@ -163,7 +188,8 @@ mods <- create_modified_data(
 
 `create_modified_data()` returns a list. The changes by variable are stored in `diffs_byvar`.
 
-```{r diffs_byvar}
+```{r}
+#| label: diffs_byvar
 mods$diffs_byvar |> 
   knitr::kable(caption = "diffs_byvar") |> 
   kableExtra::kable_paper()
@@ -171,7 +197,8 @@ mods$diffs_byvar |>
 
 The changes by row are stored in `diffs`.
 
-```{r diffs}
+```{r}
+#| label: diffs
 mods$diffs |> 
   knitr::kable(caption = "diffs") |> 
   kableExtra::kable_paper()
@@ -182,7 +209,9 @@ mods$diffs |>
 
 Before version 2.1.0, `create_changed_data()` was built directly on `diffdf::diffdf()`, which makes `diffdf` the closest thing to a drop-in alternative. It takes the same two data frames with no extra setup.
 
-```{r diffdf_diffdf, echo=TRUE}
+```{r}
+#| label: diffdf_diffdf
+#| echo: true
 diffdf::diffdf(base = InitialData, compare = ChangedData)
 ```
 
@@ -192,7 +221,9 @@ diffdf::diffdf(base = InitialData, compare = ChangedData)
 
 `create_modified_data()` was originally built the same way, but on `arsenal::comparedf()`. The code below prints the by-variable table from the `comparedf()` summary.
 
-```{r arsenal_comparedf, echo=TRUE}
+```{r}
+#| label: arsenal_comparedf
+#| echo: true
 arsenal_cdf <- arsenal::comparedf(x = InitialData, y = ChangedData)
 summary(arsenal_cdf)$diffs.byvar.table
 ```
@@ -203,7 +234,9 @@ Both packages report differences well, but neither provides the row and column h
 
 The `compare_df_cols_same()` function from `janitor` compares the columns in two datasets and "*indicates if they will successfully bind together by rows.*"
 
-```{r compare_df_cols_same, echo=TRUE}
+```{r}
+#| label: compare_df_cols_same
+#| echo: true
 compare_df_cols_same(T1Data, T2Data, strict_description = FALSE)
 compare_df_cols_same(CompleteData, IncompleteData, strict_description = FALSE)
 compare_df_cols_same(InitialData, ChangedData, strict_description = FALSE)
@@ -215,11 +248,15 @@ All of our test datasets pass this check. It could also serve as a step in one o
 
 `testthat::expect_equal()` detects the differences, but it reports them by throwing an error. That's the right behavior inside a unit test, but it makes the result harder to work with in an interactive comparison.
 
-```{r expect_equal-initial-changed, error=TRUE}
+```{r}
+#| label: expect_equal-initial-changed
+#| error: true
 testthat::expect_equal(object = InitialData, expected = ChangedData)
 ```
 
-```{r expect_equal-t1data-t2data, error=TRUE}
+```{r}
+#| label: expect_equal-t1data-t2data
+#| error: true
 testthat::expect_equal(object = T1Data, expected = T2Data)
 ```
 

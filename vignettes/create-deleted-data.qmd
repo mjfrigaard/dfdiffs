@@ -1,17 +1,15 @@
 ---
 title: "create-deleted-data"
-output:
-  rmarkdown::html_vignette:
-    toc: yes
-    toc_depth: 3
 vignette: >
   %\VignetteIndexEntry{create-deleted-data}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 
 
-```{r setup, include = FALSE}
+```{r}
+#| label: setup
+#| include: false
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
@@ -34,7 +32,11 @@ This vignette covers `create_deleted_data()`, which answers the second question:
 
 ## Packages
 
-```{r pkgs, message=FALSE, warning=FALSE, results='hide'}
+```{r}
+#| label: pkgs
+#| message: false
+#| warning: false
+#| results: hide
 library(dfdiffs)
 library(flextable)
 ```
@@ -47,7 +49,8 @@ We'll use three datasets from the package to test for deleted data: `CompleteDat
 
 `CompleteData` has 9 rows and 7 columns. Each row is uniquely identified by the combination of `subject` and `record`:
 
-```{r CompleteData}
+```{r}
+#| label: CompleteData
 CompleteData <- dfdiffs::CompleteData
 flextable::qflextable(CompleteData)
 ```
@@ -56,7 +59,8 @@ flextable::qflextable(CompleteData)
 
 `IncompleteData` is `CompleteData` with 4 rows removed, leaving 5 rows:
 
-```{r IncompleteData}
+```{r}
+#| label: IncompleteData
 IncompleteData <- dfdiffs::IncompleteData
 flextable::qflextable(IncompleteData) |>
   flextable::set_table_properties(layout = "autofit")
@@ -66,7 +70,8 @@ flextable::qflextable(IncompleteData) |>
 
 `DeletedData` contains the 4 rows removed from `CompleteData` to create `IncompleteData`, so it's the result we expect `create_deleted_data()` to return:
 
-```{r DeletedData}
+```{r}
+#| label: DeletedData
 DeletedData <- dfdiffs::DeletedData
 flextable::qflextable(DeletedData) |>
   flextable::set_table_properties(layout = "autofit")
@@ -74,7 +79,8 @@ flextable::qflextable(DeletedData) |>
 
 We can confirm that combining `IncompleteData` and `DeletedData` recreates `CompleteData`:
 
-```{r all_equal-CompleteData}
+```{r}
+#| label: all_equal-CompleteData
 combined <- rbind(IncompleteData, DeletedData)
 combined <- combined[do.call(order, combined), ]
 complete <- CompleteData[do.call(order, CompleteData), ]
@@ -91,7 +97,9 @@ The only difference between the two functions is the direction of the anti join.
 
 The signature for `create_deleted_data()` is below. It returns a data frame of the deleted rows.
 
-```{r args-create_deleted_data, eval=FALSE}
+```{r}
+#| label: args-create_deleted_data
+#| eval: false
 create_deleted_data <- function(compare, base, by = NULL, by_col = NULL, cols = NULL)
 ```
 
@@ -113,13 +121,17 @@ stackcallr::call_tree_dir("../R", root = "create_deleted_data")
 
 When we supply only the two datasets, `create_deleted_data()` treats a row in `base` as deleted if no row in `compare` has identical values across every shared column. The result below matches `DeletedData`:
 
-```{r only-datasets, eval=FALSE}
+```{r}
+#| label: only-datasets
+#| eval: false
 create_deleted_data(
   compare = IncompleteData,
   base = CompleteData)
 ```
 
-```{r only-datasets-show, echo=FALSE}
+```{r}
+#| label: only-datasets-show
+#| echo: false
 flextable::qflextable(
 create_deleted_data(
   compare = IncompleteData,
@@ -132,7 +144,8 @@ create_deleted_data(
 
 First, we'll use `create_new_column()` to build a `join_var` column from `subject` and `record` in both datasets:
 
-```{r CompleteDataJoin-IncompleteDataJoin}
+```{r}
+#| label: CompleteDataJoin-IncompleteDataJoin
 CompleteDataJoin <- create_new_column(data = CompleteData,
   cols = c("subject", "record"),
   new_name = "join_var")
@@ -143,14 +156,18 @@ IncompleteDataJoin <- create_new_column(data = IncompleteData,
 
 Passing `join_var` as the `by` column matches rows on that key instead of on row position:
 
-```{r single-by-column, eval=FALSE}
+```{r}
+#| label: single-by-column
+#| eval: false
 create_deleted_data(
   compare = IncompleteDataJoin,
   base = CompleteDataJoin,
   by = "join_var")
 ```
 
-```{r single-by-column-show, echo=FALSE}
+```{r}
+#| label: single-by-column-show
+#| echo: false
 flextable::qflextable(
 create_deleted_data(
   compare = IncompleteDataJoin,
@@ -164,7 +181,9 @@ create_deleted_data(
 
 This is the most complete case. The `by` columns are combined into a single key named with `by_col`, and only the columns in `cols` are compared:
 
-```{r multiple-by-new-by_col-cols, eval=FALSE}
+```{r}
+#| label: multiple-by-new-by_col-cols
+#| eval: false
 create_deleted_data(
   compare = IncompleteData,
   base = CompleteData,
@@ -173,7 +192,9 @@ create_deleted_data(
   cols = c("subject", "record", "text_var", "factor_var"))
 ```
 
-```{r multiple-by-new-by_col-cols-show, echo=FALSE}
+```{r}
+#| label: multiple-by-new-by_col-cols-show
+#| echo: false
 flextable::qflextable(
 create_deleted_data(
   compare = IncompleteData,

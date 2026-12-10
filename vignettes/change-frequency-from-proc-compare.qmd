@@ -1,17 +1,15 @@
 ---
 title: "change-frequency-from-proc-compare"
-output: 
-  rmarkdown::html_vignette:
-    toc: yes
-    toc_depth: 3
-    df_print: kable
 vignette: >
   %\VignetteIndexEntry{change-frequency-from-proc-compare}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
+df-print: kable
 ---
 
-```{r setup, include = FALSE}
+```{r}
+#| label: setup
+#| include: false
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
@@ -23,7 +21,10 @@ options(
   tibble.print_max = Inf)
 ```
 
-```{r pkgs, message=FALSE, warning=FALSE}
+```{r}
+#| label: pkgs
+#| message: false
+#| warning: false
 library(dfdiffs)
 library(openxlsx)
 library(readxl)
@@ -43,7 +44,8 @@ We'll import the Excel file, then build a regular expression for separating the 
 
 The code below lists the sheet names in the `snapshot_compare_270301_20221116_year3_preview_noDAP.xlsx` file.
 
-```{r snapshot_pth}
+```{r}
+#| label: snapshot_pth
 snapshot_pth <- "../inst/extdata/xlsx/snapshot_compare_270301_20221116_year3_preview_noDAP.xlsx"
 snapshoty3_sheets <- readxl::excel_sheets(snapshot_pth)
 snapshoty3_sheets
@@ -54,7 +56,8 @@ snapshoty3_sheets
 
 We'll import the `"AE"` sheet and check the column names.
 
-```{r snap_ae_raw}
+```{r}
+#| label: snap_ae_raw
 snap_ae_raw <- readxl::read_excel(snapshot_pth, sheet = "AE") 
 names(snap_ae_raw) |> head(10)
 names(snap_ae_raw) |> tail(10)
@@ -63,7 +66,8 @@ names(snap_ae_raw) |> tail(10)
 
 Next, we'll select and rename the columns we need, clean their names, and filter the `"AE"` dataset to the rows with an `"Updated"` value in the `status` column.
 
-```{r snap_updated}
+```{r}
+#| label: snap_updated
 snap_updated <- snap_ae_raw |>  
   select(
     subject_id = `Subject name or identifier`, 
@@ -82,7 +86,8 @@ glimpse(snap_updated)
 
 Changes to `SAEDESC1` contain a lot of unstructured text with multiple commas, which makes them a good test case for separating the column names from the `value_changes` column.
 
-```{r test_SAEDESC1}
+```{r}
+#| label: test_SAEDESC1
 test_SAEDESC1 <- snap_updated |> 
   filter(str_detect(snap_updated$value_changes, "SAEDESC1")) |> 
   head(3)
@@ -93,7 +98,8 @@ glimpse(test_SAEDESC1)
 
 Below is the regular expression we'll test these rows against.
 
-```{r sas_cols_regex}
+```{r}
+#| label: sas_cols_regex
 sas_cols_regex <- "\\w*[A-Z]\\w*[A-Z]\\w*="
 sas_cols_regex
 ```
@@ -101,7 +107,8 @@ sas_cols_regex
 
 We'll use `str_view_all()` to check whether the regular expression matches the column names.
 
-```{r test-SAEDESC1-02}
+```{r}
+#| label: test-SAEDESC1-02
 str_view_all(string = test_SAEDESC1$value_changes, 
   pattern = sas_cols_regex) 
 ```
@@ -110,7 +117,8 @@ str_view_all(string = test_SAEDESC1$value_changes,
 
 Now that we have a regular expression that matches the column names in `value_changes`, we'll write a function that counts the occurrences of each match.
 
-```{r count_change_columns}
+```{r}
+#| label: count_change_columns
 count_change_columns <- function(df) {
   sas_cols_regex <- "\\w*[A-Z]\\w*[A-Z]\\w*="
   # clean names
@@ -141,7 +149,8 @@ count_change_columns <- function(df) {
 
 We can derive `Field` and `ChangeCount` by passing `snap_ae_raw` (the data imported from the spreadsheet) to `count_change_columns()`.
 
-```{r ae_change_freq}
+```{r}
+#| label: ae_change_freq
 ae_change_freq <- count_change_columns(df = snap_ae_raw)
 ae_change_freq
 ```
@@ -150,7 +159,8 @@ ae_change_freq
 
 We can graph these changes, but we have to set the font size manually because of the long `y` axis.
 
-```{r graph-ae-changes}
+```{r}
+#| label: graph-ae-changes
 ggplot(data = ae_change_freq, 
        mapping = aes(x = ChangeCount, 
                      y = forcats::fct_reorder(.f = Field, 
@@ -168,14 +178,16 @@ Now we can apply `count_change_columns()` to every sheet in `snapshot_compare_27
 
 First, we remove the `Summary` and `Key variables` sheets from `snapshoty3_sheets`.
 
-```{r form_sheets}
+```{r}
+#| label: form_sheets
 form_sheets <- snapshoty3_sheets[! snapshoty3_sheets %in% c('Summary', 'Key variables')]
 form_sheets
 ```
 
 Then we name each element in the vector with its own sheet name and store the result in `form_sheets_nmd`.
 
-```{r form_sheets_nmd}
+```{r}
+#| label: form_sheets_nmd
 form_sheets_nmd <- purrr::set_names(form_sheets)
 form_sheets_nmd
 ```
@@ -184,7 +196,8 @@ form_sheets_nmd
 
 We can now import every sheet from the file at `snapshot_pth` and store them in the `all_sheets` list.
 
-```{r all_sheets}
+```{r}
+#| label: all_sheets
 all_sheets <- form_sheets_nmd |> 
   map(~ readxl::read_excel(path = snapshot_pth, sheet = .x))
 ```
@@ -192,7 +205,8 @@ all_sheets <- form_sheets_nmd |>
 
 The names of `all_sheets` confirm the list contains every imported sheet.
 
-```{r sheet-names-all_sheets}
+```{r}
+#| label: sheet-names-all_sheets
 names(all_sheets)
 ```
 
@@ -200,7 +214,8 @@ names(all_sheets)
 
 We'll `map()` `count_change_columns()` over each element in `all_sheets` and store the results in the `all_field_counts` list.
 
-```{r all_field_counts}
+```{r}
+#| label: all_field_counts
 all_field_counts <- purrr::map(.x = all_sheets, .f = count_change_columns)
 names(all_field_counts)
 ```
@@ -211,7 +226,8 @@ We can check the results by graphing the changes in a few of the forms.
 
 The graph below shows the number of changes per field in the `CM` form.
 
-```{r graph-cm-changes}
+```{r}
+#| label: graph-cm-changes
 all_field_counts$CM |> 
   ggplot(mapping = aes(x = ChangeCount, 
                      y = forcats::fct_reorder(.f = Field, 
@@ -227,7 +243,8 @@ all_field_counts$CM |>
 
 The graph below shows the number of changes per field in the `QSQOL` form.
 
-```{r graph-qsqol-changes}
+```{r}
+#| label: graph-qsqol-changes
 all_field_counts$QSQOL |> 
   ggplot(mapping = aes(x = ChangeCount, 
                      y = forcats::fct_reorder(.f = Field, 
@@ -244,7 +261,8 @@ all_field_counts$QSQOL |>
 
 The graph below shows the number of changes per field in the `VS` form.
 
-```{r graph-vs-changes}
+```{r}
+#| label: graph-vs-changes
 all_field_counts$VS |> 
   ggplot(mapping = aes(x = ChangeCount, 
                      y = forcats::fct_reorder(.f = Field, 
@@ -260,7 +278,8 @@ all_field_counts$VS |>
 
 We can export these tables to the `inst/out/` folder as `all-field-counts.xlsx`, with one sheet per form.
 
-```{r export}
+```{r}
+#| label: export
 library(openxlsx)
 # create wb
 openxlsx::write.xlsx(x = all_field_counts,

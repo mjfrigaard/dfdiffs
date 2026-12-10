@@ -11,7 +11,7 @@ Roxygen: list(markdown = TRUE)
 Depends: 
     R (>= 3.5)
 LazyData: true
-VignetteBuilder: knitr, quarto
+VignetteBuilder: quarto
 URL: https://mjfrigaard.github.io/dfdiffs/
 Imports:
     bslib,

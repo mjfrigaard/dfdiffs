@@ -1,16 +1,14 @@
 ---
 title: "getting-started"
-output: 
-  rmarkdown::html_vignette:
-    toc: yes
-    toc_depth: 4
 vignette: >
   %\VignetteIndexEntry{getting-started}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r setup, include = FALSE}
+```{r}
+#| label: setup
+#| include: false
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
@@ -33,13 +31,19 @@ When a new version of a dataset arrives, the first thing we usually want to know
 
 We'll start by loading `dfdiffs`:
 
-```{r dfdiffs, echo = TRUE}
+```{r}
+#| label: dfdiffs
+#| echo: true
 library(dfdiffs)
 ```
 
 The code below loads the other packages used in this vignette:
 
-```{r similar-pkgs, message=FALSE, warning=FALSE, echo = TRUE}
+```{r}
+#| label: similar-pkgs
+#| message: false
+#| warning: false
+#| echo: true
 library(shiny)
 library(data.table)
 library(stringr)
@@ -116,7 +120,9 @@ stackcallr::call_tree_dir("../R", root = "launch_app", max_depth = 3)
 
 To find new rows, we'll compare `T1Data` and `T2Data`, then check the result against `NewData`.
 
-```{r T1Data-T2Data-NewData, echo=TRUE}
+```{r}
+#| label: T1Data-T2Data-NewData
+#| echo: true
 T1Data <- dfdiffs::T1Data
 T2Data <- dfdiffs::T2Data
 NewData <- dfdiffs::NewData
@@ -128,7 +134,9 @@ NewData <- dfdiffs::NewData
 
 **`T1Data`**: Simulated 'time-point 1' data
 
-```{r T1Data, echo=FALSE}
+```{r}
+#| label: T1Data
+#| echo: false
 reactable::reactable(T1Data, resizable = TRUE, highlight = TRUE, compact = TRUE, wrap = FALSE, bordered = TRUE, filterable = TRUE)
 ```
 
@@ -138,7 +146,9 @@ reactable::reactable(T1Data, resizable = TRUE, highlight = TRUE, compact = TRUE,
 
 **`T2Data`**: Simulated 'time-point 2' data
 
-```{r T2Data, echo=FALSE}
+```{r}
+#| label: T2Data
+#| echo: false
 reactable::reactable(T2Data, resizable = TRUE, highlight = TRUE, compact = TRUE, wrap = FALSE, bordered = TRUE, filterable = TRUE)
 ```
 
@@ -146,7 +156,8 @@ reactable::reactable(T2Data, resizable = TRUE, highlight = TRUE, compact = TRUE,
 
 `create_new_data()` returns the 'new data' (i.e., the rows that are here now but weren't here before). We pass the newer dataset to `compare` and the original dataset to `base`:
 
-```{r , eval=FALSE}
+```{r}
+#| eval: false
 create_new_data(
   compare = T2Data, 
   base = T1Data)
@@ -155,7 +166,9 @@ create_new_data(
 
 Output from **`create_new_data()`**: Differences between 'time-point 1' and 'time-point 2'
 
-```{r create_new_data, echo=FALSE}
+```{r}
+#| label: create_new_data
+#| echo: false
 create_new_data(
   compare = T2Data,
   base = T1Data) %>%
@@ -166,7 +179,9 @@ We can confirm this output is correct by checking it against the stored `NewData
 
 **`NewData`**: stored differences from `create_new_data()`
 
-```{r NewData, echo=FALSE}
+```{r}
+#| label: NewData
+#| echo: false
 reactable::reactable(NewData, resizable = TRUE, highlight = TRUE, compact = TRUE, wrap = FALSE, bordered = TRUE, filterable = TRUE)
 ```
 
@@ -174,7 +189,9 @@ reactable::reactable(NewData, resizable = TRUE, highlight = TRUE, compact = TRUE
 
 To test for deleted data, we'll compare `CompleteData` and `IncompleteData`, then check the result against `DeletedData`.
 
-```{r CompleteData-IncompleteData, echo = TRUE}
+```{r}
+#| label: CompleteData-IncompleteData
+#| echo: true
 CompleteData <- dfdiffs::CompleteData
 IncompleteData <- dfdiffs::IncompleteData
 DeletedData <- dfdiffs::DeletedData
@@ -186,7 +203,9 @@ DeletedData <- dfdiffs::DeletedData
 
 **`CompleteData`**: simulated data for checking 'deleted data'
 
-```{r CompleteData, echo=FALSE}
+```{r}
+#| label: CompleteData
+#| echo: false
 reactable::reactable(CompleteData, resizable = TRUE, highlight = TRUE, compact = TRUE, wrap = FALSE, bordered = TRUE, filterable = TRUE)
 ```
 
@@ -197,7 +216,9 @@ reactable::reactable(CompleteData, resizable = TRUE, highlight = TRUE, compact =
 
 **`IncompleteData`**: simulated data for checking 'deleted data'
 
-```{r IncompleteData, echo=FALSE}
+```{r}
+#| label: IncompleteData
+#| echo: false
 reactable::reactable(IncompleteData, resizable = TRUE, highlight = TRUE, compact = TRUE, wrap = FALSE, bordered = TRUE, filterable = TRUE)
 ```
 
@@ -205,7 +226,10 @@ reactable::reactable(IncompleteData, resizable = TRUE, highlight = TRUE, compact
 
 `create_deleted_data()` returns the rows in `base` that are missing from `compare`. Here, that means the rows in `CompleteData` that were dropped from `IncompleteData`:
 
-```{r create_deleted_data, echo=TRUE, eval=FALSE}
+```{r}
+#| label: create_deleted_data
+#| echo: true
+#| eval: false
 create_deleted_data(
   compare = IncompleteData, 
   base = CompleteData) 
@@ -213,7 +237,8 @@ create_deleted_data(
 
 Output from **`create_deleted_data()`**: Differences between `CompleteData` and `IncompleteData`
 
-```{r , echo=FALSE}
+```{r}
+#| echo: false
 deleted <- create_deleted_data(
   compare = IncompleteData,
   base = CompleteData)
@@ -227,7 +252,9 @@ The output above matches the data stored in `DeletedData`, which confirms the de
 
 **`DeletedData`**: Output from **`create_deleted_data()`**
 
-```{r DeletedData, echo=FALSE}
+```{r}
+#| label: DeletedData
+#| echo: false
 reactable::reactable(DeletedData, resizable = TRUE, highlight = TRUE, compact = TRUE, wrap = FALSE, bordered = TRUE, filterable = TRUE)
 ```
 
@@ -238,7 +265,9 @@ reactable::reactable(DeletedData, resizable = TRUE, highlight = TRUE, compact = 
 
 To check for changed values, we'll compare `InitialData` and `ChangedData`:
 
-```{r InitialData-ChangedData, echo=TRUE}
+```{r}
+#| label: InitialData-ChangedData
+#| echo: true
 InitialData <- dfdiffs::InitialData
 ChangedData <- dfdiffs::ChangedData
 ```
@@ -249,7 +278,9 @@ ChangedData <- dfdiffs::ChangedData
 
 **`InitialData`**: simulated data for checking 'changed/modified data'
 
-```{r InitialData, echo=FALSE}
+```{r}
+#| label: InitialData
+#| echo: false
 reactable::reactable(InitialData, resizable = TRUE, highlight = TRUE, compact = TRUE, wrap = FALSE, bordered = TRUE, filterable = TRUE)
 ```
 
@@ -259,7 +290,9 @@ reactable::reactable(InitialData, resizable = TRUE, highlight = TRUE, compact = 
 
 **`ChangedData`**: simulated data for checking 'modified data'
 
-```{r ChangedData, echo=FALSE}
+```{r}
+#| label: ChangedData
+#| echo: false
 reactable::reactable(ChangedData, resizable = TRUE, highlight = TRUE, compact = TRUE, wrap = FALSE, bordered = TRUE, filterable = TRUE)
 ```
 
@@ -267,7 +300,8 @@ reactable::reactable(ChangedData, resizable = TRUE, highlight = TRUE, compact = 
 
 `create_changed_data()` returns a list of tables. The code below stores the result and prints the names of its elements:
 
-```{r changed}
+```{r}
+#| label: changed
 changed <- create_changed_data(
   compare = ChangedData,
   base = InitialData)
@@ -280,7 +314,9 @@ names(changed)
 
 **`num_diffs`**: counts of changes for 'changed data'
 
-```{r num_diffs, echo=FALSE}
+```{r}
+#| label: num_diffs
+#| echo: false
 reactable::reactable(changed$num_diffs, resizable = TRUE, highlight = TRUE, compact = TRUE, wrap = FALSE, bordered = TRUE, filterable = TRUE)
 ```
 
@@ -290,7 +326,9 @@ reactable::reactable(changed$num_diffs, resizable = TRUE, highlight = TRUE, comp
 
 **`var_diffs`**: Row-by-row of changes for 'changed data'
 
-```{r var_diffs, echo=FALSE}
+```{r}
+#| label: var_diffs
+#| echo: false
 reactable::reactable(changed$var_diffs, resizable = TRUE, highlight = TRUE, compact = TRUE, wrap = FALSE, bordered = TRUE, filterable = TRUE)
 ```
 
@@ -299,7 +337,8 @@ reactable::reactable(changed$var_diffs, resizable = TRUE, highlight = TRUE, comp
 
 `create_modified_data()` also returns a list of tables, with different element names:
 
-```{r modified}
+```{r}
+#| label: modified
 modified <- create_modified_data(
   compare = ChangedData,
   base = InitialData)
@@ -312,7 +351,9 @@ names(modified)
 
 **`diffs_byvar`**: counts of changes for 'modified data'
 
-```{r diffs_byvar, echo=FALSE}
+```{r}
+#| label: diffs_byvar
+#| echo: false
 reactable::reactable(modified$diffs_byvar, resizable = TRUE, highlight = TRUE, compact = TRUE, wrap = FALSE, bordered = TRUE, filterable = TRUE)
 ```
 
@@ -322,7 +363,9 @@ reactable::reactable(modified$diffs_byvar, resizable = TRUE, highlight = TRUE, c
 
 **`diffs`**: Row-by-row changes of 'modified data'
 
-```{r diffs, echo=FALSE}
+```{r}
+#| label: diffs
+#| echo: false
 reactable::reactable(modified$diffs, resizable = TRUE, highlight = TRUE, compact = TRUE, wrap = FALSE, bordered = TRUE, filterable = TRUE)
 ```
 

@@ -1,18 +1,16 @@
 ---
 title: "create-comparison-report"
-output: 
-  rmarkdown::html_vignette:
-    toc: yes
-    toc_depth: 3
-    df_print: kable
 vignette: >
   %\VignetteIndexEntry{create-comparison-report}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
+df-print: kable
 ---
 
 
-```{r setup, include = FALSE}
+```{r}
+#| label: setup
+#| include: false
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
@@ -37,7 +35,8 @@ Answering these questions at the console works well during an analysis, but revi
 
 The only package we need is `dfdiffs`:
 
-```{r pkg}
+```{r}
+#| label: pkg
 library(dfdiffs)
 ```
 
@@ -45,7 +44,8 @@ library(dfdiffs)
 
 We'll use four yearly pulls of a synthetic (not real) clinical site roster for our comparisons (see `?Roster2021`). The code below loads each roster and prints its row count:
 
-```{r master-data}
+```{r}
+#| label: master-data
 roster2021 <- dfdiffs::Roster2021
 nrow(roster2021)
 roster2022 <- dfdiffs::Roster2022
@@ -60,7 +60,9 @@ nrow(roster2024)
 
 The source for `create_comparison_report()` is shown below (display-only; the chunk isn't evaluated, so it can't shadow the package's own exported function). It builds each comparison table, swaps in placeholder tables when a comparison comes back empty, and writes everything to a nine-sheet workbook with `openxlsx`.
 
-```{r create_comparison_report, eval=FALSE}
+```{r}
+#| label: create_comparison_report
+#| eval: false
 create_comparison_report <- function(compare, base, by = NULL, by_col = NULL, cols = NULL, file) {
   # convert to tibble
   comp_tbl <- tibble::as_tibble(compare)
@@ -204,7 +206,8 @@ stackcallr::call_tree_dir("../R", root = "create_comparison_report", max_depth =
 
 The code below compares `roster2022` against `roster2021`, matches rows on `subject_id`, and writes the report to an xlsx file:
 
-```{r test-create_comparison_report}
+```{r}
+#| label: test-create_comparison_report
 create_comparison_report(
   compare = roster2022,
   base = roster2021,

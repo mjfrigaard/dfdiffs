@@ -1,16 +1,14 @@
 ---
 title: "tests"
-output:
-  rmarkdown::html_vignette:
-    toc: yes
-    toc_depth: 3
 vignette: >
   %\VignetteIndexEntry{tests}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r setup, include = FALSE}
+```{r}
+#| label: setup
+#| include: false
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
@@ -25,7 +23,9 @@ The comparison engine (`compare_values()`, `diff_values_by_key()`, and the join 
 
 The tests live in `tests/testthat/`, and we can run the full suite with `devtools::test()`:
 
-```{r run-tests, eval=FALSE}
+```{r}
+#| label: run-tests
+#| eval: false
 devtools::test()
 ```
 

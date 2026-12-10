@@ -1,17 +1,15 @@
 ---
 title: "changed-modified-data"
-output:
-  rmarkdown::html_vignette:
-    toc: yes
-    toc_depth: 3
-    df_print: kable
 vignette: >
   %\VignetteIndexEntry{changed-modified-data}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
+df-print: kable
 ---
 
-```{r setup, include = FALSE}
+```{r}
+#| label: setup
+#| include: false
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
@@ -36,7 +34,11 @@ This vignette covers the two functions that answer the third question: `create_c
 
 ## Packages
 
-```{r pkgs, message=FALSE, warning=FALSE, results='hide'}
+```{r}
+#| label: pkgs
+#| message: false
+#| warning: false
+#| results: hide
 library(dfdiffs)
 library(arsenal) # comparedf, for comparison
 ```
@@ -49,11 +51,14 @@ We'll use two datasets from the package to test what's been modified.
 
 `InitialData` is the base (original) dataset:
 
-```{r InitialData}
+```{r}
+#| label: InitialData
 InitialData <- dfdiffs::InitialData
 ```
 
-```{r InitialData-show, echo=FALSE}
+```{r}
+#| label: InitialData-show
+#| echo: false
 knitr::kable(InitialData, caption = "InitialData") |>
   kableExtra::kable_paper()
 ```
@@ -62,11 +67,14 @@ knitr::kable(InitialData, caption = "InitialData") |>
 
 `ChangedData` is the dataset we'll compare against `InitialData`:
 
-```{r ChangedData}
+```{r}
+#| label: ChangedData
 ChangedData <- dfdiffs::ChangedData
 ```
 
-```{r ChangedData-show, echo=FALSE}
+```{r}
+#| label: ChangedData-show
+#| echo: false
 knitr::kable(ChangedData, caption = "ChangedData") |>
   kableExtra::kable_paper()
 ```
@@ -76,7 +84,8 @@ knitr::kable(ChangedData, caption = "ChangedData") |>
 
 We'll use `create_new_column()` to build a `join_var` column from `subject_id` and `record` in both datasets:
 
-```{r ChangedDataJoin-InitialDataJoin}
+```{r}
+#| label: ChangedDataJoin-InitialDataJoin
 ChangedDataJoin <- create_new_column(
   data = ChangedData,
   cols = c("subject_id", "record"),
@@ -89,7 +98,9 @@ InitialDataJoin <- create_new_column(
 
 `ChangedDataJoin` now starts with the new `join_var` column:
 
-```{r ChangedDataJoin-show, echo=FALSE}
+```{r}
+#| label: ChangedDataJoin-show
+#| echo: false
 knitr::kable(ChangedDataJoin, caption = "ChangedDataJoin") |>
   kableExtra::kable_paper()
 ```
@@ -120,13 +131,17 @@ stackcallr::call_tree_dir("../R", root = "create_changed_data")
 
 When we supply only the two datasets, `create_changed_data()` compares them row by row. The `$num_diffs` and `$var_diffs` tables are shown side by side below:
 
-```{r changed-no-by, eval=FALSE}
+```{r}
+#| label: changed-no-by
+#| eval: false
 create_changed_data(
   compare = ChangedData,
   base = InitialData)
 ```
 
-```{r changed-no-by-show, echo=FALSE}
+```{r}
+#| label: changed-no-by-show
+#| echo: false
 changed <- create_changed_data(
   compare = ChangedData,
   base = InitialData)
@@ -142,14 +157,18 @@ knitr::kables(
 
 Passing `join_var` as the `by` column matches rows on that key instead of on row position:
 
-```{r changed-single-by, eval=FALSE}
+```{r}
+#| label: changed-single-by
+#| eval: false
 create_changed_data(
   compare = ChangedDataJoin,
   base = InitialDataJoin,
   by = "join_var")
 ```
 
-```{r changed-single-by-show, echo=FALSE}
+```{r}
+#| label: changed-single-by-show
+#| echo: false
 changed <- create_changed_data(
   compare = ChangedDataJoin,
   base = InitialDataJoin,
@@ -166,7 +185,9 @@ knitr::kables(
 
 This is the most complete case. The `by` columns are combined into a single key named with `by_col`, and only the columns in `cols` are compared:
 
-```{r changed-multi-by, eval=FALSE}
+```{r}
+#| label: changed-multi-by
+#| eval: false
 create_changed_data(
   compare = ChangedData,
   base = InitialData,
@@ -175,7 +196,9 @@ create_changed_data(
   cols = c("text_value_a", "text_value_b"))
 ```
 
-```{r changed-multi-by-show, echo=FALSE}
+```{r}
+#| label: changed-multi-by-show
+#| echo: false
 changed <- create_changed_data(
   compare = ChangedData,
   base = InitialData,
@@ -200,7 +223,8 @@ knitr::kables(
 
 Before version 2.1.0, `create_modified_data()` was built directly on `arsenal::comparedf()`. To see where the current output comes from, we'll run `arsenal::comparedf()` on the same data:
 
-```{r modified_cdf}
+```{r}
+#| label: modified_cdf
 modified_cdf <- arsenal::comparedf(
   x = ChangedDataJoin,
   y = InitialDataJoin,
@@ -210,13 +234,17 @@ modified_cdf_sum <- summary(modified_cdf)
 
 The summary contains several tables, but we're only interested in `diffs.byvar.table` and `diffs.table`:
 
-```{r comparedf-diffs.byvar.table, echo=FALSE}
+```{r}
+#| label: comparedf-diffs.byvar.table
+#| echo: false
 knitr::kable(modified_cdf_sum$diffs.byvar.table,
   caption = "modified_cdf_sum$diffs.byvar.table") |>
   kableExtra::kable_paper()
 ```
 
-```{r comparedf-diffs.table, echo=FALSE}
+```{r}
+#| label: comparedf-diffs.table
+#| echo: false
 knitr::kable(modified_cdf_sum$diffs.table,
   caption = "modified_cdf_sum$diffs.table") |>
   kableExtra::kable_paper()
@@ -226,19 +254,24 @@ knitr::kable(modified_cdf_sum$diffs.table,
 
 We can see the reshaped output by running `create_modified_data()` on the same joined datasets:
 
-```{r create_modified_data}
+```{r}
+#| label: create_modified_data
 modified <- create_modified_data(
   compare = ChangedDataJoin,
   base = InitialDataJoin,
   by = "join_var")
 ```
 
-```{r modified-diffs_byvar-show, echo=FALSE}
+```{r}
+#| label: modified-diffs_byvar-show
+#| echo: false
 knitr::kable(modified$diffs_byvar, caption = "modified$diffs_byvar") |>
   kableExtra::kable_paper()
 ```
 
-```{r modified-diffs-show, echo=FALSE}
+```{r}
+#| label: modified-diffs-show
+#| echo: false
 knitr::kable(modified$diffs, caption = "modified$diffs") |>
   kableExtra::kable_paper()
 ```
@@ -265,13 +298,17 @@ stackcallr::call_tree_dir("../R", root = "create_modified_data")
 
 When we supply only the two datasets, `create_modified_data()` compares them row by row. The `$diffs_byvar` and `$diffs` tables are shown side by side below:
 
-```{r modified-no-by, eval=FALSE}
+```{r}
+#| label: modified-no-by
+#| eval: false
 create_modified_data(
   compare = ChangedData,
   base = InitialData)
 ```
 
-```{r modified-no-by-show, echo=FALSE}
+```{r}
+#| label: modified-no-by-show
+#| echo: false
 compare_list <- create_modified_data(
   compare = ChangedData,
   base = InitialData)
@@ -287,14 +324,18 @@ knitr::kables(
 
 Passing `join_var` as the `by` column matches rows on that key instead of on row position:
 
-```{r modified-single-by, eval=FALSE}
+```{r}
+#| label: modified-single-by
+#| eval: false
 create_modified_data(
   compare = ChangedDataJoin,
   base = InitialDataJoin,
   by = "join_var")
 ```
 
-```{r modified-single-by-show, echo=FALSE}
+```{r}
+#| label: modified-single-by-show
+#| echo: false
 compare_list <- create_modified_data(
   compare = ChangedDataJoin,
   base = InitialDataJoin,
@@ -311,7 +352,9 @@ knitr::kables(
 
 As with `create_changed_data()`, the `by` columns are combined into a single key named with `by_col`, and only the columns in `cols` are compared:
 
-```{r modified-multi-by, eval=FALSE}
+```{r}
+#| label: modified-multi-by
+#| eval: false
 create_modified_data(
   compare = ChangedData,
   base = InitialData,
@@ -320,7 +363,9 @@ create_modified_data(
   cols = c("text_value_a", "text_value_b"))
 ```
 
-```{r modified-multi-by-show, echo=FALSE}
+```{r}
+#| label: modified-multi-by-show
+#| echo: false
 compare_list <- create_modified_data(
   compare = ChangedData,
   base = InitialData,

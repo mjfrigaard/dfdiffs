@@ -1,16 +1,14 @@
 ---
 title: "multiple-comparisons"
-output: 
-  rmarkdown::html_vignette:
-    toc: yes
-    toc_depth: 4
 vignette: >
   %\VignetteIndexEntry{multiple-comparisons}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r setup, include = FALSE}
+```{r}
+#| label: setup
+#| include: false
 library(knitr)
 knitr::opts_chunk$set(
   collapse = TRUE,
@@ -39,13 +37,19 @@ In this vignette I'll cover how to apply the functions in `dfdiffs` to multiple 
 
 First, we'll load `dfdiffs`.
 
-```{r dfdiffs, echo = TRUE}
+```{r}
+#| label: dfdiffs
+#| echo: true
 library(dfdiffs)
 ```
 
 We'll also need packages for importing data, iteration, and building tables.
 
-```{r more-pkgs, message=FALSE, warning=FALSE, echo = TRUE}
+```{r}
+#| label: more-pkgs
+#| message: false
+#| warning: false
+#| echo: true
 library(readr)
 library(purrr)
 ```
@@ -54,7 +58,8 @@ library(purrr)
 
 The folder structure below stores datasets separated by year. It holds two yearly pulls of the synthetic (not real) `dfdiffs` site roster (see `?Roster2021`), which `data-raw/Roster.R` has already split into `Enroll`, `Visit`, and `Name` files.
 
-```{r site-roster-tree}
+```{r}
+#| label: site-roster-tree
 fs::dir_tree("../inst/extdata/csv/site-roster")
 ```
 
@@ -64,7 +69,10 @@ We'll store the file paths in a vector with `list.files()` and name each path wi
 
 The code below imports the base data tables from the 2021 pull.
 
-```{r base_files, message=FALSE, warning=FALSE}
+```{r}
+#| label: base_files
+#| message: false
+#| warning: false
 base_files <- list.files(path = "../inst/extdata/csv/site-roster/2021",
   pattern = "Enroll|Visit|Name", recursive = TRUE, full.names = TRUE)
 base_files_nms <- purrr::map_chr(base_files, base::basename)
@@ -78,7 +86,10 @@ base_dfs |> str()
 
 The code below imports the compare data tables from the 2022 pull.
 
-```{r compare_files, message=FALSE, warning=FALSE}
+```{r}
+#| label: compare_files
+#| message: false
+#| warning: false
 compare_files <- list.files(path = "../inst/extdata/csv/site-roster/2022",
   pattern = "Enroll|Visit|Name", recursive = TRUE, full.names = TRUE)
 compare_files_nms <- purrr::map_chr(compare_files, base::basename)
@@ -100,7 +111,8 @@ We'll follow the three iteration steps from [Charlotte Wickham's Happy R Users P
 
 `compare_data()` runs all three comparisons (new, deleted, and changed) in a single call. We'll start with a single pair of tables, `Enroll.csv`.
 
-```{r one_comparison}
+```{r}
+#| label: one_comparison
 by_var <- "subject_id"
 enroll_comparison <- compare_data(
   compare = compare_dfs$Enroll.csv,
@@ -111,7 +123,8 @@ names(enroll_comparison)
 
 `compare_summary()` adds a headline summary for the same pair of tables, in the style of SAS's `PROC COMPARE`.
 
-```{r one_summary}
+```{r}
+#| label: one_summary
 compare_summary(
   compare = compare_dfs$Enroll.csv,
   base = base_dfs$Enroll.csv,
@@ -122,7 +135,9 @@ compare_summary(
 
 `compare_data()` takes `compare` and `base` as its first two arguments, so `purrr::map2()` can pass the matching elements of `compare_dfs` and `base_dfs` straight through. The `by` argument is passed along via `...`. Note that `map2()` pairs the two lists by position, not by name, so this relies on `list.files()` returning the files in the same order in both folders (which it does here, because both folders hold the same three file names).
 
-```{r function-map2, eval=FALSE}
+```{r}
+#| label: function-map2
+#| eval: false
 purrr::map2(.x = compare_dfs, .y = base_dfs,
             .f = compare_data, by = "subject_id")
 ```
@@ -131,7 +146,8 @@ purrr::map2(.x = compare_dfs, .y = base_dfs,
 
 Now we'll apply the recipe to every pair of files in `compare_dfs` and `base_dfs`.
 
-```{r all_comparisons}
+```{r}
+#| label: all_comparisons
 all_comparisons <- purrr::map2(
   .x = compare_dfs,
   .y = base_dfs,
@@ -143,7 +159,8 @@ names(all_comparisons$Name.csv)
 
 The same recipe works with `compare_summary()` and gives us one headline summary per file. Below we print the summary for `Visit.csv`.
 
-```{r all_summaries}
+```{r}
+#| label: all_summaries
 all_summaries <- purrr::map2(
   .x = compare_dfs,
   .y = base_dfs,

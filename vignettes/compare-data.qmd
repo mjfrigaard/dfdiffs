@@ -1,17 +1,15 @@
 ---
 title: "compare-data"
-output: 
-  rmarkdown::html_vignette:
-    toc: yes
-    toc_depth: 3
-    df_print: kable
 vignette: >
   %\VignetteIndexEntry{compare-data}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
+df-print: kable
 ---
 
-```{r setup, include = FALSE}
+```{r}
+#| label: setup
+#| include: false
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
@@ -21,7 +19,10 @@ options(
   tibble.print_max = Inf)
 ```
 
-```{r pkgs, message=FALSE, warning=FALSE}
+```{r}
+#| label: pkgs
+#| message: false
+#| warning: false
 library(dfdiffs)
 library(openxlsx)
 library(janitor) 
@@ -49,7 +50,8 @@ The other vignettes answer each `dfdiffs` question with its own function. In thi
 
 `Roster2021` and `Roster2022` are two yearly pulls of a synthetic (not real) clinical site roster. They're larger than the toy datasets in the other vignettes, so they show how `dfdiffs` works at a more realistic scale (see `?Roster2021` for details). The code below loads both rosters and prints their row counts:
 
-```{r masters}
+```{r}
+#| label: masters
 r21 <- dfdiffs::Roster2021
 nrow(r21)
 r22 <- dfdiffs::Roster2022
@@ -60,11 +62,16 @@ nrow(r22)
 
 `compare_data()` takes the following arguments:
 
-```{r compare_data-args, eval=FALSE}
+```{r}
+#| label: compare_data-args
+#| eval: false
 compare_data(compare = , base = , by = , by_col = , cols = , ignore_case = , trim_ws = )
 ```
 
-```{r compare_data, echo=FALSE, eval=FALSE}
+```{r}
+#| label: compare_data
+#| echo: false
+#| eval: false
 compare_data <- function(compare, base, by = NULL, by_col = NULL, cols = NULL,
                           ignore_case = FALSE, trim_ws = FALSE) {
 
@@ -94,7 +101,8 @@ compare_data <- function(compare, base, by = NULL, by_col = NULL, cols = NULL,
 
 The code below compares the 2022 roster against the 2021 roster, matches rows on `subject_id`, and limits the comparison to four columns. `compare_data()` returns a named list:
 
-```{r test-compare_data}
+```{r}
+#| label: test-compare_data
 comparisons <- compare_data(
   compare = r22, base = r21,
   by = "subject_id",
@@ -128,11 +136,14 @@ stackcallr::call_tree_dir("../R", root = "mod_compare_server", max_depth = 1)
 
 `$new_data` holds the rows in `r22` that aren't in `r21`. The table below shows the first six:
 
-```{r new_data, eval=FALSE}
+```{r}
+#| label: new_data
+#| eval: false
 comparisons$new_data
 ```
 
-```{r , echo=FALSE}
+```{r}
+#| echo: false
 knitr::kable(head(comparisons$new_data), caption = "head(comparisons$new_data)") |> 
   kableExtra::kable_paper()
 ```
@@ -142,11 +153,14 @@ knitr::kable(head(comparisons$new_data), caption = "head(comparisons$new_data)")
 
 `$deleted_data` holds the rows in `r21` that are missing from `r22`. The table below shows the first six:
 
-```{r deleted_data, eval=FALSE}
+```{r}
+#| label: deleted_data
+#| eval: false
 comparisons$deleted_data
 ```
 
-```{r , echo=FALSE}
+```{r}
+#| echo: false
 knitr::kable(head(comparisons$deleted_data), 
   caption = "head(comparisons$deleted_data)") |> 
   kableExtra::kable_paper()
@@ -157,11 +171,14 @@ knitr::kable(head(comparisons$deleted_data),
 
 `$changed_num_diffs` stores the number of changed values for each compared column:
 
-```{r changed_num_diffs, eval=FALSE}
+```{r}
+#| label: changed_num_diffs
+#| eval: false
 comparisons$changed_num_diffs
 ```
 
-```{r , echo=FALSE}
+```{r}
+#| echo: false
 knitr::kable(comparisons$changed_num_diffs, 
   caption = "comparisons$changed_num_diffs") |> 
   kableExtra::kable_paper()
@@ -172,11 +189,14 @@ knitr::kable(comparisons$changed_num_diffs,
 
 `$changed_var_diffs` lists the changed values row by row:
 
-```{r changed_var_diffs, eval=FALSE}
+```{r}
+#| label: changed_var_diffs
+#| eval: false
 comparisons$changed_var_diffs
 ```
 
-```{r , echo=FALSE}
+```{r}
+#| echo: false
 knitr::kable(comparisons$changed_var_diffs,
   caption = "comparisons$changed_var_diffs") |>
   kableExtra::kable_paper()
@@ -189,11 +209,14 @@ empty when every shared column has a matching class. `Date`/`POSIXct` pairs
 and factor/character pairs are unified before the check, so they aren't
 reported as mismatches:
 
-```{r changed_class_diffs, eval=FALSE}
+```{r}
+#| label: changed_class_diffs
+#| eval: false
 comparisons$changed_class_diffs
 ```
 
-```{r , echo=FALSE}
+```{r}
+#| echo: false
 knitr::kable(comparisons$changed_class_diffs,
   caption = "comparisons$changed_class_diffs") |>
   kableExtra::kable_paper()
@@ -205,7 +228,8 @@ knitr::kable(comparisons$changed_class_diffs,
 only in `base`, only in `compare`, and in both. It prints readably at the
 console:
 
-```{r column_diffs}
+```{r}
+#| label: column_diffs
 comparisons$column_diffs
 ```
 

@@ -1,13 +1,14 @@
 ---
 title: "create-join-column"
-output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{create-join-column}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r setup, include = FALSE}
+```{r}
+#| label: setup
+#| include: false
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
@@ -23,7 +24,10 @@ options(
 
 Comparing two datasets requires a way to match each row in one to its counterpart in the other. When no single column identifies a row, we need to combine several columns into one. This vignette walks through `create_join_column()`, the function the `dfdiffs` Shiny app uses to build that combined 'join' column.
 
-```{r pkgs, message=FALSE, warning=FALSE}
+```{r}
+#| label: pkgs
+#| message: false
+#| warning: false
 library(dfdiffs)
 library(data.table)
 ```
@@ -32,7 +36,9 @@ library(data.table)
 
 `create_join_column()` combines any number of columns in `df` into a single join column. The columns to combine go in `by_colums`, and `new_by_column_name` sets the name of the new column.
 
-```{r create_join_column, eval=FALSE}
+```{r}
+#| label: create_join_column
+#| eval: false
 create_join_column(df, by_colums, new_by_column_name)
 ```
 
@@ -56,14 +62,16 @@ To show how `create_join_column()` works, we'll load two pulls of the synthetic 
 
 The 2021 roster pull is stored in `inst/extdata/csv/site-roster/2021/`. The code below lists the files in that folder.
 
-```{r lahman2010_files}
+```{r}
+#| label: lahman2010_files
 roster2021_files <- "../inst/extdata/csv/site-roster/2021/"
 fs::dir_tree(roster2021_files)
 ```
 
 Next, we'll locate the `Roster` file and read it with `data.table::fread()`.
 
-```{r master_2010}
+```{r}
+#| label: master_2010
 roster2021_csv_paths <- list.files(
   path = roster2021_files,
   full.names = TRUE,
@@ -77,14 +85,16 @@ str(roster_2021)
 
 The 2022 roster pull follows the same layout in `inst/extdata/csv/site-roster/2022/`.
 
-```{r lahman2015_files}
+```{r}
+#| label: lahman2015_files
 roster2022_files <- "../inst/extdata/csv/site-roster/2022/"
 fs::dir_tree(roster2022_files)
 ```
 
 We'll read the 2022 `Roster` file the same way.
 
-```{r master_2015}
+```{r}
+#| label: master_2015
 roster2022_csv_paths <- list.files(path = roster2022_files,
                                     full.names = TRUE,
                                     pattern = ".csv$")
@@ -95,7 +105,8 @@ str(roster_2022)
 
 Suppose we want a join column that identifies unique rows by `first_name`, `last_name`, and `enroll_year`. The code below creates `name_year_id` in both roster pulls, then passes them to `anti_join_base()` to find the 2021 rows with no match in 2022.
 
-```{r name_year_id}
+```{r}
+#| label: name_year_id
 join_roster_2021 <- create_join_column(df = roster_2021,
   by_colums = c("first_name", "last_name", "enroll_year"),
   new_by_column_name = "name_year_id")
