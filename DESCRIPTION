@@ -11,7 +11,7 @@ Roxygen: list(markdown = TRUE)
 Depends: 
     R (>= 3.5)
 LazyData: true
-VignetteBuilder: knitr
+VignetteBuilder: knitr, quarto
 URL: https://mjfrigaard.github.io/dfdiffs/
 Imports:
     bslib,
@@ -54,9 +54,13 @@ Suggests:
     vctrs,
     vetr,
     waldo,
-    withr
-Remotes:
-    mjfrigaard/stackcallr
+    withr,
+    covr,
+    quarto,
+    glockr
+Remotes: 
+    mjfrigaard/stackcallr,
+    mjfrigaard/glockr
 Config/roxygen2/version: 8.1.0
 Config/testthat/edition: 3
 Config/Needs/website: mjfrigaard/glockr, rprojroot

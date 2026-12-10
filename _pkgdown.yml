@@ -69,6 +69,10 @@ navbar:
     - text: Development
     - text: Tests
       href: articles/tests.html
+    - text: Code health
+      href: articles/code-health.html
+    - text: Code complexity
+      href: articles/code-complexity.html
 
 reference:
 - title: Primary package functions
