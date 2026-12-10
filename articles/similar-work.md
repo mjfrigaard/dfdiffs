@@ -35,6 +35,8 @@ library(gtsummary)
 library(kableExtra)
 ```
 
+Table 1
+
 The packages below offer comparison functions similar to those in
 `dfdiffs`.
 
@@ -80,7 +82,7 @@ T1T2New |>
 | 6 | B | 4 | 2022-04-02 | 2022-04-14 | 2022-04-20 | Patient reports difficulty sleeping through the night. | insomnia |
 | 9 | A | 2 | 2022-04-04 | 2022-04-15 | 2022-04-21 | Patient reports dry cough lasting several days. | cough |
 
-New data T1 \> T2 {.table .lightable-paper
+New data T1 \> T2 {.table .lightable-paper .caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
 ``` r
@@ -97,7 +99,7 @@ NewData |>
 | B | 4 | 2022-04-02 | 2022-04-14 | 2022-04-20 | Patient reports difficulty sleeping through the night. | insomnia |
 | A | 2 | 2022-04-04 | 2022-04-15 | 2022-04-21 | Patient reports dry cough lasting several days. | cough |
 
-New data (Comparison) {.table .lightable-paper
+New data (Comparison) {.table .lightable-paper .caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
 Comparing the two tables with
@@ -150,7 +152,7 @@ CompleteData |>
 | B | 3 | 2021-12-26 | 2022-01-25 | 2022-02-24 | Concomitant medication updated at visit two. | conmed |
 | D | 2 | 2021-12-27 | 2022-01-26 | 2022-02-25 | Laboratory sample collected for chemistry panel. | labs |
 
-CompleteData {.table .lightable-paper
+CompleteData {.table .lightable-paper .caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
 `IncompleteData` is `CompleteData` with some of its rows removed.
@@ -171,7 +173,7 @@ IncompleteData |>
 | A | 3 | 2021-12-28 | 2022-01-27 | 2022-02-26 | Vital signs recorded at follow-up visit. | vitals |
 | D | 2 | 2021-12-27 | 2022-01-26 | 2022-02-25 | Laboratory sample collected for chemistry panel. | labs |
 
-IncompleteData {.table .lightable-paper
+IncompleteData {.table .lightable-paper .caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
 [`create_deleted_data()`](https://mjfrigaard.github.io/dfdiffs/reference/create_deleted_data.md)
@@ -196,7 +198,7 @@ IncompCompDiff |>
 | 5 | C | 1 | 2021-12-30 | 2022-01-29 | 2022-02-28 | Physical exam completed with no abnormalities noted. | exam |
 | 6 | D | 1 | 2021-12-27 | 2022-01-26 | 2022-02-25 | Medical history reviewed and confirmed complete. | history |
 
-IncompCompDiff {.table .lightable-paper
+IncompCompDiff {.table .lightable-paper .caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
 The output above should match the data stored in `DeletedData`.
@@ -216,7 +218,7 @@ DeletedData |>
 | C | 1 | 2021-12-30 | 2022-01-29 | 2022-02-28 | Physical exam completed with no abnormalities noted. | exam |
 | D | 1 | 2021-12-27 | 2022-01-26 | 2022-02-25 | Medical history reviewed and confirmed complete. | history |
 
-DeletedData {.table .lightable-paper
+DeletedData {.table .lightable-paper .caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
 We can confirm the two tables are identical with
@@ -278,7 +280,7 @@ mods$diffs_byvar |>
 | updated_date  |               5 |
 | entered_date  |               5 |
 
-diffs_byvar {.table .lightable-paper
+diffs_byvar {.table .lightable-paper .caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
 The changes by row are stored in `diffs`.
@@ -306,7 +308,7 @@ mods$diffs |>
 | entered_date  |         4 | 2021-11-11                         | 2021-10-03       |
 | entered_date  |         5 | 2021-11-16                         | 2021-10-20       |
 
-diffs {.table .lightable-paper
+diffs {.table .lightable-paper .caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
 ### `diffdf::diffdf()`

@@ -145,9 +145,6 @@ str_view_all(string = test_SAEDESC1$value_changes,
   pattern = sas_cols_regex) 
 #> Warning: `str_view_all()` was deprecated in stringr 1.5.0.
 #> ℹ Please use `str_view()` instead.
-#> This warning is displayed once per session.
-#> Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
-#> generated.
 #> [1] │ <SAENPC=>, <SAENPC_COD=>, <AERELNST=>, <SAEDESC1=>ALT on 12/7/2021: 36; baseline = 24, <AETOXGR=>, <AETOXGR_COD=>, <AEREL=>, <AEREL_COD=>
 #> [2] │ <PRMANDAT=>No, <PRMANDAT_COD=>N, <LOTNO=>L271036, <LOTEXDAT=>31JAN2020:00:00:00.000, <LOTEXDAT_RAW=>31 Jan 2020, <LOTEXDAT_YY=>2020, <LOTEXDAT_MM=>1, <LOTEXDAT_DD=>31, <SAENPC=>Yes, <SAENPC_COD=>Y, <SAEDESC1=>Central AST: 147
 #> [3] │ <SAEDRSN=>, <SAEDESC1=>.
@@ -196,92 +193,92 @@ data imported from the spreadsheet) to `count_change_columns()`.
 
 ae_change_freq <- count_change_columns(df = snap_ae_raw)
 ae_change_freq
-#> # A tibble: 82 × 2
-#>    Field                   ChangeCount
-#>    <chr>                         <int>
-#>  1 AEACMED                           2
-#>  2 AEACMED_RAW                       2
-#>  3 AEACOTH                           2
-#>  4 AEACOTH_RAW                       2
-#>  5 AEACPROC                          2
-#>  6 AEACPROC_RAW                      2
-#>  7 AEADDTRT                          2
-#>  8 AECAT                             2
-#>  9 AECAT_COD                         2
-#> 10 AEENDAT                          46
-#> 11 AEENDAT_DD                       46
-#> 12 AEENDAT_MM                       45
-#> 13 AEENDAT_RAW                      47
-#> 14 AEENDAT_YY                       45
-#> 15 AEENRTPT                         45
-#> 16 AEENRTPT_RAW                     45
-#> 17 AEENTIM                           8
-#> 18 AEOUT                            45
-#> 19 AEOUT_COD                        45
-#> 20 AEPRELEC                          2
-#> 21 AEPRELEC_COD                      2
-#> 22 AEPRSPEC                          2
-#> 23 AEREL                             1
-#> 24 AERELNST                          3
-#> 25 AEREL_COD                         1
-#> 26 AESCONG                           3
-#> 27 AESCONG_COD                       3
-#> 28 AESDISAB                          3
-#> 29 AESDISAB_COD                      3
-#> 30 AESDTH                            3
-#> 31 AESDTH_COD                        3
-#> 32 AESER                             3
-#> 33 AESER_COD                         3
-#> 34 AESHOSP                           3
-#> 35 AESHOSP_COD                       3
-#> 36 AESLIFE                           3
-#> 37 AESLIFE_COD                       3
-#> 38 AESMIE                            3
-#> 39 AESMIE_COD                        3
-#> 40 AESTDAT                           3
-#> 41 AESTDAT_DD                        2
-#> 42 AESTDAT_MM                        2
-#> 43 AESTDAT_RAW                       3
-#> 44 AESTTIM                           1
-#> 45 AETERM                            5
-#> 46 AETERMDECOD                       2
-#> 47 AETERMHLGT                        1
-#> 48 AETERMHLGTCD                      1
-#> 49 AETERMHLT                         2
-#> 50 AETERMHLTCD                       2
-#> 51 AETERMLLT                         2
-#> 52 AETERMLLTCD                       2
-#> 53 AETERMPTCD                        2
-#> 54 AETERMSOC                         1
-#> 55 AETERMSOCCD                       1
-#> 56 AETERM_CODERDICTNAME              1
-#> 57 AETERM_CODERDICTVERSION           1
-#> 58 AETOXGR                           3
-#> 59 AETOXGR_COD                       3
-#> 60 DATAPAGENAME                      6
-#> 61 LOTEXDAT                         20
-#> 62 LOTEXDAT2                         5
-#> 63 LOTEXDAT2_DD                      5
-#> 64 LOTEXDAT2_MM                      5
-#> 65 LOTEXDAT2_RAW                     5
-#> 66 LOTEXDAT2_YY                      5
-#> 67 LOTEXDAT_DD                      20
-#> 68 LOTEXDAT_MM                      20
-#> 69 LOTEXDAT_RAW                     20
-#> 70 LOTEXDAT_YY                      20
-#> 71 LOTNO                             5
-#> 72 LOTNO2                            1
-#> 73 PRMANDAT                          4
-#> 74 PRMANDAT_COD                      4
-#> 75 SAEDESC1                         18
-#> 76 SAEDRSN                           6
-#> 77 SAENPC                            7
-#> 78 SAENPC_COD                        7
-#> 79 SITE                             28
-#> 80 SITENUMBER                       28
-#> 81 TRANSMIT                          1
-#> 82 TRANSMIT_RAW                      1
 ```
+
+| Field                   | ChangeCount |
+|:------------------------|------------:|
+| AEACMED                 |           2 |
+| AEACMED_RAW             |           2 |
+| AEACOTH                 |           2 |
+| AEACOTH_RAW             |           2 |
+| AEACPROC                |           2 |
+| AEACPROC_RAW            |           2 |
+| AEADDTRT                |           2 |
+| AECAT                   |           2 |
+| AECAT_COD               |           2 |
+| AEENDAT                 |          46 |
+| AEENDAT_DD              |          46 |
+| AEENDAT_MM              |          45 |
+| AEENDAT_RAW             |          47 |
+| AEENDAT_YY              |          45 |
+| AEENRTPT                |          45 |
+| AEENRTPT_RAW            |          45 |
+| AEENTIM                 |           8 |
+| AEOUT                   |          45 |
+| AEOUT_COD               |          45 |
+| AEPRELEC                |           2 |
+| AEPRELEC_COD            |           2 |
+| AEPRSPEC                |           2 |
+| AEREL                   |           1 |
+| AERELNST                |           3 |
+| AEREL_COD               |           1 |
+| AESCONG                 |           3 |
+| AESCONG_COD             |           3 |
+| AESDISAB                |           3 |
+| AESDISAB_COD            |           3 |
+| AESDTH                  |           3 |
+| AESDTH_COD              |           3 |
+| AESER                   |           3 |
+| AESER_COD               |           3 |
+| AESHOSP                 |           3 |
+| AESHOSP_COD             |           3 |
+| AESLIFE                 |           3 |
+| AESLIFE_COD             |           3 |
+| AESMIE                  |           3 |
+| AESMIE_COD              |           3 |
+| AESTDAT                 |           3 |
+| AESTDAT_DD              |           2 |
+| AESTDAT_MM              |           2 |
+| AESTDAT_RAW             |           3 |
+| AESTTIM                 |           1 |
+| AETERM                  |           5 |
+| AETERMDECOD             |           2 |
+| AETERMHLGT              |           1 |
+| AETERMHLGTCD            |           1 |
+| AETERMHLT               |           2 |
+| AETERMHLTCD             |           2 |
+| AETERMLLT               |           2 |
+| AETERMLLTCD             |           2 |
+| AETERMPTCD              |           2 |
+| AETERMSOC               |           1 |
+| AETERMSOCCD             |           1 |
+| AETERM_CODERDICTNAME    |           1 |
+| AETERM_CODERDICTVERSION |           1 |
+| AETOXGR                 |           3 |
+| AETOXGR_COD             |           3 |
+| DATAPAGENAME            |           6 |
+| LOTEXDAT                |          20 |
+| LOTEXDAT2               |           5 |
+| LOTEXDAT2_DD            |           5 |
+| LOTEXDAT2_MM            |           5 |
+| LOTEXDAT2_RAW           |           5 |
+| LOTEXDAT2_YY            |           5 |
+| LOTEXDAT_DD             |          20 |
+| LOTEXDAT_MM             |          20 |
+| LOTEXDAT_RAW            |          20 |
+| LOTEXDAT_YY             |          20 |
+| LOTNO                   |           5 |
+| LOTNO2                  |           1 |
+| PRMANDAT                |           4 |
+| PRMANDAT_COD            |           4 |
+| SAEDESC1                |          18 |
+| SAEDRSN                 |           6 |
+| SAENPC                  |           7 |
+| SAENPC_COD              |           7 |
+| SITE                    |          28 |
+| SITENUMBER              |          28 |
+| TRANSMIT                |           1 |
+| TRANSMIT_RAW            |           1 |
 
 ### Graph Changes
 

@@ -56,7 +56,7 @@ InitialData <- dfdiffs::InitialData
 | C | 4 | Issue resolved | Joint pain | 2021-08-24 | 2021-10-03 | 2021-10-03 |
 | C | 5 | Issue resolved | Joint pain | 2021-08-24 | 2021-09-20 | 2021-10-20 |
 
-InitialData {.table .lightable-paper
+InitialData {.table .lightable-paper .caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
 #### Changed Data
@@ -76,7 +76,7 @@ ChangedData <- dfdiffs::ChangedData
 | C | 4 | Issue resolved | Joint pain, stiffness and swelling | 2021-08-24 | 2021-10-13 | 2021-11-11 |
 | C | 5 | Issue resolved | Joint pain | 2021-08-24 | 2021-10-14 | 2021-11-16 |
 
-ChangedData {.table .lightable-paper
+ChangedData {.table .lightable-paper .caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
 ### Creating join columns
@@ -108,7 +108,7 @@ InitialDataJoin <- create_new_column(
 | C-4 | C | 4 | Issue resolved | Joint pain, stiffness and swelling | 2021-08-24 | 2021-10-13 | 2021-11-11 |
 | C-5 | C | 5 | Issue resolved | Joint pain | 2021-08-24 | 2021-10-14 | 2021-11-16 |
 
-ChangedDataJoin {.table .lightable-paper
+ChangedDataJoin {.table .lightable-paper .caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
 ## create_changed_data()
@@ -255,25 +255,26 @@ The summary contains several tables, but we’re only interested in
 | entered_date | entered_date |   5 |   0 |
 
 modified_cdf_sum\$diffs.byvar.table {.table .lightable-paper
+.caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
-| var.x        | var.y        | join_var | values.x   | values.y   | row.x | row.y |
-|:-------------|:-------------|:---------|:-----------|:-----------|------:|------:|
-| text_value_a | text_value_a | A-1      | Issue re…. | Issue un…. |     1 |     1 |
-| text_value_a | text_value_a | A-2      | Issue re…. | Issue un…. |     2 |     2 |
-| text_value_b | text_value_b | C-4      | Joint pa…. | Joint pain |     4 |     4 |
-| updated_date | updated_date | A-1      | 2021-10-03 | 2021-09-29 |     1 |     1 |
-| updated_date | updated_date | A-2      | 2021-11-27 | 2021-10-03 |     2 |     2 |
-| updated_date | updated_date | B-3      | 2021-10-20 | 2021-09-02 |     3 |     3 |
-| updated_date | updated_date | C-4      | 2021-10-13 | 2021-10-03 |     4 |     4 |
-| updated_date | updated_date | C-5      | 2021-10-14 | 2021-09-20 |     5 |     5 |
-| entered_date | entered_date | A-1      | 2021-11-30 | 2021-09-29 |     1 |     1 |
-| entered_date | entered_date | A-2      | 2021-11-30 | 2021-10-29 |     2 |     2 |
-| entered_date | entered_date | B-3      | 2021-11-21 | 2021-08-18 |     3 |     3 |
-| entered_date | entered_date | C-4      | 2021-11-11 | 2021-10-03 |     4 |     4 |
-| entered_date | entered_date | C-5      | 2021-11-16 | 2021-10-20 |     5 |     5 |
+| var.x        | var.y        | join_var | values.x     | values.y     | row.x | row.y |
+|:-------------|:-------------|:---------|:-------------|:-------------|------:|------:|
+| text_value_a | text_value_a | A-1      | Issue re.... | Issue un.... |     1 |     1 |
+| text_value_a | text_value_a | A-2      | Issue re.... | Issue un.... |     2 |     2 |
+| text_value_b | text_value_b | C-4      | Joint pa.... | Joint pain   |     4 |     4 |
+| updated_date | updated_date | A-1      | 2021-10-03   | 2021-09-29   |     1 |     1 |
+| updated_date | updated_date | A-2      | 2021-11-27   | 2021-10-03   |     2 |     2 |
+| updated_date | updated_date | B-3      | 2021-10-20   | 2021-09-02   |     3 |     3 |
+| updated_date | updated_date | C-4      | 2021-10-13   | 2021-10-03   |     4 |     4 |
+| updated_date | updated_date | C-5      | 2021-10-14   | 2021-09-20   |     5 |     5 |
+| entered_date | entered_date | A-1      | 2021-11-30   | 2021-09-29   |     1 |     1 |
+| entered_date | entered_date | A-2      | 2021-11-30   | 2021-10-29   |     2 |     2 |
+| entered_date | entered_date | B-3      | 2021-11-21   | 2021-08-18   |     3 |     3 |
+| entered_date | entered_date | C-4      | 2021-11-11   | 2021-10-03   |     4 |     4 |
+| entered_date | entered_date | C-5      | 2021-11-16   | 2021-10-20   |     5 |     5 |
 
-modified_cdf_sum\$diffs.table {.table .lightable-paper
+modified_cdf_sum\$diffs.table {.table .lightable-paper .caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
 [`create_modified_data()`](https://mjfrigaard.github.io/dfdiffs/reference/create_modified_data.md)
@@ -305,7 +306,7 @@ modified <- create_modified_data(
 | updated_date  |               5 |
 | entered_date  |               5 |
 
-modified\$diffs_byvar {.table .lightable-paper
+modified\$diffs_byvar {.table .lightable-paper .caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
 | Variable name | join_var | Current Value                      | Previous Value   |
@@ -324,7 +325,7 @@ style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left:
 | entered_date  | C-4      | 2021-11-11                         | 2021-10-03       |
 | entered_date  | C-5      | 2021-11-16                         | 2021-10-20       |
 
-modified\$diffs {.table .lightable-paper
+modified\$diffs {.table .lightable-paper .caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
 ### Arguments

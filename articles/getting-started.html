@@ -12,7 +12,11 @@
 <link href="../deps/IBM_Plex_Sans_Condensed-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="getting-started">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="getting-started_files/libs/quarto-html/popper.min.js"></script><script src="getting-started_files/libs/quarto-html/tippy.umd.min.js"></script><link href="getting-started_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="getting-started_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<script src="getting-started_files/libs/core-js-2.5.3/shim.min.js"></script><script src="getting-started_files/libs/react-18.2.0/react.min.js"></script><script src="getting-started_files/libs/react-18.2.0/react-dom.min.js"></script><script src="getting-started_files/libs/reactwidget-2.0.0/react-tools.js"></script><link href="getting-started_files/libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="getting-started_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><link href="getting-started_files/libs/reactable-0.4.5/reactable.css" rel="stylesheet">
+<script src="getting-started_files/libs/reactable-binding-0.4.5/reactable.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="getting-started">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -51,6 +55,8 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Development</h6></li>
     <li><a class="dropdown-item" href="../articles/tests.html">Tests</a></li>
+    <li><a class="dropdown-item" href="../articles/code-health.html">Code health</a></li>
+    <li><a class="dropdown-item" href="../articles/code-complexity.html">Code complexity</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -72,45 +78,44 @@
 
 
   </div>
-</nav><div class="container template-article">
-
-
-
-<script src="getting-started_files/core-js-2.5.3/shim.min.js"></script><script src="getting-started_files/react-18.2.0/react.min.js"></script><script src="getting-started_files/react-18.2.0/react-dom.min.js"></script><script src="getting-started_files/reactwidget-2.0.0/react-tools.js"></script><link href="getting-started_files/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
-<script src="getting-started_files/htmlwidgets-1.6.4/htmlwidgets.js"></script><link href="getting-started_files/reactable-0.4.5/reactable.css" rel="stylesheet">
-<script src="getting-started_files/reactable-binding-0.4.5/reactable.js"></script><div class="row">
+</nav><div class="container template-quarto">
+<div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>getting-started</h1>
-            
-      
 
-      <div class="d-none name"><code>getting-started.Rmd</code></div>
+
+
+
+
+      <div class="d-none name"><code></code></div>
     </div>
 
-    
-    
-<div class="section level2">
-<h2 id="motivation">Motivation<a class="anchor" aria-label="anchor" href="#motivation"></a>
+
+
+
+
+
+    <section class="section level2"><h2 id="motivation">Motivation<a class="anchor" aria-label="anchor" href="#motivation"></a>
 </h2>
-<p>When a new version of a dataset arrives, the first thing we usually
-want to know is what changed since the last one. <code>dfdiffs</code>
-answers that with three questions:</p>
-<ol style="list-style-type: decimal">
+<p>When a new version of a dataset arrives, the first thing we usually want to know is what changed since the last one. <code>dfdiffs</code> answers that with three questions:</p>
+<ol type="1">
 <li>What rows are here now that weren’t here before?<br>
 </li>
 <li>What rows were here before that aren’t here now?<br>
 </li>
 <li>What values have been changed?</li>
 </ol>
-<div class="section level3">
-<h3 id="packages">Packages<a class="anchor" aria-label="anchor" href="#packages"></a>
+<section class="level2"><h3 id="packages">Packages<a class="anchor" aria-label="anchor" href="#packages"></a>
 </h3>
 <p>We’ll start by loading <code>dfdiffs</code>:</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mjfrigaard.github.io/dfdiffs/">dfdiffs</a></span><span class="op">)</span></span></code></pre></div>
+</div>
 <p>The code below loads the other packages used in this vignette:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://shiny.posit.co/" class="external-link">shiny</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-datatable.com" class="external-link">data.table</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://stringr.tidyverse.org" class="external-link">stringr</a></span><span class="op">)</span></span>
@@ -126,50 +131,40 @@ answers that with three questions:</p>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://larmarange.github.io/labelled/" class="external-link">labelled</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/ddsjoberg/gtsummary" class="external-link">gtsummary</a></span><span class="op">)</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="package-functions">Package functions<a class="anchor" aria-label="anchor" href="#package-functions"></a>
+</section><section class="level2"><h3 id="package-functions">Package functions<a class="anchor" aria-label="anchor" href="#package-functions"></a>
 </h3>
-<p><code>dfdiffs</code> has a function for each question above, and each
-function comes with a pair of example datasets that show how it works.
-We’ll walk through each pair below.</p>
-<div class="section level4">
-<h4 id="call-structure">Call structure<a class="anchor" aria-label="anchor" href="#call-structure"></a>
+<p><code>dfdiffs</code> has a function for each question above, and each function comes with a pair of example datasets that show how it works. We’ll walk through each pair below.</p>
+<section class="level3"><h4 id="call-structure">Call structure<a class="anchor" aria-label="anchor" href="#call-structure"></a>
 </h4>
-<p>The four comparison functions are built from a few small helpers, and
-the same functions power the package’s Shiny app. I generated the call
-trees in this section from the package source with <a href="https://github.com/mjfrigaard/stackcallr" class="external-link">stackcallr</a>
-(<code>pak::pak("mjfrigaard/stackcallr")</code>), and they only show
-functions defined in <code>dfdiffs</code>.</p>
-<p><code><a href="../reference/create_new_data.html">create_new_data()</a></code> and <code><a href="../reference/create_deleted_data.html">create_deleted_data()</a></code>
-answer the first two questions (new rows and deleted rows), and both
-rely on the same four helpers: <code><a href="../reference/anti_join_base.html">anti_join_base()</a></code>,
-<code><a href="../reference/select_cols.html">select_cols()</a></code>, <code><a href="../reference/rename_join_col.html">rename_join_col()</a></code>, and
-<code><a href="../reference/create_new_column.html">create_new_column()</a></code>. These helpers are written in base R,
-so no external comparison package is involved:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<p>The four comparison functions are built from a few small helpers, and the same functions power the package’s Shiny app. I generated the call trees in this section from the package source with <a href="https://github.com/mjfrigaard/stackcallr" class="external-link">stackcallr</a> (<code>pak::pak("mjfrigaard/stackcallr")</code>), and they only show functions defined in <code>dfdiffs</code>.</p>
+<p><code><a href="../reference/create_new_data.html">create_new_data()</a></code> and <code><a href="../reference/create_deleted_data.html">create_deleted_data()</a></code> answer the first two questions (new rows and deleted rows), and both rely on the same four helpers: <code><a href="../reference/anti_join_base.html">anti_join_base()</a></code>, <code><a href="../reference/select_cols.html">select_cols()</a></code>, <code><a href="../reference/rename_join_col.html">rename_join_col()</a></code>, and <code><a href="../reference/create_new_column.html">create_new_column()</a></code>. These helpers are written in base R, so no external comparison package is involved:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"create_new_data"</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
 <pre><code>█─create_new_data
 ├─anti_join_base
 ├─select_cols
 ├─rename_join_col
 └─create_new_column</code></pre>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"create_deleted_data"</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
 <pre><code>█─create_deleted_data
 ├─anti_join_base
 ├─select_cols
 ├─rename_join_col
 └─create_new_column</code></pre>
-<p><code><a href="../reference/create_changed_data.html">create_changed_data()</a></code> and
-<code><a href="../reference/create_modified_data.html">create_modified_data()</a></code> answer the third question (changed
-values), and both build on <code><a href="../reference/diff_values_by_key.html">diff_values_by_key()</a></code>.
-<code><a href="../reference/diff_values_by_key.html">diff_values_by_key()</a></code> compares matched rows column by column
-with <code><a href="../reference/compare_values.html">compare_values()</a></code>, which is tolerance-aware for numeric
-and date-time values and label-aware for factors. Any class mismatches
-are recorded with <code>class_diffs()</code>. The call tree for
-<code><a href="../reference/create_changed_data.html">create_changed_data()</a></code> is shown below:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+</div>
+</div>
+<p><code><a href="../reference/create_changed_data.html">create_changed_data()</a></code> and <code><a href="../reference/create_modified_data.html">create_modified_data()</a></code> answer the third question (changed values), and both build on <code><a href="../reference/diff_values_by_key.html">diff_values_by_key()</a></code>. <code><a href="../reference/diff_values_by_key.html">diff_values_by_key()</a></code> compares matched rows column by column with <code><a href="../reference/compare_values.html">compare_values()</a></code>, which is tolerance-aware for numeric and date-time values and label-aware for factors. Any class mismatches are recorded with <code>class_diffs()</code>. The call tree for <code><a href="../reference/create_changed_data.html">create_changed_data()</a></code> is shown below:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"create_changed_data"</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
 <pre><code>█─create_changed_data
 ├─select_cols
 ├─█─diff_values_by_key
@@ -177,13 +172,13 @@ are recorded with <code>class_diffs()</code>. The call tree for
 │ └─class_diffs
 ├─rename_join_col
 └─create_new_column</code></pre>
-<p>The Shiny app (<code><a href="../reference/launch_app.html">launch_app()</a></code>) wires these functions
-together with three modules (upload, select, and compare), and each
-module has a UI function and a server function. <code><a href="../reference/app_ui.html">app_ui()</a></code>
-and <code><a href="../reference/app_server.html">app_server()</a></code> assemble the modules. Setting
-<code>modules_only = TRUE</code> shows only this structure:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+</div>
+</div>
+<p>The Shiny app (<code><a href="../reference/launch_app.html">launch_app()</a></code>) wires these functions together with three modules (upload, select, and compare), and each module has a UI function and a server function. <code><a href="../reference/app_ui.html">app_ui()</a></code> and <code><a href="../reference/app_server.html">app_server()</a></code> assemble the modules. Setting <code>modules_only = TRUE</code> shows only this structure:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"launch_app"</span>, modules_only <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
 <pre><code>█─launch_app
 ├─█─app_ui
 │ ├─mod_upload_ui
@@ -193,13 +188,13 @@ and <code><a href="../reference/app_server.html">app_server()</a></code> assembl
   ├─mod_upload_server
   ├─mod_select_server
   └─mod_compare_server</code></pre>
-<p>The fuller tree below adds the helpers each module calls.
-<code><a href="../reference/dfdiffs_fresh_theme.html">dfdiffs_fresh_theme()</a></code> supplies the app’s theme.
-<code>max_depth = 3</code> stops the tree at the functions each module
-server calls directly, and the trees for those functions appear above
-and in their own vignettes:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+</div>
+</div>
+<p>The fuller tree below adds the helpers each module calls. <code><a href="../reference/dfdiffs_fresh_theme.html">dfdiffs_fresh_theme()</a></code> supplies the app’s theme. <code>max_depth = 3</code> stops the tree at the functions each module server calls directly, and the trees for those functions appear above and in their own vignettes:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"launch_app"</span>, max_depth <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
 <pre><code>█─launch_app
 ├─█─app_ui
 │ ├─dfdiffs_fresh_theme
@@ -232,228 +227,361 @@ and in their own vignettes:</p>
     └─create_comparison_report</code></pre>
 </div>
 </div>
-<div class="section level3">
-<h3 id="what-rows-are-here-now-that-werent-here-before">
+</section></section><section class="level2"><h3 id="what-rows-are-here-now-that-werent-here-before">
 <em>What rows are here now that weren’t here before?</em><a class="anchor" aria-label="anchor" href="#what-rows-are-here-now-that-werent-here-before"></a>
 </h3>
-<p>To find new rows, we’ll compare <code>T1Data</code> and
-<code>T2Data</code>, then check the result against
-<code>NewData</code>.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<p>To find new rows, we’ll compare <code>T1Data</code> and <code>T2Data</code>, then check the result against <code>NewData</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">T1Data</span> <span class="op">&lt;-</span> <span class="fu">dfdiffs</span><span class="fu">::</span><span class="va"><a href="../reference/T1Data.html">T1Data</a></span></span>
 <span><span class="va">T2Data</span> <span class="op">&lt;-</span> <span class="fu">dfdiffs</span><span class="fu">::</span><span class="va"><a href="../reference/T2Data.html">T2Data</a></span></span>
 <span><span class="va">NewData</span> <span class="op">&lt;-</span> <span class="fu">dfdiffs</span><span class="fu">::</span><span class="va"><a href="../reference/NewData.html">NewData</a></span></span></code></pre></div>
-<div class="section level4">
-<h4 id="timepoint-1-data-original">Timepoint 1 data (original)<a class="anchor" aria-label="anchor" href="#timepoint-1-data-original"></a>
-</h4>
-<p><code>T1Data</code> represents data collected at the first timepoint
-(T1).</p>
-<p><strong><code>T1Data</code></strong>: Simulated ‘time-point 1’
-data</p>
-<div class="reactable html-widget html-fill-item" id="htmlwidget-ac96cb3ee4656e2e9ec3" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-ac96cb3ee4656e2e9ec3">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject":["A","A","B","C","D","D"],"record":[1,2,3,4,5,6],"start_date":["2022-01-28","2022-01-25","2022-01-26","2022-01-29","2022-01-30","2022-01-27"],"mid_date":["2022-03-20","2022-03-15","2022-03-19","2022-03-18","2022-03-16","2022-03-17"],"end_date":["2022-03-30","2022-03-29","2022-03-25","2022-03-27","2022-03-26","2022-03-31"],"text_var":["Patient reports mild headache after morning dose.","Patient reports occasional nausea following meals.","Patient reports persistent fatigue throughout the day.","Patient reports brief dizziness upon standing.","Patient reports mild rash on the left forearm.","Patient reports low-grade fever in the evening."],"factor_var":["headache","nausea","fatigue","dizziness","rash","fever"]},"columns":[{"id":"subject","name":"subject","type":"character"},{"id":"record","name":"record","type":"numeric"},{"id":"start_date","name":"start_date","type":"Date"},{"id":"mid_date","name":"mid_date","type":"Date"},{"id":"end_date","name":"end_date","type":"Date"},{"id":"text_var","name":"text_var","type":"character"},{"id":"factor_var","name":"factor_var","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"37eb7ddc43bb1d2836604f62ba1752bb"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
-<div class="section level4">
-<h4 id="timepoint-2-data-new">Timepoint 2 data (new)<a class="anchor" aria-label="anchor" href="#timepoint-2-data-new"></a>
+<section class="level3"><h4 id="timepoint-1-data-original">Timepoint 1 data (original)<a class="anchor" aria-label="anchor" href="#timepoint-1-data-original"></a>
 </h4>
-<p><code>T2Data</code> is the ‘new’ dataset, representing data collected
-at the second timepoint (T2).</p>
-<p><strong><code>T2Data</code></strong>: Simulated ‘time-point 2’
-data</p>
-<div class="reactable html-widget html-fill-item" id="htmlwidget-e5c8c404fe174e4c81bd" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-e5c8c404fe174e4c81bd">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject":["D","D","D","C","B","B","A","A","A"],"record":[5,6,5,4,3,4,1,2,2],"start_date":["2022-01-30","2022-01-27","2022-04-04","2022-01-29","2022-01-26","2022-04-02","2022-01-28","2022-01-25","2022-04-04"],"mid_date":["2022-03-16","2022-03-17","2022-04-13","2022-03-18","2022-03-19","2022-04-14","2022-03-20","2022-03-15","2022-04-15"],"end_date":["2022-03-26","2022-03-31","2022-04-22","2022-03-27","2022-03-25","2022-04-20","2022-03-30","2022-03-29","2022-04-21"],"text_var":["Patient reports mild rash on the left forearm.","Patient reports low-grade fever in the evening.","Patient reports lower back pain after activity.","Patient reports brief dizziness upon standing.","Patient reports persistent fatigue throughout the day.","Patient reports difficulty sleeping through the night.","Patient reports mild headache after morning dose.","Patient reports occasional nausea following meals.","Patient reports dry cough lasting several days."],"factor_var":["rash","fever","back pain","dizziness","fatigue","insomnia","headache","nausea","cough"]},"columns":[{"id":"subject","name":"subject","type":"character"},{"id":"record","name":"record","type":"numeric"},{"id":"start_date","name":"start_date","type":"Date"},{"id":"mid_date","name":"mid_date","type":"Date"},{"id":"end_date","name":"end_date","type":"Date"},{"id":"text_var","name":"text_var","type":"character"},{"id":"factor_var","name":"factor_var","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"e8d4467080fe3a18bc34bff9954cbdc1"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<p><code>T1Data</code> represents data collected at the first timepoint (T1).</p>
+<p><strong><code>T1Data</code></strong>: Simulated ‘time-point 1’ data</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-fa26b03d137c4a2ac6c6" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-fa26b03d137c4a2ac6c6">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject":["A","A","B","C","D","D"],"record":[1,2,3,4,5,6],"start_date":["2022-01-28","2022-01-25","2022-01-26","2022-01-29","2022-01-30","2022-01-27"],"mid_date":["2022-03-20","2022-03-15","2022-03-19","2022-03-18","2022-03-16","2022-03-17"],"end_date":["2022-03-30","2022-03-29","2022-03-25","2022-03-27","2022-03-26","2022-03-31"],"text_var":["Patient reports mild headache after morning dose.","Patient reports occasional nausea following meals.","Patient reports persistent fatigue throughout the day.","Patient reports brief dizziness upon standing.","Patient reports mild rash on the left forearm.","Patient reports low-grade fever in the evening."],"factor_var":["headache","nausea","fatigue","dizziness","rash","fever"]},"columns":[{"id":"subject","name":"subject","type":"character"},{"id":"record","name":"record","type":"numeric"},{"id":"start_date","name":"start_date","type":"Date"},{"id":"mid_date","name":"mid_date","type":"Date"},{"id":"end_date","name":"end_date","type":"Date"},{"id":"text_var","name":"text_var","type":"character"},{"id":"factor_var","name":"factor_var","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"37eb7ddc43bb1d2836604f62ba1752bb"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
-<div class="section level4">
-<h4 id="create_new_data">
+</div>
+</section><section class="level3"><h4 id="timepoint-2-data-new">Timepoint 2 data (new)<a class="anchor" aria-label="anchor" href="#timepoint-2-data-new"></a>
+</h4>
+<p><code>T2Data</code> is the ‘new’ dataset, representing data collected at the second timepoint (T2).</p>
+<p><strong><code>T2Data</code></strong>: Simulated ‘time-point 2’ data</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-fea7186d963ca8521a88" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-fea7186d963ca8521a88">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject":["D","D","D","C","B","B","A","A","A"],"record":[5,6,5,4,3,4,1,2,2],"start_date":["2022-01-30","2022-01-27","2022-04-04","2022-01-29","2022-01-26","2022-04-02","2022-01-28","2022-01-25","2022-04-04"],"mid_date":["2022-03-16","2022-03-17","2022-04-13","2022-03-18","2022-03-19","2022-04-14","2022-03-20","2022-03-15","2022-04-15"],"end_date":["2022-03-26","2022-03-31","2022-04-22","2022-03-27","2022-03-25","2022-04-20","2022-03-30","2022-03-29","2022-04-21"],"text_var":["Patient reports mild rash on the left forearm.","Patient reports low-grade fever in the evening.","Patient reports lower back pain after activity.","Patient reports brief dizziness upon standing.","Patient reports persistent fatigue throughout the day.","Patient reports difficulty sleeping through the night.","Patient reports mild headache after morning dose.","Patient reports occasional nausea following meals.","Patient reports dry cough lasting several days."],"factor_var":["rash","fever","back pain","dizziness","fatigue","insomnia","headache","nausea","cough"]},"columns":[{"id":"subject","name":"subject","type":"character"},{"id":"record","name":"record","type":"numeric"},{"id":"start_date","name":"start_date","type":"Date"},{"id":"mid_date","name":"mid_date","type":"Date"},{"id":"end_date","name":"end_date","type":"Date"},{"id":"text_var","name":"text_var","type":"character"},{"id":"factor_var","name":"factor_var","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"e8d4467080fe3a18bc34bff9954cbdc1"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section><section class="level3"><h4 id="create_new_data">
 <code>create_new_data()</code><a class="anchor" aria-label="anchor" href="#create_new_data"></a>
 </h4>
-<p><code><a href="../reference/create_new_data.html">create_new_data()</a></code> returns the ‘new data’ (i.e., the rows
-that are here now but weren’t here before). We pass the newer dataset to
-<code>compare</code> and the original dataset to <code>base</code>:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<p><code><a href="../reference/create_new_data.html">create_new_data()</a></code> returns the ‘new data’ (i.e., the rows that are here now but weren’t here before). We pass the newer dataset to <code>compare</code> and the original dataset to <code>base</code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/create_new_data.html">create_new_data</a></span><span class="op">(</span></span>
 <span>  compare <span class="op">=</span> <span class="va">T2Data</span>, </span>
 <span>  base <span class="op">=</span> <span class="va">T1Data</span><span class="op">)</span></span></code></pre></div>
-<p>Output from <strong><code><a href="../reference/create_new_data.html">create_new_data()</a></code></strong>:
-Differences between ‘time-point 1’ and ‘time-point 2’</p>
-<div class="reactable html-widget html-fill-item" id="htmlwidget-36aa3d2a04d42bbc2145" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-36aa3d2a04d42bbc2145">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject":["D","B","A"],"record":["5","4","2"],"start_date":["2022-04-04","2022-04-02","2022-04-04"],"mid_date":["2022-04-13","2022-04-14","2022-04-15"],"end_date":["2022-04-22","2022-04-20","2022-04-21"],"text_var":["Patient reports lower back pain after activity.","Patient reports difficulty sleeping through the night.","Patient reports dry cough lasting several days."],"factor_var":["back pain","insomnia","cough"]},"columns":[{"id":"subject","name":"subject","type":"character"},{"id":"record","name":"record","type":"character"},{"id":"start_date","name":"start_date","type":"character"},{"id":"mid_date","name":"mid_date","type":"character"},{"id":"end_date","name":"end_date","type":"character"},{"id":"text_var","name":"text_var","type":"character"},{"id":"factor_var","name":"factor_var","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"b720567f4d9b7d7cced30e9ec08735f1"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script><p>We can confirm this output is correct by checking it against the
-stored <code>NewData</code> dataset. The two tables should match.</p>
-<p><strong><code>NewData</code></strong>: stored differences from
-<code><a href="../reference/create_new_data.html">create_new_data()</a></code></p>
-<div class="reactable html-widget html-fill-item" id="htmlwidget-febe03efa1a2d8d52a86" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-febe03efa1a2d8d52a86">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject":["D","B","A"],"record":["5","4","2"],"start_date":["2022-04-04","2022-04-02","2022-04-04"],"mid_date":["2022-04-13","2022-04-14","2022-04-15"],"end_date":["2022-04-22","2022-04-20","2022-04-21"],"text_var":["Patient reports lower back pain after activity.","Patient reports difficulty sleeping through the night.","Patient reports dry cough lasting several days."],"factor_var":["back pain","insomnia","cough"]},"columns":[{"id":"subject","name":"subject","type":"character"},{"id":"record","name":"record","type":"character"},{"id":"start_date","name":"start_date","type":"Date"},{"id":"mid_date","name":"mid_date","type":"Date"},{"id":"end_date","name":"end_date","type":"Date"},{"id":"text_var","name":"text_var","type":"character"},{"id":"factor_var","name":"factor_var","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"94e2c6b60204120b3836e4a4613d6f62"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p>Output from <strong><code><a href="../reference/create_new_data.html">create_new_data()</a></code></strong>: Differences between ‘time-point 1’ and ‘time-point 2’</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-a2798142d6ec1aa9a983" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-a2798142d6ec1aa9a983">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject":["D","B","A"],"record":["5","4","2"],"start_date":["2022-04-04","2022-04-02","2022-04-04"],"mid_date":["2022-04-13","2022-04-14","2022-04-15"],"end_date":["2022-04-22","2022-04-20","2022-04-21"],"text_var":["Patient reports lower back pain after activity.","Patient reports difficulty sleeping through the night.","Patient reports dry cough lasting several days."],"factor_var":["back pain","insomnia","cough"]},"columns":[{"id":"subject","name":"subject","type":"character"},{"id":"record","name":"record","type":"character"},{"id":"start_date","name":"start_date","type":"character"},{"id":"mid_date","name":"mid_date","type":"character"},{"id":"end_date","name":"end_date","type":"character"},{"id":"text_var","name":"text_var","type":"character"},{"id":"factor_var","name":"factor_var","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"b720567f4d9b7d7cced30e9ec08735f1"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
-<div class="section level3">
-<h3 id="what-rows-were-here-before-that-arent-here-now">
+<p>We can confirm this output is correct by checking it against the stored <code>NewData</code> dataset. The two tables should match.</p>
+<p><strong><code>NewData</code></strong>: stored differences from <code><a href="../reference/create_new_data.html">create_new_data()</a></code></p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-fec591d29f6d4fbef55d" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-fec591d29f6d4fbef55d">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject":["D","B","A"],"record":["5","4","2"],"start_date":["2022-04-04","2022-04-02","2022-04-04"],"mid_date":["2022-04-13","2022-04-14","2022-04-15"],"end_date":["2022-04-22","2022-04-20","2022-04-21"],"text_var":["Patient reports lower back pain after activity.","Patient reports difficulty sleeping through the night.","Patient reports dry cough lasting several days."],"factor_var":["back pain","insomnia","cough"]},"columns":[{"id":"subject","name":"subject","type":"character"},{"id":"record","name":"record","type":"character"},{"id":"start_date","name":"start_date","type":"Date"},{"id":"mid_date","name":"mid_date","type":"Date"},{"id":"end_date","name":"end_date","type":"Date"},{"id":"text_var","name":"text_var","type":"character"},{"id":"factor_var","name":"factor_var","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"94e2c6b60204120b3836e4a4613d6f62"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section></section><section class="level2"><h3 id="what-rows-were-here-before-that-arent-here-now">
 <em>What rows were here before that aren’t here now?</em><a class="anchor" aria-label="anchor" href="#what-rows-were-here-before-that-arent-here-now"></a>
 </h3>
-<p>To test for deleted data, we’ll compare <code>CompleteData</code> and
-<code>IncompleteData</code>, then check the result against
-<code>DeletedData</code>.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<p>To test for deleted data, we’ll compare <code>CompleteData</code> and <code>IncompleteData</code>, then check the result against <code>DeletedData</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">CompleteData</span> <span class="op">&lt;-</span> <span class="fu">dfdiffs</span><span class="fu">::</span><span class="va"><a href="../reference/CompleteData.html">CompleteData</a></span></span>
 <span><span class="va">IncompleteData</span> <span class="op">&lt;-</span> <span class="fu">dfdiffs</span><span class="fu">::</span><span class="va"><a href="../reference/IncompleteData.html">IncompleteData</a></span></span>
 <span><span class="va">DeletedData</span> <span class="op">&lt;-</span> <span class="fu">dfdiffs</span><span class="fu">::</span><span class="va"><a href="../reference/DeletedData.html">DeletedData</a></span></span></code></pre></div>
-<div class="section level4">
-<h4 id="a-complete-dataset">A complete dataset<a class="anchor" aria-label="anchor" href="#a-complete-dataset"></a>
-</h4>
-<p><code>CompleteData</code> is the full dataset, before any rows were
-removed.</p>
-<p><strong><code>CompleteData</code></strong>: simulated data for
-checking ‘deleted data’</p>
-<div class="reactable html-widget html-fill-item" id="htmlwidget-1fb4450895fe099f74a1" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-1fb4450895fe099f74a1">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject":["A","A","B","B","C","D","A","B","D"],"record":[1,2,1,2,1,1,3,3,2],"start_date":["2021-12-28","2021-12-28","2021-12-26","2021-12-26","2021-12-30","2021-12-27","2021-12-28","2021-12-26","2021-12-27"],"mid_date":["2022-01-27","2022-01-27","2022-01-25","2022-01-25","2022-01-29","2022-01-26","2022-01-27","2022-01-25","2022-01-26"],"end_date":["2022-02-26","2022-02-26","2022-02-24","2022-02-24","2022-02-28","2022-02-25","2022-02-26","2022-02-24","2022-02-25"],"text_var":["Vital signs recorded at screening visit.","Concomitant medication reported at baseline.","Laboratory sample collected for hematology panel.","ECG performed during screening assessment.","Physical exam completed with no abnormalities noted.","Medical history reviewed and confirmed complete.","Vital signs recorded at follow-up visit.","Concomitant medication updated at visit two.","Laboratory sample collected for chemistry panel."],"factor_var":["vitals","conmed","labs","ecg","exam","history","vitals","conmed","labs"]},"columns":[{"id":"subject","name":"subject","type":"character"},{"id":"record","name":"record","type":"numeric"},{"id":"start_date","name":"start_date","type":"Date"},{"id":"mid_date","name":"mid_date","type":"Date"},{"id":"end_date","name":"end_date","type":"Date"},{"id":"text_var","name":"text_var","type":"character"},{"id":"factor_var","name":"factor_var","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"dc21e821cb38c739986ff651ae50add7"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
-<div class="section level4">
-<h4 id="an-incomplete-dataset">An incomplete dataset<a class="anchor" aria-label="anchor" href="#an-incomplete-dataset"></a>
+<section class="level3"><h4 id="a-complete-dataset">A complete dataset<a class="anchor" aria-label="anchor" href="#a-complete-dataset"></a>
 </h4>
-<p><code>IncompleteData</code> is a copy of <code>CompleteData</code>
-with some rows removed.</p>
-<p><strong><code>IncompleteData</code></strong>: simulated data for
-checking ‘deleted data’</p>
-<div class="reactable html-widget html-fill-item" id="htmlwidget-10b3b7155e8045a1b2ad" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-10b3b7155e8045a1b2ad">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject":["A","B","B","A","D"],"record":[1,1,2,3,2],"start_date":["2021-12-28","2021-12-26","2021-12-26","2021-12-28","2021-12-27"],"mid_date":["2022-01-27","2022-01-25","2022-01-25","2022-01-27","2022-01-26"],"end_date":["2022-02-26","2022-02-24","2022-02-24","2022-02-26","2022-02-25"],"text_var":["Vital signs recorded at screening visit.","Laboratory sample collected for hematology panel.","ECG performed during screening assessment.","Vital signs recorded at follow-up visit.","Laboratory sample collected for chemistry panel."],"factor_var":["vitals","labs","ecg","vitals","labs"]},"columns":[{"id":"subject","name":"subject","type":"character"},{"id":"record","name":"record","type":"numeric"},{"id":"start_date","name":"start_date","type":"Date"},{"id":"mid_date","name":"mid_date","type":"Date"},{"id":"end_date","name":"end_date","type":"Date"},{"id":"text_var","name":"text_var","type":"character"},{"id":"factor_var","name":"factor_var","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"9c3ef4388f014612b1fed39532c7a36c"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<p><code>CompleteData</code> is the full dataset, before any rows were removed.</p>
+<p><strong><code>CompleteData</code></strong>: simulated data for checking ‘deleted data’</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-cc8654e26c043eb1556e" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-cc8654e26c043eb1556e">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject":["A","A","B","B","C","D","A","B","D"],"record":[1,2,1,2,1,1,3,3,2],"start_date":["2021-12-28","2021-12-28","2021-12-26","2021-12-26","2021-12-30","2021-12-27","2021-12-28","2021-12-26","2021-12-27"],"mid_date":["2022-01-27","2022-01-27","2022-01-25","2022-01-25","2022-01-29","2022-01-26","2022-01-27","2022-01-25","2022-01-26"],"end_date":["2022-02-26","2022-02-26","2022-02-24","2022-02-24","2022-02-28","2022-02-25","2022-02-26","2022-02-24","2022-02-25"],"text_var":["Vital signs recorded at screening visit.","Concomitant medication reported at baseline.","Laboratory sample collected for hematology panel.","ECG performed during screening assessment.","Physical exam completed with no abnormalities noted.","Medical history reviewed and confirmed complete.","Vital signs recorded at follow-up visit.","Concomitant medication updated at visit two.","Laboratory sample collected for chemistry panel."],"factor_var":["vitals","conmed","labs","ecg","exam","history","vitals","conmed","labs"]},"columns":[{"id":"subject","name":"subject","type":"character"},{"id":"record","name":"record","type":"numeric"},{"id":"start_date","name":"start_date","type":"Date"},{"id":"mid_date","name":"mid_date","type":"Date"},{"id":"end_date","name":"end_date","type":"Date"},{"id":"text_var","name":"text_var","type":"character"},{"id":"factor_var","name":"factor_var","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"dc21e821cb38c739986ff651ae50add7"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
-<div class="section level4">
-<h4 id="create_deleted_data">
+</div>
+</section><section class="level3"><h4 id="an-incomplete-dataset">An incomplete dataset<a class="anchor" aria-label="anchor" href="#an-incomplete-dataset"></a>
+</h4>
+<p><code>IncompleteData</code> is a copy of <code>CompleteData</code> with some rows removed.</p>
+<p><strong><code>IncompleteData</code></strong>: simulated data for checking ‘deleted data’</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-d3c5abd36950dd530f5f" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-d3c5abd36950dd530f5f">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject":["A","B","B","A","D"],"record":[1,1,2,3,2],"start_date":["2021-12-28","2021-12-26","2021-12-26","2021-12-28","2021-12-27"],"mid_date":["2022-01-27","2022-01-25","2022-01-25","2022-01-27","2022-01-26"],"end_date":["2022-02-26","2022-02-24","2022-02-24","2022-02-26","2022-02-25"],"text_var":["Vital signs recorded at screening visit.","Laboratory sample collected for hematology panel.","ECG performed during screening assessment.","Vital signs recorded at follow-up visit.","Laboratory sample collected for chemistry panel."],"factor_var":["vitals","labs","ecg","vitals","labs"]},"columns":[{"id":"subject","name":"subject","type":"character"},{"id":"record","name":"record","type":"numeric"},{"id":"start_date","name":"start_date","type":"Date"},{"id":"mid_date","name":"mid_date","type":"Date"},{"id":"end_date","name":"end_date","type":"Date"},{"id":"text_var","name":"text_var","type":"character"},{"id":"factor_var","name":"factor_var","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"9c3ef4388f014612b1fed39532c7a36c"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section><section class="level3"><h4 id="create_deleted_data">
 <code>create_deleted_data()</code><a class="anchor" aria-label="anchor" href="#create_deleted_data"></a>
 </h4>
-<p><code><a href="../reference/create_deleted_data.html">create_deleted_data()</a></code> returns the rows in
-<code>base</code> that are missing from <code>compare</code>. Here, that
-means the rows in <code>CompleteData</code> that were dropped from
-<code>IncompleteData</code>:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<p><code><a href="../reference/create_deleted_data.html">create_deleted_data()</a></code> returns the rows in <code>base</code> that are missing from <code>compare</code>. Here, that means the rows in <code>CompleteData</code> that were dropped from <code>IncompleteData</code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/create_deleted_data.html">create_deleted_data</a></span><span class="op">(</span></span>
 <span>  compare <span class="op">=</span> <span class="va">IncompleteData</span>, </span>
 <span>  base <span class="op">=</span> <span class="va">CompleteData</span><span class="op">)</span> </span></code></pre></div>
-<p>Output from <strong><code><a href="../reference/create_deleted_data.html">create_deleted_data()</a></code></strong>:
-Differences between <code>CompleteData</code> and
-<code>IncompleteData</code></p>
-<div class="reactable html-widget html-fill-item" id="htmlwidget-4018eef1a407a0df6b52" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-4018eef1a407a0df6b52">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject":["A","B","C","D"],"record":["2","3","1","1"],"start_date":["2021-12-28","2021-12-26","2021-12-30","2021-12-27"],"mid_date":["2022-01-27","2022-01-25","2022-01-29","2022-01-26"],"end_date":["2022-02-26","2022-02-24","2022-02-28","2022-02-25"],"text_var":["Concomitant medication reported at baseline.","Concomitant medication updated at visit two.","Physical exam completed with no abnormalities noted.","Medical history reviewed and confirmed complete."],"factor_var":["conmed","conmed","exam","history"]},"columns":[{"id":"subject","name":"subject","type":"character"},{"id":"record","name":"record","type":"character"},{"id":"start_date","name":"start_date","type":"character"},{"id":"mid_date","name":"mid_date","type":"character"},{"id":"end_date","name":"end_date","type":"character"},{"id":"text_var","name":"text_var","type":"character"},{"id":"factor_var","name":"factor_var","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"c697c2f19a83031b434050d1538b17cc"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
-<div class="section level4">
-<h4 id="the-deleted-data">The deleted data<a class="anchor" aria-label="anchor" href="#the-deleted-data"></a>
+<p>Output from <strong><code><a href="../reference/create_deleted_data.html">create_deleted_data()</a></code></strong>: Differences between <code>CompleteData</code> and <code>IncompleteData</code></p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-7edeff0fafa3d2e9b6c2" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-7edeff0fafa3d2e9b6c2">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject":["A","B","C","D"],"record":["2","3","1","1"],"start_date":["2021-12-28","2021-12-26","2021-12-30","2021-12-27"],"mid_date":["2022-01-27","2022-01-25","2022-01-29","2022-01-26"],"end_date":["2022-02-26","2022-02-24","2022-02-28","2022-02-25"],"text_var":["Concomitant medication reported at baseline.","Concomitant medication updated at visit two.","Physical exam completed with no abnormalities noted.","Medical history reviewed and confirmed complete."],"factor_var":["conmed","conmed","exam","history"]},"columns":[{"id":"subject","name":"subject","type":"character"},{"id":"record","name":"record","type":"character"},{"id":"start_date","name":"start_date","type":"character"},{"id":"mid_date","name":"mid_date","type":"character"},{"id":"end_date","name":"end_date","type":"character"},{"id":"text_var","name":"text_var","type":"character"},{"id":"factor_var","name":"factor_var","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"c697c2f19a83031b434050d1538b17cc"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section><section class="level3"><h4 id="the-deleted-data">The deleted data<a class="anchor" aria-label="anchor" href="#the-deleted-data"></a>
 </h4>
-<p>The output above matches the data stored in <code>DeletedData</code>,
-which confirms the deleted rows were identified correctly.</p>
-<p><strong><code>DeletedData</code></strong>: Output from
-<strong><code><a href="../reference/create_deleted_data.html">create_deleted_data()</a></code></strong></p>
-<div class="reactable html-widget html-fill-item" id="htmlwidget-5b1b2f4ad92281566982" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-5b1b2f4ad92281566982">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject":["A","B","C","D"],"record":[2,3,1,1],"start_date":["2021-12-28","2021-12-26","2021-12-30","2021-12-27"],"mid_date":["2022-01-27","2022-01-25","2022-01-29","2022-01-26"],"end_date":["2022-02-26","2022-02-24","2022-02-28","2022-02-25"],"text_var":["Concomitant medication reported at baseline.","Concomitant medication updated at visit two.","Physical exam completed with no abnormalities noted.","Medical history reviewed and confirmed complete."],"factor_var":["conmed","conmed","exam","history"]},"columns":[{"id":"subject","name":"subject","type":"character"},{"id":"record","name":"record","type":"numeric"},{"id":"start_date","name":"start_date","type":"Date"},{"id":"mid_date","name":"mid_date","type":"Date"},{"id":"end_date","name":"end_date","type":"Date"},{"id":"text_var","name":"text_var","type":"character"},{"id":"factor_var","name":"factor_var","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"db8850bf467de1cbc81ae6db26448101"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<p>The output above matches the data stored in <code>DeletedData</code>, which confirms the deleted rows were identified correctly.</p>
+<p><strong><code>DeletedData</code></strong>: Output from <strong><code><a href="../reference/create_deleted_data.html">create_deleted_data()</a></code></strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-7ac282eef1968a871015" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-7ac282eef1968a871015">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject":["A","B","C","D"],"record":[2,3,1,1],"start_date":["2021-12-28","2021-12-26","2021-12-30","2021-12-27"],"mid_date":["2022-01-27","2022-01-25","2022-01-29","2022-01-26"],"end_date":["2022-02-26","2022-02-24","2022-02-28","2022-02-25"],"text_var":["Concomitant medication reported at baseline.","Concomitant medication updated at visit two.","Physical exam completed with no abnormalities noted.","Medical history reviewed and confirmed complete."],"factor_var":["conmed","conmed","exam","history"]},"columns":[{"id":"subject","name":"subject","type":"character"},{"id":"record","name":"record","type":"numeric"},{"id":"start_date","name":"start_date","type":"Date"},{"id":"mid_date","name":"mid_date","type":"Date"},{"id":"end_date","name":"end_date","type":"Date"},{"id":"text_var","name":"text_var","type":"character"},{"id":"factor_var","name":"factor_var","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"db8850bf467de1cbc81ae6db26448101"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
-<div class="section level3">
-<h3 id="what-values-have-been-changed">
+</section></section><section class="level2"><h3 id="what-values-have-been-changed">
 <em>What values have been changed?</em><a class="anchor" aria-label="anchor" href="#what-values-have-been-changed"></a>
 </h3>
-<p><code>dfdiffs</code> has two functions for this question:
-<code><a href="../reference/create_changed_data.html">create_changed_data()</a></code> and
-<code><a href="../reference/create_modified_data.html">create_modified_data()</a></code>. Both build on the same base-R
-engine (<code><a href="../reference/diff_values_by_key.html">diff_values_by_key()</a></code> and
-<code><a href="../reference/compare_values.html">compare_values()</a></code>), and they differ only in the shape of
-their output. <code><a href="../reference/create_changed_data.html">create_changed_data()</a></code> returns
-<code>$num_diffs</code> and <code>$var_diffs</code>, which
-<code><a href="../reference/compare_data.html">compare_data()</a></code> uses. <code><a href="../reference/create_modified_data.html">create_modified_data()</a></code>
-returns <code>$diffs_byvar</code> and <code>$diffs</code>, which the
-app’s compare module (<code>mod_compare</code>) and
-<code><a href="../reference/create_comparison_report.html">create_comparison_report()</a></code> use.</p>
-<p>To check for changed values, we’ll compare <code>InitialData</code>
-and <code>ChangedData</code>:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<p><code>dfdiffs</code> has two functions for this question: <code><a href="../reference/create_changed_data.html">create_changed_data()</a></code> and <code><a href="../reference/create_modified_data.html">create_modified_data()</a></code>. Both build on the same base-R engine (<code><a href="../reference/diff_values_by_key.html">diff_values_by_key()</a></code> and <code><a href="../reference/compare_values.html">compare_values()</a></code>), and they differ only in the shape of their output. <code><a href="../reference/create_changed_data.html">create_changed_data()</a></code> returns <code>$num_diffs</code> and <code>$var_diffs</code>, which <code><a href="../reference/compare_data.html">compare_data()</a></code> uses. <code><a href="../reference/create_modified_data.html">create_modified_data()</a></code> returns <code>$diffs_byvar</code> and <code>$diffs</code>, which the app’s compare module (<code>mod_compare</code>) and <code><a href="../reference/create_comparison_report.html">create_comparison_report()</a></code> use.</p>
+<p>To check for changed values, we’ll compare <code>InitialData</code> and <code>ChangedData</code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">InitialData</span> <span class="op">&lt;-</span> <span class="fu">dfdiffs</span><span class="fu">::</span><span class="va"><a href="../reference/InitialData.html">InitialData</a></span></span>
 <span><span class="va">ChangedData</span> <span class="op">&lt;-</span> <span class="fu">dfdiffs</span><span class="fu">::</span><span class="va"><a href="../reference/ChangedData.html">ChangedData</a></span></span></code></pre></div>
-<div class="section level4">
-<h4 id="initial-data">Initial data<a class="anchor" aria-label="anchor" href="#initial-data"></a>
+</div>
+<section class="level3"><h4 id="initial-data">Initial data<a class="anchor" aria-label="anchor" href="#initial-data"></a>
 </h4>
 <p><code>InitialData</code> is the original version of the data.</p>
-<p><strong><code>InitialData</code></strong>: simulated data for
-checking ‘changed/modified data’</p>
-<div class="reactable html-widget html-fill-item" id="htmlwidget-25c3e940e6859592f801" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-25c3e940e6859592f801">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject_id":["A","A","B","C","C"],"record":[1,2,3,4,5],"text_value_a":["Issue unresolved","Issue unresolved","Issue resolved","Issue resolved","Issue resolved"],"text_value_b":["Fatigue","Fatigue","Fever","Joint pain","Joint pain"],"created_date":["2021-07-29","2021-07-29","2021-07-16","2021-08-24","2021-08-24"],"updated_date":["2021-09-29","2021-10-03","2021-09-02","2021-10-03","2021-09-20"],"entered_date":["2021-09-29","2021-10-29","2021-08-18","2021-10-03","2021-10-20"]},"columns":[{"id":"subject_id","name":"subject_id","type":"character"},{"id":"record","name":"record","type":"numeric"},{"id":"text_value_a","name":"text_value_a","type":"character"},{"id":"text_value_b","name":"text_value_b","type":"character"},{"id":"created_date","name":"created_date","type":"Date"},{"id":"updated_date","name":"updated_date","type":"Date"},{"id":"entered_date","name":"entered_date","type":"Date"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"4a8962c3c83d415d31afc628132191c0"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<p><strong><code>InitialData</code></strong>: simulated data for checking ‘changed/modified data’</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-b86c03c0ee098db77391" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-b86c03c0ee098db77391">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject_id":["A","A","B","C","C"],"record":[1,2,3,4,5],"text_value_a":["Issue unresolved","Issue unresolved","Issue resolved","Issue resolved","Issue resolved"],"text_value_b":["Fatigue","Fatigue","Fever","Joint pain","Joint pain"],"created_date":["2021-07-29","2021-07-29","2021-07-16","2021-08-24","2021-08-24"],"updated_date":["2021-09-29","2021-10-03","2021-09-02","2021-10-03","2021-09-20"],"entered_date":["2021-09-29","2021-10-29","2021-08-18","2021-10-03","2021-10-20"]},"columns":[{"id":"subject_id","name":"subject_id","type":"character"},{"id":"record","name":"record","type":"numeric"},{"id":"text_value_a","name":"text_value_a","type":"character"},{"id":"text_value_b","name":"text_value_b","type":"character"},{"id":"created_date","name":"created_date","type":"Date"},{"id":"updated_date","name":"updated_date","type":"Date"},{"id":"entered_date","name":"entered_date","type":"Date"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"4a8962c3c83d415d31afc628132191c0"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
-<div class="section level4">
-<h4 id="changed-data">Changed data<a class="anchor" aria-label="anchor" href="#changed-data"></a>
+</div>
+</section><section class="level3"><h4 id="changed-data">Changed data<a class="anchor" aria-label="anchor" href="#changed-data"></a>
 </h4>
-<p><code>ChangedData</code> is the version we’ll compare against
-<code>InitialData</code>.</p>
-<p><strong><code>ChangedData</code></strong>: simulated data for
-checking ‘modified data’</p>
-<div class="reactable html-widget html-fill-item" id="htmlwidget-3f27c09be0c60bb52829" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-3f27c09be0c60bb52829">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject_id":["A","A","B","C","C"],"record":[1,2,3,4,5],"text_value_a":["Issue resolved","Issue resolved","Issue resolved","Issue resolved","Issue resolved"],"text_value_b":["Fatigue","Fatigue","Fever","Joint pain, stiffness and swelling","Joint pain"],"created_date":["2021-07-29","2021-07-29","2021-07-16","2021-08-24","2021-08-24"],"updated_date":["2021-10-03","2021-11-27","2021-10-20","2021-10-13","2021-10-14"],"entered_date":["2021-11-30","2021-11-30","2021-11-21","2021-11-11","2021-11-16"]},"columns":[{"id":"subject_id","name":"subject_id","type":"character"},{"id":"record","name":"record","type":"numeric"},{"id":"text_value_a","name":"text_value_a","type":"character"},{"id":"text_value_b","name":"text_value_b","type":"character"},{"id":"created_date","name":"created_date","type":"Date"},{"id":"updated_date","name":"updated_date","type":"Date"},{"id":"entered_date","name":"entered_date","type":"Date"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"23879a18e96df9eae49598c1ae8f762a"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<p><code>ChangedData</code> is the version we’ll compare against <code>InitialData</code>.</p>
+<p><strong><code>ChangedData</code></strong>: simulated data for checking ‘modified data’</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-1ce132c2fbaada43f00a" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-1ce132c2fbaada43f00a">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"subject_id":["A","A","B","C","C"],"record":[1,2,3,4,5],"text_value_a":["Issue resolved","Issue resolved","Issue resolved","Issue resolved","Issue resolved"],"text_value_b":["Fatigue","Fatigue","Fever","Joint pain, stiffness and swelling","Joint pain"],"created_date":["2021-07-29","2021-07-29","2021-07-16","2021-08-24","2021-08-24"],"updated_date":["2021-10-03","2021-11-27","2021-10-20","2021-10-13","2021-10-14"],"entered_date":["2021-11-30","2021-11-30","2021-11-21","2021-11-11","2021-11-16"]},"columns":[{"id":"subject_id","name":"subject_id","type":"character"},{"id":"record","name":"record","type":"numeric"},{"id":"text_value_a","name":"text_value_a","type":"character"},{"id":"text_value_b","name":"text_value_b","type":"character"},{"id":"created_date","name":"created_date","type":"Date"},{"id":"updated_date","name":"updated_date","type":"Date"},{"id":"entered_date","name":"entered_date","type":"Date"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"23879a18e96df9eae49598c1ae8f762a"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
-<div class="section level4">
-<h4 id="create_changed_data">
+</div>
+</section><section class="level3"><h4 id="create_changed_data">
 <code>create_changed_data()</code><a class="anchor" aria-label="anchor" href="#create_changed_data"></a>
 </h4>
-<p><code><a href="../reference/create_changed_data.html">create_changed_data()</a></code> returns a list of tables. The code
-below stores the result and prints the names of its elements:</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<p><code><a href="../reference/create_changed_data.html">create_changed_data()</a></code> returns a list of tables. The code below stores the result and prints the names of its elements:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">changed</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/create_changed_data.html">create_changed_data</a></span><span class="op">(</span></span>
 <span>  compare <span class="op">=</span> <span class="va">ChangedData</span>,</span>
 <span>  base <span class="op">=</span> <span class="va">InitialData</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">changed</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "num_diffs"   "var_diffs"   "class_diffs"</span></span></code></pre></div>
-<div class="section level5">
-<h5 id="counts-of-changes-num_diffs">Counts of changes (<code>num_diffs</code>)<a class="anchor" aria-label="anchor" href="#counts-of-changes-num_diffs"></a>
-</h5>
-<p><code>num_diffs</code> stores the number of changes for each
-variable.</p>
-<p><strong><code>num_diffs</code></strong>: counts of changes for
-‘changed data’</p>
-<div class="reactable html-widget html-fill-item" id="htmlwidget-416566eb193bf50d04e6" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-416566eb193bf50d04e6">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"Variable name":["subject_id","record","text_value_a","text_value_b","created_date","updated_date","entered_date"],"Modified Values":[0,0,2,1,0,5,5]},"columns":[{"id":"Variable name","name":"Variable name","type":"character"},{"id":"Modified Values","name":"Modified Values","type":"numeric"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"a2df43af5fd10a7c0f15ed3496de464e"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
-<div class="section level5">
-<h5 id="changes-by-row-var_diffs">Changes by row (<code>var_diffs</code>)<a class="anchor" aria-label="anchor" href="#changes-by-row-var_diffs"></a>
+<section class="level4"><h5 id="counts-of-changes-num_diffs">Counts of changes (<code>num_diffs</code>)<a class="anchor" aria-label="anchor" href="#counts-of-changes-num_diffs"></a>
+</h5>
+<p><code>num_diffs</code> stores the number of changes for each variable.</p>
+<p><strong><code>num_diffs</code></strong>: counts of changes for ‘changed data’</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-fa6929b85cd2269bd251" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-fa6929b85cd2269bd251">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"Variable name":["subject_id","record","text_value_a","text_value_b","created_date","updated_date","entered_date"],"Modified Values":[0,0,2,1,0,5,5]},"columns":[{"id":"Variable name","name":"Variable name","type":"character"},{"id":"Modified Values","name":"Modified Values","type":"numeric"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"a2df43af5fd10a7c0f15ed3496de464e"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section><section class="level4"><h5 id="changes-by-row-var_diffs">Changes by row (<code>var_diffs</code>)<a class="anchor" aria-label="anchor" href="#changes-by-row-var_diffs"></a>
 </h5>
 <p><code>var_diffs</code> lists the changes row by row.</p>
-<p><strong><code>var_diffs</code></strong>: Row-by-row of changes for
-‘changed data’</p>
-<div class="reactable html-widget html-fill-item" id="htmlwidget-72cbf064100ce560a04c" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-72cbf064100ce560a04c">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"Variable name":["text_value_a","text_value_a","text_value_b","updated_date","updated_date","updated_date","updated_date","updated_date","entered_date","entered_date","entered_date","entered_date","entered_date"],"rownumber":[1,2,4,1,2,3,4,5,1,2,3,4,5],"Current Value":["Issue resolved","Issue resolved","Joint pain, stiffness and swelling","2021-10-03","2021-11-27","2021-10-20","2021-10-13","2021-10-14","2021-11-30","2021-11-30","2021-11-21","2021-11-11","2021-11-16"],"Previous Value":["Issue unresolved","Issue unresolved","Joint pain","2021-09-29","2021-10-03","2021-09-02","2021-10-03","2021-09-20","2021-09-29","2021-10-29","2021-08-18","2021-10-03","2021-10-20"]},"columns":[{"id":"Variable name","name":"Variable name","type":"character"},{"id":"rownumber","name":"rownumber","type":"numeric"},{"id":"Current Value","name":"Current Value","type":"character"},{"id":"Previous Value","name":"Previous Value","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"33d046fec83113605a3bed0c325b5a0d"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<p><strong><code>var_diffs</code></strong>: Row-by-row of changes for ‘changed data’</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-e9c45a7f3f7c2486ff91" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-e9c45a7f3f7c2486ff91">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"Variable name":["text_value_a","text_value_a","text_value_b","updated_date","updated_date","updated_date","updated_date","updated_date","entered_date","entered_date","entered_date","entered_date","entered_date"],"rownumber":[1,2,4,1,2,3,4,5,1,2,3,4,5],"Current Value":["Issue resolved","Issue resolved","Joint pain, stiffness and swelling","2021-10-03","2021-11-27","2021-10-20","2021-10-13","2021-10-14","2021-11-30","2021-11-30","2021-11-21","2021-11-11","2021-11-16"],"Previous Value":["Issue unresolved","Issue unresolved","Joint pain","2021-09-29","2021-10-03","2021-09-02","2021-10-03","2021-09-20","2021-09-29","2021-10-29","2021-08-18","2021-10-03","2021-10-20"]},"columns":[{"id":"Variable name","name":"Variable name","type":"character"},{"id":"rownumber","name":"rownumber","type":"numeric"},{"id":"Current Value","name":"Current Value","type":"character"},{"id":"Previous Value","name":"Previous Value","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"33d046fec83113605a3bed0c325b5a0d"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
-<div class="section level4">
-<h4 id="create_modified_data">
+</section></section><section class="level3"><h4 id="create_modified_data">
 <code>create_modified_data()</code><a class="anchor" aria-label="anchor" href="#create_modified_data"></a>
 </h4>
-<p><code><a href="../reference/create_modified_data.html">create_modified_data()</a></code> also returns a list of tables,
-with different element names:</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<p><code><a href="../reference/create_modified_data.html">create_modified_data()</a></code> also returns a list of tables, with different element names:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">modified</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/create_modified_data.html">create_modified_data</a></span><span class="op">(</span></span>
 <span>  compare <span class="op">=</span> <span class="va">ChangedData</span>,</span>
 <span>  base <span class="op">=</span> <span class="va">InitialData</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">modified</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "diffs"       "diffs_byvar" "class_diffs"</span></span></code></pre></div>
-<div class="section level5">
-<h5 id="counts-of-changes-diffs_byvar">Counts of changes (<code>diffs_byvar</code>)<a class="anchor" aria-label="anchor" href="#counts-of-changes-diffs_byvar"></a>
-</h5>
-<p><code>diffs_byvar</code> stores the number of changes for each
-variable.</p>
-<p><strong><code>diffs_byvar</code></strong>: counts of changes for
-‘modified data’</p>
-<div class="reactable html-widget html-fill-item" id="htmlwidget-d11fc4360aa0230696d7" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-d11fc4360aa0230696d7">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"Variable name":["subject_id","record","text_value_a","text_value_b","created_date","updated_date","entered_date"],"Modified Values":[0,0,2,1,0,5,5]},"columns":[{"id":"Variable name","name":"Variable name","type":"character"},{"id":"Modified Values","name":"Modified Values","type":"numeric"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"a2df43af5fd10a7c0f15ed3496de464e"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
-<div class="section level5">
-<h5 id="changes-by-row-diffs">Changes by row (<code>diffs</code>)<a class="anchor" aria-label="anchor" href="#changes-by-row-diffs"></a>
+<section class="level4"><h5 id="counts-of-changes-diffs_byvar">Counts of changes (<code>diffs_byvar</code>)<a class="anchor" aria-label="anchor" href="#counts-of-changes-diffs_byvar"></a>
+</h5>
+<p><code>diffs_byvar</code> stores the number of changes for each variable.</p>
+<p><strong><code>diffs_byvar</code></strong>: counts of changes for ‘modified data’</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-07bdd870758c47300735" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-07bdd870758c47300735">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"Variable name":["subject_id","record","text_value_a","text_value_b","created_date","updated_date","entered_date"],"Modified Values":[0,0,2,1,0,5,5]},"columns":[{"id":"Variable name","name":"Variable name","type":"character"},{"id":"Modified Values","name":"Modified Values","type":"numeric"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"a2df43af5fd10a7c0f15ed3496de464e"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section><section class="level4"><h5 id="changes-by-row-diffs">Changes by row (<code>diffs</code>)<a class="anchor" aria-label="anchor" href="#changes-by-row-diffs"></a>
 </h5>
 <p><code>diffs</code> lists the changes row by row.</p>
-<p><strong><code>diffs</code></strong>: Row-by-row changes of ‘modified
-data’</p>
-<div class="reactable html-widget html-fill-item" id="htmlwidget-21c7483268bafca56cec" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-21c7483268bafca56cec">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"Variable name":["text_value_a","text_value_a","text_value_b","updated_date","updated_date","updated_date","updated_date","updated_date","entered_date","entered_date","entered_date","entered_date","entered_date"],"rownumber":[1,2,4,1,2,3,4,5,1,2,3,4,5],"Current Value":["Issue resolved","Issue resolved","Joint pain, stiffness and swelling","2021-10-03","2021-11-27","2021-10-20","2021-10-13","2021-10-14","2021-11-30","2021-11-30","2021-11-21","2021-11-11","2021-11-16"],"Previous Value":["Issue unresolved","Issue unresolved","Joint pain","2021-09-29","2021-10-03","2021-09-02","2021-10-03","2021-09-20","2021-09-29","2021-10-29","2021-08-18","2021-10-03","2021-10-20"]},"columns":[{"id":"Variable name","name":"Variable name","type":"character"},{"id":"rownumber","name":"rownumber","type":"numeric"},{"id":"Current Value","name":"Current Value","type":"character"},{"id":"Previous Value","name":"Previous Value","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"33d046fec83113605a3bed0c325b5a0d"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<p><strong><code>diffs</code></strong>: Row-by-row changes of ‘modified data’</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-5e9860108baac96aab91" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-5e9860108baac96aab91">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"Variable name":["text_value_a","text_value_a","text_value_b","updated_date","updated_date","updated_date","updated_date","updated_date","entered_date","entered_date","entered_date","entered_date","entered_date"],"rownumber":[1,2,4,1,2,3,4,5,1,2,3,4,5],"Current Value":["Issue resolved","Issue resolved","Joint pain, stiffness and swelling","2021-10-03","2021-11-27","2021-10-20","2021-10-13","2021-10-14","2021-11-30","2021-11-30","2021-11-21","2021-11-11","2021-11-16"],"Previous Value":["Issue unresolved","Issue unresolved","Joint pain","2021-09-29","2021-10-03","2021-09-02","2021-10-03","2021-09-20","2021-09-29","2021-10-29","2021-08-18","2021-10-03","2021-10-20"]},"columns":[{"id":"Variable name","name":"Variable name","type":"character"},{"id":"rownumber","name":"rownumber","type":"numeric"},{"id":"Current Value","name":"Current Value","type":"character"},{"id":"Previous Value","name":"Previous Value","type":"character"}],"resizable":true,"filterable":true,"highlight":true,"bordered":true,"compact":true,"nowrap":true,"dataKey":"33d046fec83113605a3bed0c325b5a0d"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
-</div>
-</div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+</section></section></section></section><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
-
 
 
     <footer><div class="pkgdown-footer-left">

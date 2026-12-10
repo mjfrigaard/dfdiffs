@@ -12,7 +12,9 @@
 <link href="../deps/IBM_Plex_Sans_Condensed-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="multiple-comparisons">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="multiple-comparisons_files/libs/quarto-html/popper.min.js"></script><script src="multiple-comparisons_files/libs/quarto-html/tippy.umd.min.js"></script><link href="multiple-comparisons_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="multiple-comparisons_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="multiple-comparisons">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -51,6 +53,8 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Development</h6></li>
     <li><a class="dropdown-item" href="../articles/tests.html">Tests</a></li>
+    <li><a class="dropdown-item" href="../articles/code-health.html">Code health</a></li>
+    <li><a class="dropdown-item" href="../articles/code-complexity.html">Code complexity</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -72,88 +76,80 @@
 
 
   </div>
-</nav><div class="container template-article">
-
-
-
-
+</nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>multiple-comparisons</h1>
-            
-      
 
-      <div class="d-none name"><code>multiple-comparisons.Rmd</code></div>
+
+
+
+
+      <div class="d-none name"><code></code></div>
     </div>
 
-    
-    
-<div class="section level2">
-<h2 id="motivation">Motivation<a class="anchor" aria-label="anchor" href="#motivation"></a>
+
+
+
+
+
+    <section class="section level2"><h2 id="motivation">Motivation<a class="anchor" aria-label="anchor" href="#motivation"></a>
 </h2>
-<p>The goal of <code>dfdiffs</code> is to answer the following
-questions:</p>
-<ol style="list-style-type: decimal">
+<p>The goal of <code>dfdiffs</code> is to answer the following questions:</p>
+<ol type="1">
 <li>What rows are here now that weren’t here before?</li>
 <li>What rows were here before that aren’t here now?</li>
 <li><strong>What values have been changed?</strong></li>
 </ol>
-<p>In this vignette I’ll cover how to apply the functions in
-<code>dfdiffs</code> to multiple pairs of datasets stored in separate
-folders.</p>
-<div class="section level3">
-<h3 id="packages">Packages<a class="anchor" aria-label="anchor" href="#packages"></a>
+<p>In this vignette I’ll cover how to apply the functions in <code>dfdiffs</code> to multiple pairs of datasets stored in separate folders.</p>
+<section class="level2"><h3 id="packages">Packages<a class="anchor" aria-label="anchor" href="#packages"></a>
 </h3>
 <p>First, we’ll load <code>dfdiffs</code>.</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mjfrigaard.github.io/dfdiffs/">dfdiffs</a></span><span class="op">)</span></span></code></pre></div>
-<p>We’ll also need packages for importing data, iteration, and building
-tables.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+</div>
+<p>We’ll also need packages for importing data, iteration, and building tables.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://readr.tidyverse.org" class="external-link">readr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://purrr.tidyverse.org/" class="external-link">purrr</a></span><span class="op">)</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="folder-structure">Folder structure<a class="anchor" aria-label="anchor" href="#folder-structure"></a>
+</section><section class="level2"><h3 id="folder-structure">Folder structure<a class="anchor" aria-label="anchor" href="#folder-structure"></a>
 </h3>
-<p>The folder structure below stores datasets separated by year. It
-holds two yearly pulls of the synthetic (not real) <code>dfdiffs</code>
-site roster (see <code><a href="../reference/Roster2021.html">?Roster2021</a></code>), which
-<code>data-raw/Roster.R</code> has already split into
-<code>Enroll</code>, <code>Visit</code>, and <code>Name</code>
-files.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<p>The folder structure below stores datasets separated by year. It holds two yearly pulls of the synthetic (not real) <code>dfdiffs</code> site roster (see <code><a href="../reference/Roster2021.html">?Roster2021</a></code>), which <code>data-raw/Roster.R</code> has already split into <code>Enroll</code>, <code>Visit</code>, and <code>Name</code> files.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/dir_tree.html" class="external-link">dir_tree</a></span><span class="op">(</span><span class="st">"../inst/extdata/csv/site-roster"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #0000BB; font-weight: bold;">../inst/extdata/csv/site-roster</span></span></span>
-<span><span class="co">#&gt; ├── <span style="color: #0000BB; font-weight: bold;">2021</span></span></span>
+<span><span class="co">#&gt; ../inst/extdata/csv/site-roster</span></span>
+<span><span class="co">#&gt; ├── 2021</span></span>
 <span><span class="co">#&gt; │   ├── Enroll.csv</span></span>
 <span><span class="co">#&gt; │   ├── Name.csv</span></span>
 <span><span class="co">#&gt; │   ├── Roster.csv</span></span>
 <span><span class="co">#&gt; │   └── Visit.csv</span></span>
-<span><span class="co">#&gt; ├── <span style="color: #0000BB; font-weight: bold;">2022</span></span></span>
+<span><span class="co">#&gt; ├── 2022</span></span>
 <span><span class="co">#&gt; │   ├── Enroll.csv</span></span>
 <span><span class="co">#&gt; │   ├── Name.csv</span></span>
 <span><span class="co">#&gt; │   ├── Roster.csv</span></span>
 <span><span class="co">#&gt; │   └── Visit.csv</span></span>
-<span><span class="co">#&gt; ├── <span style="color: #0000BB; font-weight: bold;">2023</span></span></span>
+<span><span class="co">#&gt; ├── 2023</span></span>
 <span><span class="co">#&gt; │   ├── Enroll.csv</span></span>
 <span><span class="co">#&gt; │   ├── Name.csv</span></span>
 <span><span class="co">#&gt; │   ├── Roster.csv</span></span>
 <span><span class="co">#&gt; │   └── Visit.csv</span></span>
-<span><span class="co">#&gt; └── <span style="color: #0000BB; font-weight: bold;">2024</span></span></span>
+<span><span class="co">#&gt; └── 2024</span></span>
 <span><span class="co">#&gt;     ├── Enroll.csv</span></span>
 <span><span class="co">#&gt;     ├── Name.csv</span></span>
 <span><span class="co">#&gt;     ├── Roster.csv</span></span>
 <span><span class="co">#&gt;     └── Visit.csv</span></span></code></pre></div>
-<p>We’ll store the file paths in a vector with <code><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files()</a></code>
-and name each path with its file name. Then we’ll pass the paths to
-<code><a href="https://readr.tidyverse.org/reference/read_delim.html" class="external-link">readr::read_csv()</a></code> with <code><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">purrr::map()</a></code>.</p>
-<div class="section level4">
-<h4 id="import-base-dfs">Import base dfs<a class="anchor" aria-label="anchor" href="#import-base-dfs"></a>
+</div>
+<p>We’ll store the file paths in a vector with <code><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files()</a></code> and name each path with its file name. Then we’ll pass the paths to <code><a href="https://readr.tidyverse.org/reference/read_delim.html" class="external-link">readr::read_csv()</a></code> with <code><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">purrr::map()</a></code>.</p>
+<section class="level3"><h4 id="import-base-dfs">Import base dfs<a class="anchor" aria-label="anchor" href="#import-base-dfs"></a>
 </h4>
 <p>The code below imports the base data tables from the 2021 pull.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">base_files</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span>path <span class="op">=</span> <span class="st">"../inst/extdata/csv/site-roster/2021"</span>,</span>
 <span>  pattern <span class="op">=</span> <span class="st">"Enroll|Visit|Name"</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span>, full.names <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">base_files_nms</span> <span class="op">&lt;-</span> <span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map_chr</a></span><span class="op">(</span><span class="va">base_files</span>, <span class="fu">base</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/r/base/basename.html" class="external-link">basename</a></span><span class="op">)</span></span>
@@ -169,37 +165,36 @@ and name each path with its file name. Then we’ll pass the paths to
 <span><span class="co">#&gt;   ..$ enroll_day  : num [1:200] 15 5 28 9 19 18 16 13 14 15 ...</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "spec")=</span></span>
 <span><span class="co">#&gt;   .. .. cols(</span></span>
-<span><span class="co">#&gt;   .. ..   subject_id = <span style="color: #BB0000;">col_character()</span>,</span></span>
-<span><span class="co">#&gt;   .. ..   enroll_year = <span style="color: #00BB00;">col_double()</span>,</span></span>
-<span><span class="co">#&gt;   .. ..   enroll_month = <span style="color: #00BB00;">col_double()</span>,</span></span>
-<span><span class="co">#&gt;   .. ..   enroll_day = <span style="color: #00BB00;">col_double()</span></span></span>
+<span><span class="co">#&gt;   .. ..   subject_id = col_character(),</span></span>
+<span><span class="co">#&gt;   .. ..   enroll_year = col_double(),</span></span>
+<span><span class="co">#&gt;   .. ..   enroll_month = col_double(),</span></span>
+<span><span class="co">#&gt;   .. ..   enroll_day = col_double()</span></span>
 <span><span class="co">#&gt;   .. .. )</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "problems")=&lt;pointer: 0x5637b0325f80&gt; </span></span>
+<span><span class="co">#&gt;   ..- attr(*, "problems")=&lt;pointer: 0x5c50f5de07b0&gt; </span></span>
 <span><span class="co">#&gt;  $ Name.csv  : spc_tbl_ [200 × 2] (S3: spec_tbl_df/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;   ..$ subject_id: chr [1:200] "SUBJ-0001" "SUBJ-0002" "SUBJ-0003" "SUBJ-0004" ...</span></span>
 <span><span class="co">#&gt;   ..$ full_name : chr [1:200] "Jamie Nguyen" "Riley Jensen" "Rowan Singh" "Reese Diaz" ...</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "spec")=</span></span>
 <span><span class="co">#&gt;   .. .. cols(</span></span>
-<span><span class="co">#&gt;   .. ..   subject_id = <span style="color: #BB0000;">col_character()</span>,</span></span>
-<span><span class="co">#&gt;   .. ..   full_name = <span style="color: #BB0000;">col_character()</span></span></span>
+<span><span class="co">#&gt;   .. ..   subject_id = col_character(),</span></span>
+<span><span class="co">#&gt;   .. ..   full_name = col_character()</span></span>
 <span><span class="co">#&gt;   .. .. )</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "problems")=&lt;pointer: 0x5637b6a59780&gt; </span></span>
+<span><span class="co">#&gt;   ..- attr(*, "problems")=&lt;pointer: 0x5c50f62d7810&gt; </span></span>
 <span><span class="co">#&gt;  $ Visit.csv : spc_tbl_ [200 × 2] (S3: spec_tbl_df/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;   ..$ subject_id      : chr [1:200] "SUBJ-0001" "SUBJ-0002" "SUBJ-0003" "SUBJ-0004" ...</span></span>
 <span><span class="co">#&gt;   ..$ first_visit_date: Date[1:200], format: "2021-05-15" "2021-10-05" ...</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "spec")=</span></span>
 <span><span class="co">#&gt;   .. .. cols(</span></span>
-<span><span class="co">#&gt;   .. ..   subject_id = <span style="color: #BB0000;">col_character()</span>,</span></span>
-<span><span class="co">#&gt;   .. ..   first_visit_date = <span style="color: #0000BB;">col_date(format = "")</span></span></span>
+<span><span class="co">#&gt;   .. ..   subject_id = col_character(),</span></span>
+<span><span class="co">#&gt;   .. ..   first_visit_date = col_date(format = "")</span></span>
 <span><span class="co">#&gt;   .. .. )</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "problems")=&lt;pointer: 0x5637b6c89b70&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt;   ..- attr(*, "problems")=&lt;pointer: 0x5c50fb36d500&gt;</span></span></code></pre></div>
 </div>
-<div class="section level4">
-<h4 id="import-compare-dfs">Import compare dfs<a class="anchor" aria-label="anchor" href="#import-compare-dfs"></a>
+</section><section class="level3"><h4 id="import-compare-dfs">Import compare dfs<a class="anchor" aria-label="anchor" href="#import-compare-dfs"></a>
 </h4>
-<p>The code below imports the compare data tables from the 2022
-pull.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<p>The code below imports the compare data tables from the 2022 pull.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">compare_files</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span>path <span class="op">=</span> <span class="st">"../inst/extdata/csv/site-roster/2022"</span>,</span>
 <span>  pattern <span class="op">=</span> <span class="st">"Enroll|Visit|Name"</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span>, full.names <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">compare_files_nms</span> <span class="op">&lt;-</span> <span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map_chr</a></span><span class="op">(</span><span class="va">compare_files</span>, <span class="fu">base</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/r/base/basename.html" class="external-link">basename</a></span><span class="op">)</span></span>
@@ -215,50 +210,44 @@ pull.</p>
 <span><span class="co">#&gt;   ..$ enroll_day  : num [1:237] 15 5 28 9 18 16 13 14 15 23 ...</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "spec")=</span></span>
 <span><span class="co">#&gt;   .. .. cols(</span></span>
-<span><span class="co">#&gt;   .. ..   subject_id = <span style="color: #BB0000;">col_character()</span>,</span></span>
-<span><span class="co">#&gt;   .. ..   enroll_year = <span style="color: #00BB00;">col_double()</span>,</span></span>
-<span><span class="co">#&gt;   .. ..   enroll_month = <span style="color: #00BB00;">col_double()</span>,</span></span>
-<span><span class="co">#&gt;   .. ..   enroll_day = <span style="color: #00BB00;">col_double()</span></span></span>
+<span><span class="co">#&gt;   .. ..   subject_id = col_character(),</span></span>
+<span><span class="co">#&gt;   .. ..   enroll_year = col_double(),</span></span>
+<span><span class="co">#&gt;   .. ..   enroll_month = col_double(),</span></span>
+<span><span class="co">#&gt;   .. ..   enroll_day = col_double()</span></span>
 <span><span class="co">#&gt;   .. .. )</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "problems")=&lt;pointer: 0x5637ba350120&gt; </span></span>
+<span><span class="co">#&gt;   ..- attr(*, "problems")=&lt;pointer: 0x5c50fc460550&gt; </span></span>
 <span><span class="co">#&gt;  $ Name.csv  : spc_tbl_ [237 × 2] (S3: spec_tbl_df/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;   ..$ subject_id: chr [1:237] "SUBJ-0001" "SUBJ-0002" "SUBJ-0003" "SUBJ-0004" ...</span></span>
 <span><span class="co">#&gt;   ..$ full_name : chr [1:237] "Jamie Nguyen" "Riley Jensen" "Rowan Singh" "Reese Diaz" ...</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "spec")=</span></span>
 <span><span class="co">#&gt;   .. .. cols(</span></span>
-<span><span class="co">#&gt;   .. ..   subject_id = <span style="color: #BB0000;">col_character()</span>,</span></span>
-<span><span class="co">#&gt;   .. ..   full_name = <span style="color: #BB0000;">col_character()</span></span></span>
+<span><span class="co">#&gt;   .. ..   subject_id = col_character(),</span></span>
+<span><span class="co">#&gt;   .. ..   full_name = col_character()</span></span>
 <span><span class="co">#&gt;   .. .. )</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "problems")=&lt;pointer: 0x5637b40d8c10&gt; </span></span>
+<span><span class="co">#&gt;   ..- attr(*, "problems")=&lt;pointer: 0x5c50fc3cb000&gt; </span></span>
 <span><span class="co">#&gt;  $ Visit.csv : spc_tbl_ [237 × 2] (S3: spec_tbl_df/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;   ..$ subject_id      : chr [1:237] "SUBJ-0001" "SUBJ-0002" "SUBJ-0003" "SUBJ-0004" ...</span></span>
 <span><span class="co">#&gt;   ..$ first_visit_date: Date[1:237], format: "2021-05-15" "2021-10-05" ...</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "spec")=</span></span>
 <span><span class="co">#&gt;   .. .. cols(</span></span>
-<span><span class="co">#&gt;   .. ..   subject_id = <span style="color: #BB0000;">col_character()</span>,</span></span>
-<span><span class="co">#&gt;   .. ..   first_visit_date = <span style="color: #0000BB;">col_date(format = "")</span></span></span>
+<span><span class="co">#&gt;   .. ..   subject_id = col_character(),</span></span>
+<span><span class="co">#&gt;   .. ..   first_visit_date = col_date(format = "")</span></span>
 <span><span class="co">#&gt;   .. .. )</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "problems")=&lt;pointer: 0x5637b125bb50&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt;   ..- attr(*, "problems")=&lt;pointer: 0x5c50fc20b920&gt;</span></span></code></pre></div>
 </div>
-</div>
-</div>
-<div class="section level2">
-<h2 id="iteration">Iteration<a class="anchor" aria-label="anchor" href="#iteration"></a>
+</section></section></section><section class="section level2"><h2 id="iteration">Iteration<a class="anchor" aria-label="anchor" href="#iteration"></a>
 </h2>
-<p>We’ll follow the three iteration steps from <a href="https://www.rstudio.com/resources/rstudioconf-2017/happy-r-users-purrr-tutorial-/" class="external-link">Charlotte
-Wickham’s Happy R Users Purrr Tutorial</a>:</p>
-<ol style="list-style-type: decimal">
+<p>We’ll follow the three iteration steps from <a href="https://www.rstudio.com/resources/rstudioconf-2017/happy-r-users-purrr-tutorial-/" class="external-link">Charlotte Wickham’s Happy R Users Purrr Tutorial</a>:</p>
+<ol type="1">
 <li>DO IT FOR ONE</li>
 <li>TURN IT INTO A RECIPE</li>
 <li>DO IT FOR ALL!</li>
 </ol>
-<div class="section level3">
-<h3 id="do-it-for-one-or-two">1) Do it for one (or two)<a class="anchor" aria-label="anchor" href="#do-it-for-one-or-two"></a>
+<section class="level2"><h3 id="do-it-for-one-or-two">1) Do it for one (or two)<a class="anchor" aria-label="anchor" href="#do-it-for-one-or-two"></a>
 </h3>
-<p><code><a href="../reference/compare_data.html">compare_data()</a></code> runs all three comparisons (new, deleted,
-and changed) in a single call. We’ll start with a single pair of tables,
-<code>Enroll.csv</code>.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<p><code><a href="../reference/compare_data.html">compare_data()</a></code> runs all three comparisons (new, deleted, and changed) in a single call. We’ll start with a single pair of tables, <code>Enroll.csv</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">by_var</span> <span class="op">&lt;-</span> <span class="st">"subject_id"</span></span>
 <span><span class="va">enroll_comparison</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/compare_data.html">compare_data</a></span><span class="op">(</span></span>
 <span>  compare <span class="op">=</span> <span class="va">compare_dfs</span><span class="op">$</span><span class="va">Enroll.csv</span>,</span>
@@ -267,9 +256,10 @@ and changed) in a single call. We’ll start with a single pair of tables,
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">enroll_comparison</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "new_data"            "deleted_data"        "changed_num_diffs"  </span></span>
 <span><span class="co">#&gt; [4] "changed_var_diffs"   "changed_class_diffs" "column_diffs"</span></span></code></pre></div>
-<p><code><a href="../reference/compare_summary.html">compare_summary()</a></code> adds a headline summary for the same
-pair of tables, in the style of SAS’s <code>PROC COMPARE</code>.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+</div>
+<p><code><a href="../reference/compare_summary.html">compare_summary()</a></code> adds a headline summary for the same pair of tables, in the style of SAS’s <code>PROC COMPARE</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/compare_summary.html">compare_summary</a></span><span class="op">(</span></span>
 <span>  compare <span class="op">=</span> <span class="va">compare_dfs</span><span class="op">$</span><span class="va">Enroll.csv</span>,</span>
 <span>  base <span class="op">=</span> <span class="va">base_dfs</span><span class="op">$</span><span class="va">Enroll.csv</span>,</span>
@@ -280,28 +270,19 @@ pair of tables, in the style of SAS’s <code>PROC COMPARE</code>.</p>
 <span><span class="co">#&gt;   Variables: base = 4, compare = 4 (4 common, 0 base only, 0 compare only)</span></span>
 <span><span class="co">#&gt;   No unequal values found.</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="turn-it-into-a-recipe">2) Turn it into a recipe<a class="anchor" aria-label="anchor" href="#turn-it-into-a-recipe"></a>
+</section><section class="level2"><h3 id="turn-it-into-a-recipe">2) Turn it into a recipe<a class="anchor" aria-label="anchor" href="#turn-it-into-a-recipe"></a>
 </h3>
-<p><code><a href="../reference/compare_data.html">compare_data()</a></code> takes <code>compare</code> and
-<code>base</code> as its first two arguments, so
-<code><a href="https://purrr.tidyverse.org/reference/map2.html" class="external-link">purrr::map2()</a></code> can pass the matching elements of
-<code>compare_dfs</code> and <code>base_dfs</code> straight through. The
-<code>by</code> argument is passed along via <code>...</code>. Note that
-<code><a href="https://purrr.tidyverse.org/reference/map2.html" class="external-link">map2()</a></code> pairs the two lists by position, not by name, so
-this relies on <code><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files()</a></code> returning the files in the same
-order in both folders (which it does here, because both folders hold the
-same three file names).</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<p><code><a href="../reference/compare_data.html">compare_data()</a></code> takes <code>compare</code> and <code>base</code> as its first two arguments, so <code><a href="https://purrr.tidyverse.org/reference/map2.html" class="external-link">purrr::map2()</a></code> can pass the matching elements of <code>compare_dfs</code> and <code>base_dfs</code> straight through. The <code>by</code> argument is passed along via <code>...</code>. Note that <code><a href="https://purrr.tidyverse.org/reference/map2.html" class="external-link">map2()</a></code> pairs the two lists by position, not by name, so this relies on <code><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files()</a></code> returning the files in the same order in both folders (which it does here, because both folders hold the same three file names).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map2.html" class="external-link">map2</a></span><span class="op">(</span>.x <span class="op">=</span> <span class="va">compare_dfs</span>, .y <span class="op">=</span> <span class="va">base_dfs</span>,</span>
 <span>            .f <span class="op">=</span> <span class="va">compare_data</span>, by <span class="op">=</span> <span class="st">"subject_id"</span><span class="op">)</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="do-it-for-all">3) Do it for all<a class="anchor" aria-label="anchor" href="#do-it-for-all"></a>
+</section><section class="level2"><h3 id="do-it-for-all">3) Do it for all<a class="anchor" aria-label="anchor" href="#do-it-for-all"></a>
 </h3>
-<p>Now we’ll apply the recipe to every pair of files in
-<code>compare_dfs</code> and <code>base_dfs</code>.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<p>Now we’ll apply the recipe to every pair of files in <code>compare_dfs</code> and <code>base_dfs</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">all_comparisons</span> <span class="op">&lt;-</span> <span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map2.html" class="external-link">map2</a></span><span class="op">(</span></span>
 <span>  .x <span class="op">=</span> <span class="va">compare_dfs</span>,</span>
 <span>  .y <span class="op">=</span> <span class="va">base_dfs</span>,</span>
@@ -312,10 +293,10 @@ same three file names).</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">all_comparisons</span><span class="op">$</span><span class="va">Name.csv</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "new_data"            "deleted_data"        "changed_num_diffs"  </span></span>
 <span><span class="co">#&gt; [4] "changed_var_diffs"   "changed_class_diffs" "column_diffs"</span></span></code></pre></div>
-<p>The same recipe works with <code><a href="../reference/compare_summary.html">compare_summary()</a></code> and gives
-us one headline summary per file. Below we print the summary for
-<code>Visit.csv</code>.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+</div>
+<p>The same recipe works with <code><a href="../reference/compare_summary.html">compare_summary()</a></code> and gives us one headline summary per file. Below we print the summary for <code>Visit.csv</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">all_summaries</span> <span class="op">&lt;-</span> <span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map2.html" class="external-link">map2</a></span><span class="op">(</span></span>
 <span>  .x <span class="op">=</span> <span class="va">compare_dfs</span>,</span>
 <span>  .y <span class="op">=</span> <span class="va">base_dfs</span>,</span>
@@ -328,11 +309,155 @@ us one headline summary per file. Below we print the summary for
 <span><span class="co">#&gt;   Variables: base = 2, compare = 2 (2 common, 0 base only, 0 compare only)</span></span>
 <span><span class="co">#&gt;   No unequal values found.</span></span></code></pre></div>
 </div>
-</div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+</section></section><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
-
 
 
     <footer><div class="pkgdown-footer-left">

@@ -172,7 +172,7 @@ comparisons$new_data
 | 202 | SUBJ-0205  | Riley      | Irwin     | Riley Irwin  | 181.4     |
 | 203 | SUBJ-0206  | Casey      | Kim       | Casey Kim    | 155.4     |
 
-head(comparisons\$new_data) {.table .lightable-paper
+head(comparisons\$new_data) {.table .lightable-paper .caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
 ### `$deleted_data`
@@ -191,7 +191,7 @@ comparisons$deleted_data
 | 50  | SUBJ-0050  | Riley      | Patel     | Riley Patel | 184.5     |
 | 150 | SUBJ-0150  | Skyler     | Kim       | Skyler Kim  | 157.4     |
 
-head(comparisons\$deleted_data) {.table .lightable-paper
+head(comparisons\$deleted_data) {.table .lightable-paper .caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
 ### `$changed_num_diffs`
@@ -211,7 +211,7 @@ comparisons$changed_num_diffs
 | full_name     |               0 |
 | height_cm     |               0 |
 
-comparisons\$changed_num_diffs {.table .lightable-paper
+comparisons\$changed_num_diffs {.table .lightable-paper .caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
 ### `$changed_var_diffs`
@@ -225,9 +225,9 @@ comparisons$changed_var_diffs
 
 | Variable name | Current Value | Previous Value | subject_id |
 |:---|:---|:---|:---|
-| character(0) | c(“:————-”, “:————-”, “:————–”, “:———-”) | character(0) | c(“:————-”, “:————-”, “:————–”, “:———-”) |
+| character(0) | c(":-------------", ":-------------", ":--------------", ":----------") | character(0) | c(":-------------", ":-------------", ":--------------", ":----------") |
 
-comparisons\$changed_var_diffs {.table .lightable-paper
+comparisons\$changed_var_diffs {.table .lightable-paper .caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
 ### `$changed_class_diffs`
@@ -245,11 +245,11 @@ comparisons$changed_class_diffs
     #> Warning in matrix(body_rows, ncol = n_cols, byrow = TRUE): data length [2] is
     #> not a sub-multiple or multiple of the number of columns [3]
 
-| variable     | class_base                   | class_compare |
-|:-------------|:-----------------------------|:--------------|
-| character(0) | c(“:——–”, “:———-”, “:————-”) | character(0)  |
+| variable     | class_base                                      | class_compare |
+|:-------------|:------------------------------------------------|:--------------|
+| character(0) | c(":--------", ":----------", ":-------------") | character(0)  |
 
-comparisons\$changed_class_diffs {.table .lightable-paper
+comparisons\$changed_class_diffs {.table .lightable-paper .caption-top
 style="font-family: \"Arial Narrow\", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;"}
 
 ### `$column_diffs`

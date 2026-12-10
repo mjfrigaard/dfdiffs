@@ -12,7 +12,9 @@
 <link href="../deps/IBM_Plex_Sans_Condensed-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="upload-data">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="upload-data_files/libs/quarto-html/popper.min.js"></script><script src="upload-data_files/libs/quarto-html/tippy.umd.min.js"></script><link href="upload-data_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="upload-data_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="upload-data">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -51,6 +53,8 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Development</h6></li>
     <li><a class="dropdown-item" href="../articles/tests.html">Tests</a></li>
+    <li><a class="dropdown-item" href="../articles/code-health.html">Code health</a></li>
+    <li><a class="dropdown-item" href="../articles/code-complexity.html">Code complexity</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -72,32 +76,29 @@
 
 
   </div>
-</nav><div class="container template-article">
-
-
-
-
+</nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>upload-data</h1>
-            
-      
 
-      <div class="d-none name"><code>upload-data.Rmd</code></div>
+
+
+
+
+      <div class="d-none name"><code></code></div>
     </div>
 
-    
-    
-<div class="section level2">
-<h2 id="motivation">Motivation<a class="anchor" aria-label="anchor" href="#motivation"></a>
+
+
+
+
+
+    <section class="section level2"><h2 id="motivation">Motivation<a class="anchor" aria-label="anchor" href="#motivation"></a>
 </h2>
-<p>The data we want to compare rarely arrives in a single format. It
-might be a CSV export, a SAS or SPSS dataset, a Stata file, or an Excel
-workbook. This vignette walks through <code><a href="../reference/upload_data.html">upload_data()</a></code>, the
-function that reads each of these file types into the
-<code>dfdiffs</code> Shiny application.</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<p>The data we want to compare rarely arrives in a single format. It might be a CSV export, a SAS or SPSS dataset, a Stata file, or an Excel workbook. This vignette walks through <code><a href="../reference/upload_data.html">upload_data()</a></code>, the function that reads each of these file types into the <code>dfdiffs</code> Shiny application.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mjfrigaard.github.io/dfdiffs/">dfdiffs</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://shiny.posit.co/" class="external-link">shiny</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-datatable.com" class="external-link">data.table</a></span><span class="op">)</span></span>
@@ -111,81 +112,77 @@ function that reads each of these file types into the
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://readxl.tidyverse.org" class="external-link">readxl</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://larmarange.github.io/labelled/" class="external-link">labelled</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/ddsjoberg/gtsummary" class="external-link">gtsummary</a></span><span class="op">)</span></span></code></pre></div>
-<div class="section level3">
-<h3 id="external-data">External data<a class="anchor" aria-label="anchor" href="#external-data"></a>
+</div>
+<section class="level2"><h3 id="external-data">External data<a class="anchor" aria-label="anchor" href="#external-data"></a>
 </h3>
-<p>The test files for each format are stored in the
-<code>inst/extdata/</code> folder:</p>
-<pre><code><span><span class="co">#&gt; <span style="color: #0000BB; font-weight: bold;">../inst/extdata/</span></span></span>
-<span><span class="co">#&gt; ├── <span style="color: #0000BB; font-weight: bold;">csv</span></span></span>
+<p>The test files for each format are stored in the <code>inst/extdata/</code> folder:</p>
+<div class="cell">
+<pre><code><span><span class="co">#&gt; ../inst/extdata/</span></span>
+<span><span class="co">#&gt; ├── csv</span></span>
 <span><span class="co">#&gt; │   ├── ChangedData.csv</span></span>
 <span><span class="co">#&gt; │   ├── InitialData.csv</span></span>
-<span><span class="co">#&gt; │   ├── <span style="color: #0000BB; font-weight: bold;">diffs</span></span></span>
+<span><span class="co">#&gt; │   ├── diffs</span></span>
 <span><span class="co">#&gt; │   │   ├── diff_current.csv</span></span>
 <span><span class="co">#&gt; │   │   ├── diff_modified_all_raw.csv</span></span>
 <span><span class="co">#&gt; │   │   └── diff_previous.csv</span></span>
-<span><span class="co">#&gt; │   └── <span style="color: #0000BB; font-weight: bold;">site-roster</span></span></span>
-<span><span class="co">#&gt; │       ├── <span style="color: #0000BB; font-weight: bold;">2021</span></span></span>
+<span><span class="co">#&gt; │   └── site-roster</span></span>
+<span><span class="co">#&gt; │       ├── 2021</span></span>
 <span><span class="co">#&gt; │       │   ├── Enroll.csv</span></span>
 <span><span class="co">#&gt; │       │   ├── Name.csv</span></span>
 <span><span class="co">#&gt; │       │   ├── Roster.csv</span></span>
 <span><span class="co">#&gt; │       │   └── Visit.csv</span></span>
-<span><span class="co">#&gt; │       ├── <span style="color: #0000BB; font-weight: bold;">2022</span></span></span>
+<span><span class="co">#&gt; │       ├── 2022</span></span>
 <span><span class="co">#&gt; │       │   ├── Enroll.csv</span></span>
 <span><span class="co">#&gt; │       │   ├── Name.csv</span></span>
 <span><span class="co">#&gt; │       │   ├── Roster.csv</span></span>
 <span><span class="co">#&gt; │       │   └── Visit.csv</span></span>
-<span><span class="co">#&gt; │       ├── <span style="color: #0000BB; font-weight: bold;">2023</span></span></span>
+<span><span class="co">#&gt; │       ├── 2023</span></span>
 <span><span class="co">#&gt; │       │   ├── Enroll.csv</span></span>
 <span><span class="co">#&gt; │       │   ├── Name.csv</span></span>
 <span><span class="co">#&gt; │       │   ├── Roster.csv</span></span>
 <span><span class="co">#&gt; │       │   └── Visit.csv</span></span>
-<span><span class="co">#&gt; │       └── <span style="color: #0000BB; font-weight: bold;">2024</span></span></span>
+<span><span class="co">#&gt; │       └── 2024</span></span>
 <span><span class="co">#&gt; │           ├── Enroll.csv</span></span>
 <span><span class="co">#&gt; │           ├── Name.csv</span></span>
 <span><span class="co">#&gt; │           ├── Roster.csv</span></span>
 <span><span class="co">#&gt; │           └── Visit.csv</span></span>
-<span><span class="co">#&gt; ├── <span style="color: #0000BB; font-weight: bold;">dta</span></span></span>
+<span><span class="co">#&gt; ├── dta</span></span>
 <span><span class="co">#&gt; │   ├── datetime-d.dta</span></span>
 <span><span class="co">#&gt; │   ├── iris.dta</span></span>
 <span><span class="co">#&gt; │   ├── notes.dta</span></span>
-<span><span class="co">#&gt; │   ├── <span style="color: #00BB00; font-weight: bold;">tagged-na-double.dta</span></span></span>
-<span><span class="co">#&gt; │   ├── <span style="color: #00BB00; font-weight: bold;">tagged-na-int.dta</span></span></span>
+<span><span class="co">#&gt; │   ├── tagged-na-double.dta</span></span>
+<span><span class="co">#&gt; │   ├── tagged-na-int.dta</span></span>
 <span><span class="co">#&gt; │   └── types.dta</span></span>
-<span><span class="co">#&gt; ├── <span style="color: #0000BB; font-weight: bold;">rdata</span></span></span>
+<span><span class="co">#&gt; ├── rdata</span></span>
 <span><span class="co">#&gt; │   └── proc_app_data.rdata</span></span>
-<span><span class="co">#&gt; ├── <span style="color: #0000BB; font-weight: bold;">sas7bdat</span></span></span>
+<span><span class="co">#&gt; ├── sas7bdat</span></span>
 <span><span class="co">#&gt; │   ├── datetime.sas7bdat</span></span>
 <span><span class="co">#&gt; │   ├── formats.sas7bcat</span></span>
 <span><span class="co">#&gt; │   ├── hadley.sas7bdat</span></span>
 <span><span class="co">#&gt; │   ├── iris.sas7bdat</span></span>
 <span><span class="co">#&gt; │   ├── tagged-na.sas7bcat</span></span>
 <span><span class="co">#&gt; │   └── tagged-na.sas7bdat</span></span>
-<span><span class="co">#&gt; ├── <span style="color: #0000BB; font-weight: bold;">sav</span></span></span>
+<span><span class="co">#&gt; ├── sav</span></span>
 <span><span class="co">#&gt; │   ├── datetime.sav</span></span>
 <span><span class="co">#&gt; │   ├── iris.sav</span></span>
-<span><span class="co">#&gt; │   ├── <span style="color: #00BB00; font-weight: bold;">labelled-num-na.sav</span></span></span>
-<span><span class="co">#&gt; │   ├── <span style="color: #00BB00; font-weight: bold;">labelled-num.sav</span></span></span>
-<span><span class="co">#&gt; │   ├── <span style="color: #00BB00; font-weight: bold;">labelled-str.sav</span></span></span>
+<span><span class="co">#&gt; │   ├── labelled-num-na.sav</span></span>
+<span><span class="co">#&gt; │   ├── labelled-num.sav</span></span>
+<span><span class="co">#&gt; │   ├── labelled-str.sav</span></span>
 <span><span class="co">#&gt; │   ├── umlauts.sav</span></span>
 <span><span class="co">#&gt; │   └── variable-label.sav</span></span>
-<span><span class="co">#&gt; ├── <span style="color: #0000BB; font-weight: bold;">tsv</span></span></span>
+<span><span class="co">#&gt; ├── tsv</span></span>
 <span><span class="co">#&gt; │   └── Enroll.tsv</span></span>
-<span><span class="co">#&gt; ├── <span style="color: #0000BB; font-weight: bold;">txt</span></span></span>
+<span><span class="co">#&gt; ├── txt</span></span>
 <span><span class="co">#&gt; │   └── Enroll.txt</span></span>
-<span><span class="co">#&gt; └── <span style="color: #0000BB; font-weight: bold;">xlsx</span></span></span>
+<span><span class="co">#&gt; └── xlsx</span></span>
 <span><span class="co">#&gt;     ├── compare-report-text.xlsx</span></span>
 <span><span class="co">#&gt;     └── snapshot_compare_270301_20221116_year3_preview_noDAP.xlsx</span></span></code></pre>
 </div>
-<div class="section level3">
-<h3 id="load_flat_file">load_flat_file()<a class="anchor" aria-label="anchor" href="#load_flat_file"></a>
+</section><section class="level2"><h3 id="load_flat_file">load_flat_file()<a class="anchor" aria-label="anchor" href="#load_flat_file"></a>
 </h3>
-<p><code><a href="../reference/load_flat_file.html">load_flat_file()</a></code> chooses a reader based on the file
-extension. Text files (<code>.txt</code>, <code>.csv</code>, and
-<code>.tsv</code>) are read with <code><a href="https://rdrr.io/pkg/data.table/man/fread.html" class="external-link">data.table::fread()</a></code>, and
-SAS, SPSS, and Stata files are read with <code>haven</code>. Every
-result is returned as a tibble.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<p><code><a href="../reference/load_flat_file.html">load_flat_file()</a></code> chooses a reader based on the file extension. Text files (<code>.txt</code>, <code>.csv</code>, and <code>.tsv</code>) are read with <code><a href="https://rdrr.io/pkg/data.table/man/fread.html" class="external-link">data.table::fread()</a></code>, and SAS, SPSS, and Stata files are read with <code>haven</code>. Every result is returned as a tibble.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">load_flat_file</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">path</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">ext</span> <span class="op">&lt;-</span> <span class="fu">tools</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/tools/fileutils.html" class="external-link">file_ext</a></span><span class="op">(</span><span class="va">path</span><span class="op">)</span></span>
 <span>  <span class="va">data</span> <span class="op">&lt;-</span> <span class="kw"><a href="https://rdrr.io/r/base/switch.html" class="external-link">switch</a></span><span class="op">(</span><span class="va">ext</span>,</span>
@@ -200,10 +197,10 @@ result is returned as a tibble.</p>
 <span>  <span class="va">return_data</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html" class="external-link">as_tibble</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span></span>
 <span>  <span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="va">return_data</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
-<p><code><a href="../reference/upload_data.html">upload_data()</a></code> adds support for Excel workbooks on top of
-<code><a href="../reference/load_flat_file.html">load_flat_file()</a></code>. For <code>.xlsx</code> files, pass the
-name of the sheet to the <code>sheet</code> argument.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+</div>
+<p><code><a href="../reference/upload_data.html">upload_data()</a></code> adds support for Excel workbooks on top of <code><a href="../reference/load_flat_file.html">load_flat_file()</a></code>. For <code>.xlsx</code> files, pass the name of the sheet to the <code>sheet</code> argument.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">upload_data</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">path</span>, <span class="va">sheet</span> <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">ext</span> <span class="op">&lt;-</span> <span class="fu">tools</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/tools/fileutils.html" class="external-link">file_ext</a></span><span class="op">(</span><span class="va">path</span><span class="op">)</span></span>
 <span>  <span class="kw">if</span> <span class="op">(</span><span class="va">ext</span> <span class="op">==</span> <span class="st">"xlsx"</span><span class="op">)</span> <span class="op">{</span></span>
@@ -218,28 +215,25 @@ name of the sheet to the <code>sheet</code> argument.</p>
 <span>  <span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="va">uploaded</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="call-structure">Call structure<a class="anchor" aria-label="anchor" href="#call-structure"></a>
+</section><section class="level2"><h3 id="call-structure">Call structure<a class="anchor" aria-label="anchor" href="#call-structure"></a>
 </h3>
-<p><code><a href="../reference/upload_data.html">upload_data()</a></code> reads Excel workbooks (<code>.xlsx</code>)
-with <code><a href="https://readxl.tidyverse.org/reference/read_excel.html" class="external-link">readxl::read_excel()</a></code> and hands every other file type
-to <code><a href="../reference/load_flat_file.html">load_flat_file()</a></code>, which picks the reader from the file
-extension. In the Shiny app, the upload module
-(<code><a href="../reference/mod_upload_server.html">mod_upload_server()</a></code>) calls <code><a href="../reference/upload_data.html">upload_data()</a></code>. The
-call trees below were generated from the package source with <a href="https://github.com/mjfrigaard/stackcallr" class="external-link">stackcallr</a>
-(<code>pak::pak("mjfrigaard/stackcallr")</code>). Only functions defined
-in <code>dfdiffs</code> are shown.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<p><code><a href="../reference/upload_data.html">upload_data()</a></code> reads Excel workbooks (<code>.xlsx</code>) with <code><a href="https://readxl.tidyverse.org/reference/read_excel.html" class="external-link">readxl::read_excel()</a></code> and hands every other file type to <code><a href="../reference/load_flat_file.html">load_flat_file()</a></code>, which picks the reader from the file extension. In the Shiny app, the upload module (<code><a href="../reference/mod_upload_server.html">mod_upload_server()</a></code>) calls <code><a href="../reference/upload_data.html">upload_data()</a></code>. The call trees below were generated from the package source with <a href="https://github.com/mjfrigaard/stackcallr" class="external-link">stackcallr</a> (<code>pak::pak("mjfrigaard/stackcallr")</code>). Only functions defined in <code>dfdiffs</code> are shown.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"mod_upload_server"</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
 <pre><code>█─mod_upload_server
 ├─█─upload_data
 │ └─load_flat_file
 ├─base_react_theme
 └─comp_react_theme</code></pre>
-<p>The upload demo app (<code><a href="../reference/launch_upload_demo.html">launch_upload_demo()</a></code>) runs the
-module’s UI and server functions together in a standalone app:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+</div>
+</div>
+<p>The upload demo app (<code><a href="../reference/launch_upload_demo.html">launch_upload_demo()</a></code>) runs the module’s UI and server functions together in a standalone app:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"launch_upload_demo"</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
 <pre><code>█─launch_upload_demo
 ├─dfdiffs_fresh_theme
 ├─mod_upload_ui
@@ -249,58 +243,56 @@ module’s UI and server functions together in a standalone app:</p>
   ├─base_react_theme
   └─comp_react_theme</code></pre>
 </div>
-<div class="section level3">
-<h3 id="site-roster-csvs">2021 site roster CSVs<a class="anchor" aria-label="anchor" href="#site-roster-csvs"></a>
+</div>
+</section><section class="level2"><h3 id="site-roster-csvs">2021 site roster CSVs<a class="anchor" aria-label="anchor" href="#site-roster-csvs"></a>
 </h3>
-<p>We’ll start by listing the CSV files in the 2021 site roster
-folder.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<p>We’ll start by listing the CSV files in the 2021 site roster folder.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">roster2021_csv_paths</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span>path <span class="op">=</span> <span class="st">"../inst/extdata/csv/site-roster/2021"</span>, full.names <span class="op">=</span> <span class="cn">TRUE</span>, pattern <span class="op">=</span> <span class="st">".csv$"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">roster2021_csv_paths</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "../inst/extdata/csv/site-roster/2021/Enroll.csv"</span></span>
 <span><span class="co">#&gt; [2] "../inst/extdata/csv/site-roster/2021/Name.csv"  </span></span>
 <span><span class="co">#&gt; [3] "../inst/extdata/csv/site-roster/2021/Roster.csv"</span></span>
 <span><span class="co">#&gt; [4] "../inst/extdata/csv/site-roster/2021/Visit.csv"</span></span></code></pre></div>
-<p>The fourth path (<code>roster2021_csv_paths[4]</code>) is the full
-<code>Roster.csv</code> file. We’ll pass it to
-<code><a href="../reference/load_flat_file.html">load_flat_file()</a></code> and check the result with
-<code><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse()</a></code>.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+</div>
+<p>The fourth path (<code>roster2021_csv_paths[4]</code>) is the full <code>Roster.csv</code> file. We’ll pass it to <code><a href="../reference/load_flat_file.html">load_flat_file()</a></code> and check the result with <code><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse()</a></code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">roster_2021</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_flat_file.html">load_flat_file</a></span><span class="op">(</span>path <span class="op">=</span> <span class="va">roster2021_csv_paths</span><span class="op">[</span><span class="fl">4</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">roster_2021</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Rows: 200</span></span>
 <span><span class="co">#&gt; Columns: 2</span></span>
-<span><span class="co">#&gt; $ subject_id       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "SUBJ-0001"<span style="color: #949494;">, </span>"SUBJ-0002"<span style="color: #949494;">, </span>"SUBJ-0003"<span style="color: #949494;">, </span>"SUBJ-0004"<span style="color: #949494;">, </span>"…</span></span>
-<span><span class="co">#&gt; $ first_visit_date <span style="color: #949494; font-style: italic;">&lt;IDate&gt;</span> 2021-05-15<span style="color: #949494;">, </span>2021-10-05<span style="color: #949494;">, </span>2021-10-28<span style="color: #949494;">, </span>2021-06-09<span style="color: #949494;">, </span>202…</span></span></code></pre></div>
+<span><span class="co">#&gt; $ subject_id       &lt;chr&gt; "SUBJ-0001", "SUBJ-0002", "SUBJ-0003", "SUBJ-0004", "…</span></span>
+<span><span class="co">#&gt; $ first_visit_date &lt;IDate&gt; 2021-05-15, 2021-10-05, 2021-10-28, 2021-06-09, 202…</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="site-roster-csvs-1">2022 site roster CSVs<a class="anchor" aria-label="anchor" href="#site-roster-csvs-1"></a>
+</section><section class="level2"><h3 id="site-roster-csvs-1">2022 site roster CSVs<a class="anchor" aria-label="anchor" href="#site-roster-csvs-1"></a>
 </h3>
 <p>The 2022 site roster folder follows the same layout.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">roster2022_csv_paths</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span>path <span class="op">=</span> <span class="st">"../inst/extdata/csv/site-roster/2022"</span>, full.names <span class="op">=</span> <span class="cn">TRUE</span>, pattern <span class="op">=</span> <span class="st">".csv$"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">roster2022_csv_paths</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "../inst/extdata/csv/site-roster/2022/Enroll.csv"</span></span>
 <span><span class="co">#&gt; [2] "../inst/extdata/csv/site-roster/2022/Name.csv"  </span></span>
 <span><span class="co">#&gt; [3] "../inst/extdata/csv/site-roster/2022/Roster.csv"</span></span>
 <span><span class="co">#&gt; [4] "../inst/extdata/csv/site-roster/2022/Visit.csv"</span></span></code></pre></div>
+</div>
 <p>We’ll load <code>roster2022_csv_paths[4]</code> the same way.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">roster_csv_2022</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_flat_file.html">load_flat_file</a></span><span class="op">(</span>path <span class="op">=</span> <span class="va">roster2022_csv_paths</span><span class="op">[</span><span class="fl">4</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">roster_csv_2022</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Rows: 237</span></span>
 <span><span class="co">#&gt; Columns: 2</span></span>
-<span><span class="co">#&gt; $ subject_id       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "SUBJ-0001"<span style="color: #949494;">, </span>"SUBJ-0002"<span style="color: #949494;">, </span>"SUBJ-0003"<span style="color: #949494;">, </span>"SUBJ-0004"<span style="color: #949494;">, </span>"…</span></span>
-<span><span class="co">#&gt; $ first_visit_date <span style="color: #949494; font-style: italic;">&lt;IDate&gt;</span> 2021-05-15<span style="color: #949494;">, </span>2021-10-05<span style="color: #949494;">, </span>2021-10-28<span style="color: #949494;">, </span>2021-06-09<span style="color: #949494;">, </span>202…</span></span></code></pre></div>
+<span><span class="co">#&gt; $ subject_id       &lt;chr&gt; "SUBJ-0001", "SUBJ-0002", "SUBJ-0003", "SUBJ-0004", "…</span></span>
+<span><span class="co">#&gt; $ first_visit_date &lt;IDate&gt; 2021-05-15, 2021-10-05, 2021-10-28, 2021-06-09, 202…</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="importing-multiple-files">Importing multiple files<a class="anchor" aria-label="anchor" href="#importing-multiple-files"></a>
+</section><section class="level2"><h3 id="importing-multiple-files">Importing multiple files<a class="anchor" aria-label="anchor" href="#importing-multiple-files"></a>
 </h3>
-<p><code><a href="../reference/load_flat_file.html">load_flat_file()</a></code> works with <code><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">purrr::map()</a></code>,
-so we can import every 2021 CSV at once. The code below stores each file
-in a named list (<code>roster2021_csv_files</code>) and prints the
-column names of each one.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<p><code><a href="../reference/load_flat_file.html">load_flat_file()</a></code> works with <code><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">purrr::map()</a></code>, so we can import every 2021 CSV at once. The code below stores each file in a named list (<code>roster2021_csv_files</code>) and prints the column names of each one.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">roster2021_csv_files</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map</a></span><span class="op">(</span>.x <span class="op">=</span> <span class="va">roster2021_csv_paths</span>,</span>
 <span>  .f <span class="op">=</span> <span class="va">load_flat_file</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://rlang.r-lib.org/reference/set_names.html" class="external-link">set_names</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">.</span>, nm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/basename.html" class="external-link">basename</a></span><span class="op">(</span><span class="va">roster2021_csv_paths</span><span class="op">)</span><span class="op">)</span></span>
@@ -318,35 +310,29 @@ column names of each one.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $Visit.csv</span></span>
 <span><span class="co">#&gt; [1] "subject_id"       "first_visit_date"</span></span></code></pre></div>
-<p>We can also stack the files into a single tibble with
-<code><a href="https://purrr.tidyverse.org/reference/map_dfr.html" class="external-link">map_df()</a></code>. The <code>source</code> column records which file
-each row came from, and <code><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count()</a></code> shows the number of rows
-per file.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+</div>
+<p>We can also stack the files into a single tibble with <code><a href="https://purrr.tidyverse.org/reference/map_dfr.html" class="external-link">map_df()</a></code>. The <code>source</code> column records which file each row came from, and <code><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count()</a></code> shows the number of rows per file.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tbl_2021_csv_files</span> <span class="op">&lt;-</span> <span class="va">roster2021_csv_paths</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://rlang.r-lib.org/reference/set_names.html" class="external-link">set_names</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://purrr.tidyverse.org/reference/map_dfr.html" class="external-link">map_df</a></span><span class="op">(</span>.x <span class="op">=</span> <span class="va">.</span>,</span>
 <span>  .f <span class="op">=</span> <span class="va">load_flat_file</span>, .id <span class="op">=</span> <span class="st">"source"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>source <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/basename.html" class="external-link">basename</a></span><span class="op">(</span><span class="va">source</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">tbl_2021_csv_files</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">source</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 2</span></span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 2</span></span>
 <span><span class="co">#&gt;   source         n</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Enroll.csv   200</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Name.csv     200</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Roster.csv   200</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Visit.csv    200</span></span></code></pre></div>
+<span><span class="co">#&gt;   &lt;chr&gt;      &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 Enroll.csv   200</span></span>
+<span><span class="co">#&gt; 2 Name.csv     200</span></span>
+<span><span class="co">#&gt; 3 Roster.csv   200</span></span>
+<span><span class="co">#&gt; 4 Visit.csv    200</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="other-formats">Other formats<a class="anchor" aria-label="anchor" href="#other-formats"></a>
+</section><section class="level2"><h3 id="other-formats">Other formats<a class="anchor" aria-label="anchor" href="#other-formats"></a>
 </h3>
-<p><code><a href="../reference/load_flat_file.html">load_flat_file()</a></code> handles <code>.dta</code>,
-<code>.sas7bdat</code>, <code>.sav</code>, <code>.tsv</code>, and
-<code>.txt</code> files the same way, so we can loop over all five
-formats instead of repeating the same steps for each one. The code below
-loads every file in each format’s folder and counts the rows per
-file.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<p><code><a href="../reference/load_flat_file.html">load_flat_file()</a></code> handles <code>.dta</code>, <code>.sas7bdat</code>, <code>.sav</code>, <code>.tsv</code>, and <code>.txt</code> files the same way, so we can loop over all five formats instead of repeating the same steps for each one. The code below loads every file in each format’s folder and counts the rows per file.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">formats</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dta"</span>, <span class="st">"sas7bdat"</span>, <span class="st">"sav"</span>, <span class="st">"tsv"</span>, <span class="st">"txt"</span><span class="op">)</span></span>
 <span><span class="va">format_tbls</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map</a></span><span class="op">(</span><span class="va">formats</span>, <span class="kw">function</span><span class="op">(</span><span class="va">ext</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">paths</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span>path <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"../inst/extdata/"</span>, <span class="va">ext</span><span class="op">)</span>,</span>
@@ -359,54 +345,198 @@ file.</p>
 <span>  <span class="fu"><a href="https://rlang.r-lib.org/reference/set_names.html" class="external-link">set_names</a></span><span class="op">(</span><span class="va">formats</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map</a></span><span class="op">(</span><span class="va">format_tbls</span>, <span class="va">count</span>, <span class="va">source</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $dta</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 2</span></span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 2</span></span>
 <span><span class="co">#&gt;   source                   n</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> datetime-d.dta           1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> iris.dta               150</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> notes.dta                5</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> tagged-na-double.dta     8</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> tagged-na-int.dta        8</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> types.dta                2</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;                &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 datetime-d.dta           1</span></span>
+<span><span class="co">#&gt; 2 iris.dta               150</span></span>
+<span><span class="co">#&gt; 3 notes.dta                5</span></span>
+<span><span class="co">#&gt; 4 tagged-na-double.dta     8</span></span>
+<span><span class="co">#&gt; 5 tagged-na-int.dta        8</span></span>
+<span><span class="co">#&gt; 6 types.dta                2</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $sas7bdat</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 2</span></span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 2</span></span>
 <span><span class="co">#&gt;   source                 n</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> datetime.sas7bdat      4</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> hadley.sas7bdat        8</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> iris.sas7bdat        150</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> tagged-na.sas7bdat     8</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;              &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 datetime.sas7bdat      4</span></span>
+<span><span class="co">#&gt; 2 hadley.sas7bdat        8</span></span>
+<span><span class="co">#&gt; 3 iris.sas7bdat        150</span></span>
+<span><span class="co">#&gt; 4 tagged-na.sas7bdat     8</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $sav</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 7 × 2</span></span></span>
+<span><span class="co">#&gt; # A tibble: 7 × 2</span></span>
 <span><span class="co">#&gt;   source                  n</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> datetime.sav            2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> iris.sav              150</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> labelled-num-na.sav     2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> labelled-num.sav        1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> labelled-str.sav        2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> umlauts.sav             4</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> variable-label.sav      1</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;               &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 datetime.sav            2</span></span>
+<span><span class="co">#&gt; 2 iris.sav              150</span></span>
+<span><span class="co">#&gt; 3 labelled-num-na.sav     2</span></span>
+<span><span class="co">#&gt; 4 labelled-num.sav        1</span></span>
+<span><span class="co">#&gt; 5 labelled-str.sav        2</span></span>
+<span><span class="co">#&gt; 6 umlauts.sav             4</span></span>
+<span><span class="co">#&gt; 7 variable-label.sav      1</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $tsv</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 2</span></span></span>
+<span><span class="co">#&gt; # A tibble: 1 × 2</span></span>
 <span><span class="co">#&gt;   source         n</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Enroll.tsv    10</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;      &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 Enroll.tsv    10</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $txt</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 2</span></span></span>
+<span><span class="co">#&gt; # A tibble: 1 × 2</span></span>
 <span><span class="co">#&gt;   source         n</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Enroll.txt    10</span></span></code></pre></div>
+<span><span class="co">#&gt;   &lt;chr&gt;      &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 Enroll.txt    10</span></span></code></pre></div>
 </div>
-</div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+</section></section><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
-
 
 
     <footer><div class="pkgdown-footer-left">

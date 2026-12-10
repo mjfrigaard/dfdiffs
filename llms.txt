@@ -563,9 +563,11 @@ Simulated datasets used in examples, vignettes, and tests.
 
 - [change-frequency-from-proc-compare](https://mjfrigaard.github.io/dfdiffs/articles/change-frequency-from-proc-compare.md):
 - [changed-modified-data](https://mjfrigaard.github.io/dfdiffs/articles/changed-modified-data.md):
-- [compare-data](https://mjfrigaard.github.io/dfdiffs/articles/compare-data.md):
 - [Code
-  complexity](https://mjfrigaard.github.io/dfdiffs/articles/complexity.md):
+  complexity](https://mjfrigaard.github.io/dfdiffs/articles/code-complexity.md):
+- [Code
+  health](https://mjfrigaard.github.io/dfdiffs/articles/code-health.md):
+- [compare-data](https://mjfrigaard.github.io/dfdiffs/articles/compare-data.md):
 - [create-comparison-report](https://mjfrigaard.github.io/dfdiffs/articles/create-comparison-report.md):
 - [create-deleted-data](https://mjfrigaard.github.io/dfdiffs/articles/create-deleted-data.md):
 - [create-join-column](https://mjfrigaard.github.io/dfdiffs/articles/create-join-column.md):

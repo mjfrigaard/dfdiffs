@@ -12,7 +12,9 @@
 <link href="../deps/IBM_Plex_Sans_Condensed-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="proc-compare-parity">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="proc-compare-parity_files/libs/quarto-html/popper.min.js"></script><script src="proc-compare-parity_files/libs/quarto-html/tippy.umd.min.js"></script><link href="proc-compare-parity_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="proc-compare-parity_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="proc-compare-parity">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -51,6 +53,8 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Development</h6></li>
     <li><a class="dropdown-item" href="../articles/tests.html">Tests</a></li>
+    <li><a class="dropdown-item" href="../articles/code-health.html">Code health</a></li>
+    <li><a class="dropdown-item" href="../articles/code-complexity.html">Code complexity</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -72,115 +76,96 @@
 
 
   </div>
-</nav><div class="container template-article">
-
-
-
-
+</nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>proc-compare-parity</h1>
-            
-      
 
-      <div class="d-none name"><code>proc-compare-parity.Rmd</code></div>
+
+
+
+
+      <div class="d-none name"><code></code></div>
     </div>
 
-    
-    
-<div class="section level2">
-<h2 id="motivation">Motivation<a class="anchor" aria-label="anchor" href="#motivation"></a>
+
+
+
+
+
+    <section class="section level2"><h2 id="motivation">Motivation<a class="anchor" aria-label="anchor" href="#motivation"></a>
 </h2>
-<p>SAS’s <code>PROC COMPARE</code> is the reference point for
-<code>dfdiffs</code>. Both tools answer the same questions about two
-versions of a dataset: which rows are new, which rows are gone, and
-which values changed? This vignette maps <code>PROC COMPARE</code>’s
-options and output to the matching <code>dfdiffs</code> functions. It
-also shows that each function produces readable output at the console on
-its own, independent of the Shiny app. The app
-(<code><a href="../reference/launch_app.html">launch_app()</a></code>) is a thin layer on top of these functions,
-and it doesn’t compute anything they don’t.</p>
+<p>SAS’s <code>PROC COMPARE</code> is the reference point for <code>dfdiffs</code>. Both tools answer the same questions about two versions of a dataset: which rows are new, which rows are gone, and which values changed? This vignette maps <code>PROC COMPARE</code>’s options and output to the matching <code>dfdiffs</code> functions. It also shows that each function produces readable output at the console on its own, independent of the Shiny app. The app (<code><a href="../reference/launch_app.html">launch_app()</a></code>) is a thin layer on top of these functions, and it doesn’t compute anything they don’t.</p>
 <p>The only package we need is <code>dfdiffs</code>:</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mjfrigaard.github.io/dfdiffs/">dfdiffs</a></span><span class="op">)</span></span></code></pre></div>
 </div>
-<div class="section level2">
-<h2 id="mapping-proc-compare-to-dfdiffs">Mapping <code>PROC COMPARE</code> to <code>dfdiffs</code><a class="anchor" aria-label="anchor" href="#mapping-proc-compare-to-dfdiffs"></a>
+</section><section class="section level2"><h2 id="mapping-proc-compare-to-dfdiffs">Mapping <code>PROC COMPARE</code> to <code>dfdiffs</code>
+<a class="anchor" aria-label="anchor" href="#mapping-proc-compare-to-dfdiffs"></a>
 </h2>
-<p>The table below pairs each <code>PROC COMPARE</code> concept with the
-<code>dfdiffs</code> function or argument that handles it.</p>
-<table class="table">
+<p>The table below pairs each <code>PROC COMPARE</code> concept with the <code>dfdiffs</code> function or argument that handles it.</p>
+<table class="table caption-top">
 <colgroup>
-<col width="50%">
-<col width="50%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead><tr class="header">
-<th align="left">
+<th style="text-align: left;">
 <code>PROC COMPARE</code> concept</th>
-<th align="left">
+<th style="text-align: left;">
 <code>dfdiffs</code> function</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">
+<td style="text-align: left;">
 <code>BASE=</code>/<code>COMPARE=</code> datasets</td>
-<td align="left">
-<code>base</code>/<code>compare</code> arguments, every
-comparison function</td>
+<td style="text-align: left;">
+<code>base</code>/<code>compare</code> arguments, every comparison function</td>
 </tr>
 <tr class="even">
-<td align="left">
-<code>ID</code>/<code>BY</code> statement (row matching
-key)</td>
-<td align="left">
+<td style="text-align: left;">
+<code>ID</code>/<code>BY</code> statement (row matching key)</td>
+<td style="text-align: left;">
 <code>by</code> argument</td>
 </tr>
 <tr class="odd">
-<td align="left">Variable Summary (vars only in one dataset)</td>
-<td align="left"><code><a href="../reference/compare_columns.html">compare_columns()</a></code></td>
+<td style="text-align: left;">Variable Summary (vars only in one dataset)</td>
+<td style="text-align: left;"><code><a href="../reference/compare_columns.html">compare_columns()</a></code></td>
 </tr>
 <tr class="even">
-<td align="left">
-<code>METHOD=ABSOLUTE</code>/<code>CRITERION=</code>
-(numeric tolerance)</td>
-<td align="left">
-<code>tolerance</code>/<code>scale</code> arguments to
-<code><a href="../reference/compare_values.html">compare_values()</a></code>
+<td style="text-align: left;">
+<code>METHOD=ABSOLUTE</code>/<code>CRITERION=</code> (numeric tolerance)</td>
+<td style="text-align: left;">
+<code>tolerance</code>/<code>scale</code> arguments to <code><a href="../reference/compare_values.html">compare_values()</a></code>
 </td>
 </tr>
 <tr class="odd">
-<td align="left">case-sensitive text compare
-(<code>PROC COMPARE</code>’s default)</td>
-<td align="left">
-<code>ignore_case</code>/<code>trim_ws</code> (a
-<code>dfdiffs</code> addition, off by default)</td>
+<td style="text-align: left;">case-sensitive text compare (<code>PROC COMPARE</code>’s default)</td>
+<td style="text-align: left;">
+<code>ignore_case</code>/<code>trim_ws</code> (a <code>dfdiffs</code> addition, off by default)</td>
 </tr>
 <tr class="even">
-<td align="left">duplicate <code>ID</code> note</td>
-<td align="left">a <code><a href="https://rdrr.io/r/base/warning.html" class="external-link">warning()</a></code> from
-<code><a href="../reference/diff_values_by_key.html">diff_values_by_key()</a></code>
+<td style="text-align: left;">duplicate <code>ID</code> note</td>
+<td style="text-align: left;">a <code><a href="https://rdrr.io/r/base/warning.html" class="external-link">warning()</a></code> from <code><a href="../reference/diff_values_by_key.html">diff_values_by_key()</a></code>
 </td>
 </tr>
 <tr class="odd">
-<td align="left">Observation Summary / Values Comparison Summary</td>
-<td align="left"><code><a href="../reference/compare_summary.html">compare_summary()</a></code></td>
+<td style="text-align: left;">Observation Summary / Values Comparison Summary</td>
+<td style="text-align: left;"><code><a href="../reference/compare_summary.html">compare_summary()</a></code></td>
 </tr>
 <tr class="even">
-<td align="left">the full printed comparison listing</td>
-<td align="left">
-<code><a href="../reference/create_comparison_report.html">create_comparison_report()</a></code>’s xlsx
-output</td>
+<td style="text-align: left;">the full printed comparison listing</td>
+<td style="text-align: left;">
+<code><a href="../reference/create_comparison_report.html">create_comparison_report()</a></code>’s xlsx output</td>
 </tr>
 </tbody>
-</table>
-</div>
-<div class="section level2">
-<h2 id="roster-data">Roster data<a class="anchor" aria-label="anchor" href="#roster-data"></a>
+</table></section><section class="section level2"><h2 id="roster-data">Roster data<a class="anchor" aria-label="anchor" href="#roster-data"></a>
 </h2>
-<p>We’ll compare two snapshots of the synthetic clinical site roster,
-taken a year apart:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<p>We’ll compare two snapshots of the synthetic clinical site roster, taken a year apart:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">Roster2021</span> <span class="op">&lt;-</span> <span class="fu">dfdiffs</span><span class="fu">::</span><span class="va"><a href="../reference/Roster2021.html">Roster2021</a></span></span>
 <span><span class="va">Roster2022</span> <span class="op">&lt;-</span> <span class="fu">dfdiffs</span><span class="fu">::</span><span class="va"><a href="../reference/Roster2022.html">Roster2022</a></span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">Roster2021</span><span class="op">)</span></span>
@@ -188,13 +173,12 @@ taken a year apart:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">Roster2022</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 237</span></span></code></pre></div>
 </div>
-<div class="section level2">
-<h2 id="variable-summary-compare_columns">Variable Summary: <code>compare_columns()</code><a class="anchor" aria-label="anchor" href="#variable-summary-compare_columns"></a>
+</section><section class="section level2"><h2 id="variable-summary-compare_columns">Variable Summary: <code>compare_columns()</code>
+<a class="anchor" aria-label="anchor" href="#variable-summary-compare_columns"></a>
 </h2>
-<p>Before comparing any values, <code>PROC COMPARE</code> lists the
-variables that exist in only one dataset. <code><a href="../reference/compare_columns.html">compare_columns()</a></code>
-answers the same question and prints readable output at the console:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<p>Before comparing any values, <code>PROC COMPARE</code> lists the variables that exist in only one dataset. <code><a href="../reference/compare_columns.html">compare_columns()</a></code> answers the same question and prints readable output at the console:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/compare_columns.html">compare_columns</a></span><span class="op">(</span>base <span class="op">=</span> <span class="va">Roster2021</span>, compare <span class="op">=</span> <span class="va">Roster2022</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;dfdiffs column diff&gt;</span></span>
 <span><span class="co">#&gt;   common to both: 11</span></span>
@@ -202,26 +186,22 @@ answers the same question and prints readable output at the console:</p>
 <span><span class="co">#&gt;   base only: 0</span></span>
 <span><span class="co">#&gt;   compare only: 0</span></span></code></pre></div>
 </div>
-<div class="section level2">
-<h2 id="observation-summary-values-comparison-summary-compare_summary">Observation Summary / Values Comparison Summary:
-<code>compare_summary()</code><a class="anchor" aria-label="anchor" href="#observation-summary-values-comparison-summary-compare_summary"></a>
+</section><section class="section level2"><h2 id="observation-summary-values-comparison-summary-compare_summary">Observation Summary / Values Comparison Summary: <code>compare_summary()</code>
+<a class="anchor" aria-label="anchor" href="#observation-summary-values-comparison-summary-compare_summary"></a>
 </h2>
-<p><code>PROC COMPARE</code> prints a headline summary of row, column,
-and value differences before its detailed diff tables.
-<code><a href="../reference/compare_summary.html">compare_summary()</a></code> gives the same headline by building on
-<code><a href="../reference/compare_data.html">compare_data()</a></code> and <code><a href="../reference/compare_columns.html">compare_columns()</a></code>, and it
-adds no comparison logic of its own:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<p><code>PROC COMPARE</code> prints a headline summary of row, column, and value differences before its detailed diff tables. <code><a href="../reference/compare_summary.html">compare_summary()</a></code> gives the same headline by building on <code><a href="../reference/compare_data.html">compare_data()</a></code> and <code><a href="../reference/compare_columns.html">compare_columns()</a></code>, and it adds no comparison logic of its own:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/compare_summary.html">compare_summary</a></span><span class="op">(</span>compare <span class="op">=</span> <span class="va">Roster2022</span>, base <span class="op">=</span> <span class="va">Roster2021</span>, by <span class="op">=</span> <span class="st">"subject_id"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;dfdiffs comparison summary&gt;</span></span>
 <span><span class="co">#&gt;   Observations: base = 200, compare = 237</span></span>
 <span><span class="co">#&gt;     common: 197 | new: 40 | deleted: 3</span></span>
 <span><span class="co">#&gt;   Variables: base = 11, compare = 11 (11 common, 0 base only, 0 compare only)</span></span>
 <span><span class="co">#&gt;   No unequal values found.</span></span></code></pre></div>
-<p>A small example makes the value-level counts easier to follow. In the
-two data frames below, <code>note</code> differs in two of the three
-rows:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+</div>
+<p>A small example makes the value-level counts easier to follow. In the two data frames below, <code>note</code> differs in two of the three rows:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">base</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  id <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, note <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ok"</span>, <span class="st">"ok"</span>, <span class="st">"ok"</span><span class="op">)</span>, val <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span>, stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
@@ -234,11 +214,10 @@ rows:</p>
 <span><span class="co">#&gt;     common: 3 | new: 0 | deleted: 0</span></span>
 <span><span class="co">#&gt;   Variables: base = 3, compare = 3 (3 common, 0 base only, 0 compare only)</span></span>
 <span><span class="co">#&gt;   Values: 2 differing value(s) across 1 variable(s); 0 class mismatch(es)</span></span></code></pre></div>
-<p><code>PROC COMPARE</code> compares character values case-sensitively
-with no option to change that. Setting <code>ignore_case = TRUE</code>
-treats <code>"ok"</code> and <code>"OK"</code> as equal, an option
-<code>dfdiffs</code> offers beyond <code>PROC COMPARE</code> parity:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+</div>
+<p><code>PROC COMPARE</code> compares character values case-sensitively with no option to change that. Setting <code>ignore_case = TRUE</code> treats <code>"ok"</code> and <code>"OK"</code> as equal, an option <code>dfdiffs</code> offers beyond <code>PROC COMPARE</code> parity:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/compare_summary.html">compare_summary</a></span><span class="op">(</span>compare <span class="op">=</span> <span class="va">compare</span>, base <span class="op">=</span> <span class="va">base</span>, by <span class="op">=</span> <span class="st">"id"</span>, ignore_case <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;dfdiffs comparison summary&gt;</span></span>
 <span><span class="co">#&gt;   Observations: base = 3, compare = 3</span></span>
@@ -246,72 +225,204 @@ treats <code>"ok"</code> and <code>"OK"</code> as equal, an option
 <span><span class="co">#&gt;   Variables: base = 3, compare = 3 (3 common, 0 base only, 0 compare only)</span></span>
 <span><span class="co">#&gt;   Values: 1 differing value(s) across 1 variable(s); 0 class mismatch(es)</span></span></code></pre></div>
 </div>
-<div class="section level2">
-<h2 id="duplicate-keys">Duplicate keys<a class="anchor" aria-label="anchor" href="#duplicate-keys"></a>
+</section><section class="section level2"><h2 id="duplicate-keys">Duplicate keys<a class="anchor" aria-label="anchor" href="#duplicate-keys"></a>
 </h2>
-<p>When the <code>BY</code>/<code>ID</code> variables don’t uniquely
-identify rows, <code>PROC COMPARE</code> prints a note instead of
-stopping with an error. <code><a href="../reference/diff_values_by_key.html">diff_values_by_key()</a></code> does the same
-by issuing a warning:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<p>When the <code>BY</code>/<code>ID</code> variables don’t uniquely identify rows, <code>PROC COMPARE</code> prints a note instead of stopping with an error. <code><a href="../reference/diff_values_by_key.html">diff_values_by_key()</a></code> does the same by issuing a warning:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">base_dupe</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span>, val <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"z"</span>, <span class="st">"b"</span><span class="op">)</span>, stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">compare_dupe</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span>, val <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"b"</span><span class="op">)</span>, stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/diff_values_by_key.html">diff_values_by_key</a></span><span class="op">(</span>base <span class="op">=</span> <span class="va">base_dupe</span>, compare <span class="op">=</span> <span class="va">compare_dupe</span>, by <span class="op">=</span> <span class="st">"id"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Warning: 'by' does not uniquely identify rows in base (1 duplicate key(s));</span></span>
 <span><span class="co">#&gt; only the first match per key is used.</span></span>
 <span><span class="co">#&gt; $diffs</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 4</span></span></span>
+<span><span class="co">#&gt; # A tibble: 1 × 4</span></span>
 <span><span class="co">#&gt;   `Variable name`    id `Current Value` `Previous Value`</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> val                 1 A               a               </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;           &lt;dbl&gt; &lt;chr&gt;           &lt;chr&gt;           </span></span>
+<span><span class="co">#&gt; 1 val                 1 A               a               </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $diffs_byvar</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 2</span></span></span>
+<span><span class="co">#&gt; # A tibble: 1 × 2</span></span>
 <span><span class="co">#&gt;   `Variable name` `Modified Values`</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> val                             1</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;                       &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 val                             1</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $class_diffs</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 0 × 3</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 3 variables: variable &lt;chr&gt;, class_base &lt;chr&gt;, class_compare &lt;chr&gt;</span></span></span></code></pre></div>
+<span><span class="co">#&gt; # A tibble: 0 × 3</span></span>
+<span><span class="co">#&gt; # ℹ 3 variables: variable &lt;chr&gt;, class_base &lt;chr&gt;, class_compare &lt;chr&gt;</span></span></code></pre></div>
 </div>
-<div class="section level2">
-<h2 id="numeric-tolerance">Numeric tolerance<a class="anchor" aria-label="anchor" href="#numeric-tolerance"></a>
+</section><section class="section level2"><h2 id="numeric-tolerance">Numeric tolerance<a class="anchor" aria-label="anchor" href="#numeric-tolerance"></a>
 </h2>
-<p><code><a href="../reference/compare_values.html">compare_values()</a></code> covers <code>PROC COMPARE</code>’s
-<code>CRITERION=</code> with its <code>tolerance</code> argument. The
-first call below relies on the default tolerance
-(<code>sqrt(.Machine$double.eps)</code>), and the second sets a wider
-one:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<p><code><a href="../reference/compare_values.html">compare_values()</a></code> covers <code>PROC COMPARE</code>’s <code>CRITERION=</code> with its <code>tolerance</code> argument. The first call below relies on the default tolerance (<code>sqrt(.Machine$double.eps)</code>), and the second sets a wider one:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/compare_values.html">compare_values</a></span><span class="op">(</span><span class="fl">5.0</span>, <span class="fl">5.00000001</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] FALSE</span></span>
 <span><span class="fu"><a href="../reference/compare_values.html">compare_values</a></span><span class="op">(</span><span class="fl">5.0</span>, <span class="fl">5.1</span>, tolerance <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] FALSE</span></span></code></pre></div>
 </div>
-<div class="section level2">
-<h2 id="the-full-report-create_comparison_report">The full report: <code>create_comparison_report()</code><a class="anchor" aria-label="anchor" href="#the-full-report-create_comparison_report"></a>
+</section><section class="section level2"><h2 id="the-full-report-create_comparison_report">The full report: <code>create_comparison_report()</code>
+<a class="anchor" aria-label="anchor" href="#the-full-report-create_comparison_report"></a>
 </h2>
-<p><code>PROC COMPARE</code> ends with a full printed listing of the
-comparison. <code><a href="../reference/create_comparison_report.html">create_comparison_report()</a></code> plays that role by
-writing every table shown above, plus the row-level and value-level diff
-tables, to a single xlsx file. The workbook has nine sheets: New Data,
-Deleted Data, Changed Data, Review Changes, Base Data, Compare Data,
-Column Diffs, Class Diffs, and Summary.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<p><code>PROC COMPARE</code> ends with a full printed listing of the comparison. <code><a href="../reference/create_comparison_report.html">create_comparison_report()</a></code> plays that role by writing every table shown above, plus the row-level and value-level diff tables, to a single xlsx file. The workbook has nine sheets: New Data, Deleted Data, Changed Data, Review Changes, Base Data, Compare Data, Column Diffs, Class Diffs, and Summary.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/create_comparison_report.html">create_comparison_report</a></span><span class="op">(</span></span>
 <span>  compare <span class="op">=</span> <span class="va">Roster2022</span>,</span>
 <span>  base <span class="op">=</span> <span class="va">Roster2021</span>,</span>
 <span>  by <span class="op">=</span> <span class="st">"subject_id"</span>,</span>
 <span>  file <span class="op">=</span> <span class="st">"roster-comparison.xlsx"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>The download button in the Shiny app calls this same function, so the
-app supplies no additional comparison logic of its own.</p>
 </div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
-    </nav></aside>
+<p>The download button in the Shiny app calls this same function, so the app supplies no additional comparison logic of its own.</p>
+</section><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script></main>
 </div>
-
 
 
     <footer><div class="pkgdown-footer-left">

@@ -12,7 +12,9 @@
 <link href="../deps/IBM_Plex_Sans_Condensed-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="create-new-data">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="create-new-data_files/libs/quarto-html/popper.min.js"></script><script src="create-new-data_files/libs/quarto-html/tippy.umd.min.js"></script><link href="create-new-data_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="create-new-data_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="create-new-data">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -51,6 +53,8 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Development</h6></li>
     <li><a class="dropdown-item" href="../articles/tests.html">Tests</a></li>
+    <li><a class="dropdown-item" href="../articles/code-health.html">Code health</a></li>
+    <li><a class="dropdown-item" href="../articles/code-complexity.html">Code complexity</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -72,581 +76,554 @@
 
 
   </div>
-</nav><div class="container template-article">
-
-
-
-
+</nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>create-new-data</h1>
-            
-      
 
-      <div class="d-none name"><code>create-new-data.Rmd</code></div>
+
+
+
+
+      <div class="d-none name"><code></code></div>
     </div>
 
-    
-    
-<div class="section level2">
-<h2 id="motivation">Motivation<a class="anchor" aria-label="anchor" href="#motivation"></a>
+
+
+
+
+
+    <section class="section level2"><h2 id="motivation">Motivation<a class="anchor" aria-label="anchor" href="#motivation"></a>
 </h2>
-<p>When we receive an updated version of a dataset, <code>dfdiffs</code>
-helps us answer three questions:</p>
-<ol style="list-style-type: decimal">
+<p>When we receive an updated version of a dataset, <code>dfdiffs</code> helps us answer three questions:</p>
+<ol type="1">
 <li><em>What rows are here now that weren’t here before?</em></li>
 <li>What rows were here before that aren’t here now?</li>
 <li>What values have been changed?</li>
 </ol>
-<p>This vignette covers <code><a href="../reference/create_new_data.html">create_new_data()</a></code>, which answers
-the first question: “<em>What rows are here now that weren’t here
-before?</em>”</p>
-<div class="section level3">
-<h3 id="packages">Packages<a class="anchor" aria-label="anchor" href="#packages"></a>
+<p>This vignette covers <code><a href="../reference/create_new_data.html">create_new_data()</a></code>, which answers the first question: “<em>What rows are here now that weren’t here before?</em>”</p>
+<section class="level2"><h3 id="packages">Packages<a class="anchor" aria-label="anchor" href="#packages"></a>
 </h3>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mjfrigaard.github.io/dfdiffs/">dfdiffs</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="what-rows-are-here-now-that-werent-here-before">What rows are here now that weren’t here before?<a class="anchor" aria-label="anchor" href="#what-rows-are-here-now-that-werent-here-before"></a>
+</section><section class="level2"><h3 id="what-rows-are-here-now-that-werent-here-before">What rows are here now that weren’t here before?<a class="anchor" aria-label="anchor" href="#what-rows-are-here-now-that-werent-here-before"></a>
 </h3>
-<p>We’ll use two test datasets from the package to demonstrate
-<code><a href="../reference/create_new_data.html">create_new_data()</a></code>.</p>
-<div class="section level4">
-<h4 id="base-data">Base Data<a class="anchor" aria-label="anchor" href="#base-data"></a>
+<p>We’ll use two test datasets from the package to demonstrate <code><a href="../reference/create_new_data.html">create_new_data()</a></code>.</p>
+<section class="level3"><h4 id="base-data">Base Data<a class="anchor" aria-label="anchor" href="#base-data"></a>
 </h4>
-<p><code>T1Data</code> is our base (original) dataset. It contains six
-rows and eight variables.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<p><code>T1Data</code> is our base (original) dataset. It contains six rows and eight variables.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">T1Data</span> <span class="op">&lt;-</span> <span class="fu">dfdiffs</span><span class="fu">::</span><span class="va"><a href="../reference/T1Data.html">T1Data</a></span></span>
 <span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">T1Data</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Rows: 6</span></span>
 <span><span class="co">#&gt; Columns: 7</span></span>
-<span><span class="co">#&gt; $ subject    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "A"<span style="color: #949494;">, </span>"A"<span style="color: #949494;">, </span>"B"<span style="color: #949494;">, </span>"C"<span style="color: #949494;">, </span>"D"<span style="color: #949494;">, </span>"D"</span></span>
-<span><span class="co">#&gt; $ record     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> 1<span style="color: #949494;">, </span>2<span style="color: #949494;">, </span>3<span style="color: #949494;">, </span>4<span style="color: #949494;">, </span>5<span style="color: #949494;">, </span>6</span></span>
-<span><span class="co">#&gt; $ start_date <span style="color: #949494; font-style: italic;">&lt;date&gt;</span> 2022-01-28<span style="color: #949494;">, </span>2022-01-25<span style="color: #949494;">, </span>2022-01-26<span style="color: #949494;">, </span>2022-01-29<span style="color: #949494;">, </span>2022-01-30<span style="color: #949494;">,</span>…</span></span>
-<span><span class="co">#&gt; $ mid_date   <span style="color: #949494; font-style: italic;">&lt;date&gt;</span> 2022-03-20<span style="color: #949494;">, </span>2022-03-15<span style="color: #949494;">, </span>2022-03-19<span style="color: #949494;">, </span>2022-03-18<span style="color: #949494;">, </span>2022-03-16<span style="color: #949494;">,</span>…</span></span>
-<span><span class="co">#&gt; $ end_date   <span style="color: #949494; font-style: italic;">&lt;date&gt;</span> 2022-03-30<span style="color: #949494;">, </span>2022-03-29<span style="color: #949494;">, </span>2022-03-25<span style="color: #949494;">, </span>2022-03-27<span style="color: #949494;">, </span>2022-03-26…</span></span>
-<span><span class="co">#&gt; $ text_var   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Patient reports mild headache after morning dose."<span style="color: #949494;">, </span>"Pati…</span></span>
-<span><span class="co">#&gt; $ factor_var <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "headache"<span style="color: #949494;">, </span>"nausea"<span style="color: #949494;">, </span>"fatigue"<span style="color: #949494;">, </span>"dizziness"<span style="color: #949494;">, </span>"rash"<span style="color: #949494;">, </span>"fev…</span></span></code></pre></div>
-<p>Each row in <code>T1Data</code> is uniquely identified by the
-combination of <code>subject</code> and <code>record</code>, which we
-can confirm below:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="va">T1Data</span>, <span class="va">subject</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 1</span></span></span>
-<span><span class="co">#&gt;   subject</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> A      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> B      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> C      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> D</span></span>
-<span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="va">T1Data</span>, <span class="va">subject</span>, <span class="va">record</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 2</span></span></span>
-<span><span class="co">#&gt;   subject record</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> A            1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> A            2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> B            3</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> C            4</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> D            5</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> D            6</span></span></code></pre></div>
+<span><span class="co">#&gt; $ subject    &lt;chr&gt; "A", "A", "B", "C", "D", "D"</span></span>
+<span><span class="co">#&gt; $ record     &lt;int&gt; 1, 2, 3, 4, 5, 6</span></span>
+<span><span class="co">#&gt; $ start_date &lt;date&gt; 2022-01-28, 2022-01-25, 2022-01-26, 2022-01-29, 2022-01-30,…</span></span>
+<span><span class="co">#&gt; $ mid_date   &lt;date&gt; 2022-03-20, 2022-03-15, 2022-03-19, 2022-03-18, 2022-03-16,…</span></span>
+<span><span class="co">#&gt; $ end_date   &lt;date&gt; 2022-03-30, 2022-03-29, 2022-03-25, 2022-03-27, 2022-03-26…</span></span>
+<span><span class="co">#&gt; $ text_var   &lt;chr&gt; "Patient reports mild headache after morning dose.", "Pati…</span></span>
+<span><span class="co">#&gt; $ factor_var &lt;chr&gt; "headache", "nausea", "fatigue", "dizziness", "rash", "fev…</span></span></code></pre></div>
 </div>
-<div class="section level4">
-<h4 id="compare-data">Compare Data<a class="anchor" aria-label="anchor" href="#compare-data"></a>
+<p>Each row in <code>T1Data</code> is uniquely identified by the combination of <code>subject</code> and <code>record</code>, which we can confirm below:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="va">T1Data</span>, <span class="va">subject</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 1</span></span>
+<span><span class="co">#&gt;   subject</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;  </span></span>
+<span><span class="co">#&gt; 1 A      </span></span>
+<span><span class="co">#&gt; 2 B      </span></span>
+<span><span class="co">#&gt; 3 C      </span></span>
+<span><span class="co">#&gt; 4 D</span></span>
+<span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="va">T1Data</span>, <span class="va">subject</span>, <span class="va">record</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 2</span></span>
+<span><span class="co">#&gt;   subject record</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;    &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 A            1</span></span>
+<span><span class="co">#&gt; 2 A            2</span></span>
+<span><span class="co">#&gt; 3 B            3</span></span>
+<span><span class="co">#&gt; 4 C            4</span></span>
+<span><span class="co">#&gt; 5 D            5</span></span>
+<span><span class="co">#&gt; 6 D            6</span></span></code></pre></div>
+</div>
+</section><section class="level3"><h4 id="compare-data">Compare Data<a class="anchor" aria-label="anchor" href="#compare-data"></a>
 </h4>
-<p><code>T2Data</code> is the dataset we’ll compare against
-<code>T1Data</code>. It has the same six rows as <code>T1Data</code>,
-plus three additional rows.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<p><code>T2Data</code> is the dataset we’ll compare against <code>T1Data</code>. It has the same six rows as <code>T1Data</code>, plus three additional rows.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">T2Data</span> <span class="op">&lt;-</span> <span class="fu">dfdiffs</span><span class="fu">::</span><span class="va"><a href="../reference/T2Data.html">T2Data</a></span></span>
 <span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">T2Data</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Rows: 9</span></span>
 <span><span class="co">#&gt; Columns: 7</span></span>
-<span><span class="co">#&gt; $ subject    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "D"<span style="color: #949494;">, </span>"D"<span style="color: #949494;">, </span>"D"<span style="color: #949494;">, </span>"C"<span style="color: #949494;">, </span>"B"<span style="color: #949494;">, </span>"B"<span style="color: #949494;">, </span>"A"<span style="color: #949494;">, </span>"A"<span style="color: #949494;">, </span>"A"</span></span>
-<span><span class="co">#&gt; $ record     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> 5<span style="color: #949494;">, </span>6<span style="color: #949494;">, </span>5<span style="color: #949494;">, </span>4<span style="color: #949494;">, </span>3<span style="color: #949494;">, </span>4<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>2<span style="color: #949494;">, </span>2</span></span>
-<span><span class="co">#&gt; $ start_date <span style="color: #949494; font-style: italic;">&lt;date&gt;</span> 2022-01-30<span style="color: #949494;">, </span>2022-01-27<span style="color: #949494;">, </span>2022-04-04<span style="color: #949494;">, </span>2022-01-29<span style="color: #949494;">, </span>2022-01-26<span style="color: #949494;">,</span>…</span></span>
-<span><span class="co">#&gt; $ mid_date   <span style="color: #949494; font-style: italic;">&lt;date&gt;</span> 2022-03-16<span style="color: #949494;">, </span>2022-03-17<span style="color: #949494;">, </span>2022-04-13<span style="color: #949494;">, </span>2022-03-18<span style="color: #949494;">, </span>2022-03-19<span style="color: #949494;">,</span>…</span></span>
-<span><span class="co">#&gt; $ end_date   <span style="color: #949494; font-style: italic;">&lt;date&gt;</span> 2022-03-26<span style="color: #949494;">, </span>2022-03-31<span style="color: #949494;">, </span>2022-04-22<span style="color: #949494;">, </span>2022-03-27<span style="color: #949494;">, </span>2022-03-25…</span></span>
-<span><span class="co">#&gt; $ text_var   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Patient reports mild rash on the left forearm."<span style="color: #949494;">, </span>"Patient…</span></span>
-<span><span class="co">#&gt; $ factor_var <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "rash"<span style="color: #949494;">, </span>"fever"<span style="color: #949494;">, </span>"back pain"<span style="color: #949494;">, </span>"dizziness"<span style="color: #949494;">, </span>"fatigue"<span style="color: #949494;">, </span>"ins…</span></span></code></pre></div>
-<p>The same <code>subject</code> and <code>record</code> combination
-uniquely identifies each row in <code>T2Data</code>:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="va">T2Data</span>, <span class="va">subject</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 1</span></span></span>
-<span><span class="co">#&gt;   subject</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> D      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> C      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> B      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> A</span></span>
-<span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="va">T2Data</span>, <span class="va">subject</span>, <span class="va">record</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 7 × 2</span></span></span>
-<span><span class="co">#&gt;   subject record</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> D            5</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> D            6</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> C            4</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> B            3</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> B            4</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> A            1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> A            2</span></span></code></pre></div>
+<span><span class="co">#&gt; $ subject    &lt;chr&gt; "D", "D", "D", "C", "B", "B", "A", "A", "A"</span></span>
+<span><span class="co">#&gt; $ record     &lt;int&gt; 5, 6, 5, 4, 3, 4, 1, 2, 2</span></span>
+<span><span class="co">#&gt; $ start_date &lt;date&gt; 2022-01-30, 2022-01-27, 2022-04-04, 2022-01-29, 2022-01-26,…</span></span>
+<span><span class="co">#&gt; $ mid_date   &lt;date&gt; 2022-03-16, 2022-03-17, 2022-04-13, 2022-03-18, 2022-03-19,…</span></span>
+<span><span class="co">#&gt; $ end_date   &lt;date&gt; 2022-03-26, 2022-03-31, 2022-04-22, 2022-03-27, 2022-03-25…</span></span>
+<span><span class="co">#&gt; $ text_var   &lt;chr&gt; "Patient reports mild rash on the left forearm.", "Patient…</span></span>
+<span><span class="co">#&gt; $ factor_var &lt;chr&gt; "rash", "fever", "back pain", "dizziness", "fatigue", "ins…</span></span></code></pre></div>
 </div>
-<div class="section level4">
-<h4 id="creating-a-unique-identifier">Creating a unique identifier<a class="anchor" aria-label="anchor" href="#creating-a-unique-identifier"></a>
+<p>The same <code>subject</code> and <code>record</code> combination uniquely identifies each row in <code>T2Data</code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="va">T2Data</span>, <span class="va">subject</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 1</span></span>
+<span><span class="co">#&gt;   subject</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;  </span></span>
+<span><span class="co">#&gt; 1 D      </span></span>
+<span><span class="co">#&gt; 2 C      </span></span>
+<span><span class="co">#&gt; 3 B      </span></span>
+<span><span class="co">#&gt; 4 A</span></span>
+<span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="va">T2Data</span>, <span class="va">subject</span>, <span class="va">record</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 7 × 2</span></span>
+<span><span class="co">#&gt;   subject record</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;    &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 D            5</span></span>
+<span><span class="co">#&gt; 2 D            6</span></span>
+<span><span class="co">#&gt; 3 C            4</span></span>
+<span><span class="co">#&gt; 4 B            3</span></span>
+<span><span class="co">#&gt; 5 B            4</span></span>
+<span><span class="co">#&gt; 6 A            1</span></span>
+<span><span class="co">#&gt; 7 A            2</span></span></code></pre></div>
+</div>
+</section><section class="level3"><h4 id="creating-a-unique-identifier">Creating a unique identifier<a class="anchor" aria-label="anchor" href="#creating-a-unique-identifier"></a>
 </h4>
-<p>Matching rows between two datasets requires a joining variable that
-uniquely identifies each row. The simplest option is a row number, so
-we’ll start by adding a <code>join_var</code> column to both
-<code>T1Data</code> and <code>T2Data</code> and moving it to the
-front:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<p>Matching rows between two datasets requires a joining variable that uniquely identifies each row. The simplest option is a row number, so we’ll start by adding a <code>join_var</code> column to both <code>T1Data</code> and <code>T2Data</code> and moving it to the front:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">T1DataJoin</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span><span class="va">T1Data</span>, </span>
 <span>  join_var <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/row_number.html" class="external-link">row_number</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/relocate.html" class="external-link">relocate</a></span><span class="op">(</span><span class="va">join_var</span>, <span class="fu"><a href="https://tidyselect.r-lib.org/reference/everything.html" class="external-link">everything</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">T2DataJoin</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span><span class="va">T2Data</span>, </span>
 <span>  join_var <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/row_number.html" class="external-link">row_number</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/relocate.html" class="external-link">relocate</a></span><span class="op">(</span><span class="va">join_var</span>, <span class="fu"><a href="https://tidyselect.r-lib.org/reference/everything.html" class="external-link">everything</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
 <p>Both datasets now start with a <code>join_var</code> column:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">T1DataJoin</span></span></code></pre></div>
-<table class="table">
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table caption-top">
 <colgroup>
-<col width="7%">
-<col width="6%">
-<col width="5%">
-<col width="8%">
-<col width="8%">
-<col width="8%">
-<col width="44%">
-<col width="8%">
+<col style="width: 7%">
+<col style="width: 6%">
+<col style="width: 5%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 44%">
+<col style="width: 8%">
 </colgroup>
 <thead><tr class="header">
-<th align="left">join_var</th>
-<th align="left">subject</th>
-<th align="right">record</th>
-<th align="left">start_date</th>
-<th align="left">mid_date</th>
-<th align="left">end_date</th>
-<th align="left">text_var</th>
-<th align="left">factor_var</th>
+<th style="text-align: left;">join_var</th>
+<th style="text-align: left;">subject</th>
+<th style="text-align: right;">record</th>
+<th style="text-align: left;">start_date</th>
+<th style="text-align: left;">mid_date</th>
+<th style="text-align: left;">end_date</th>
+<th style="text-align: left;">text_var</th>
+<th style="text-align: left;">factor_var</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">1</td>
-<td align="left">A</td>
-<td align="right">1</td>
-<td align="left">2022-01-28</td>
-<td align="left">2022-03-20</td>
-<td align="left">2022-03-30</td>
-<td align="left">Patient reports mild headache after morning dose.</td>
-<td align="left">headache</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">2022-01-28</td>
+<td style="text-align: left;">2022-03-20</td>
+<td style="text-align: left;">2022-03-30</td>
+<td style="text-align: left;">Patient reports mild headache after morning dose.</td>
+<td style="text-align: left;">headache</td>
 </tr>
 <tr class="even">
-<td align="left">2</td>
-<td align="left">A</td>
-<td align="right">2</td>
-<td align="left">2022-01-25</td>
-<td align="left">2022-03-15</td>
-<td align="left">2022-03-29</td>
-<td align="left">Patient reports occasional nausea following meals.</td>
-<td align="left">nausea</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">2022-01-25</td>
+<td style="text-align: left;">2022-03-15</td>
+<td style="text-align: left;">2022-03-29</td>
+<td style="text-align: left;">Patient reports occasional nausea following meals.</td>
+<td style="text-align: left;">nausea</td>
 </tr>
 <tr class="odd">
-<td align="left">3</td>
-<td align="left">B</td>
-<td align="right">3</td>
-<td align="left">2022-01-26</td>
-<td align="left">2022-03-19</td>
-<td align="left">2022-03-25</td>
-<td align="left">Patient reports persistent fatigue throughout the
-day.</td>
-<td align="left">fatigue</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">2022-01-26</td>
+<td style="text-align: left;">2022-03-19</td>
+<td style="text-align: left;">2022-03-25</td>
+<td style="text-align: left;">Patient reports persistent fatigue throughout the day.</td>
+<td style="text-align: left;">fatigue</td>
 </tr>
 <tr class="even">
-<td align="left">4</td>
-<td align="left">C</td>
-<td align="right">4</td>
-<td align="left">2022-01-29</td>
-<td align="left">2022-03-18</td>
-<td align="left">2022-03-27</td>
-<td align="left">Patient reports brief dizziness upon standing.</td>
-<td align="left">dizziness</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">2022-01-29</td>
+<td style="text-align: left;">2022-03-18</td>
+<td style="text-align: left;">2022-03-27</td>
+<td style="text-align: left;">Patient reports brief dizziness upon standing.</td>
+<td style="text-align: left;">dizziness</td>
 </tr>
 <tr class="odd">
-<td align="left">5</td>
-<td align="left">D</td>
-<td align="right">5</td>
-<td align="left">2022-01-30</td>
-<td align="left">2022-03-16</td>
-<td align="left">2022-03-26</td>
-<td align="left">Patient reports mild rash on the left forearm.</td>
-<td align="left">rash</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">2022-01-30</td>
+<td style="text-align: left;">2022-03-16</td>
+<td style="text-align: left;">2022-03-26</td>
+<td style="text-align: left;">Patient reports mild rash on the left forearm.</td>
+<td style="text-align: left;">rash</td>
 </tr>
 <tr class="even">
-<td align="left">6</td>
-<td align="left">D</td>
-<td align="right">6</td>
-<td align="left">2022-01-27</td>
-<td align="left">2022-03-17</td>
-<td align="left">2022-03-31</td>
-<td align="left">Patient reports low-grade fever in the evening.</td>
-<td align="left">fever</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">2022-01-27</td>
+<td style="text-align: left;">2022-03-17</td>
+<td style="text-align: left;">2022-03-31</td>
+<td style="text-align: left;">Patient reports low-grade fever in the evening.</td>
+<td style="text-align: left;">fever</td>
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">T2DataJoin</span></span></code></pre></div>
-<table class="table">
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table caption-top">
 <colgroup>
-<col width="7%">
-<col width="6%">
-<col width="5%">
-<col width="8%">
-<col width="8%">
-<col width="8%">
-<col width="44%">
-<col width="8%">
+<col style="width: 7%">
+<col style="width: 6%">
+<col style="width: 5%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 44%">
+<col style="width: 8%">
 </colgroup>
 <thead><tr class="header">
-<th align="left">join_var</th>
-<th align="left">subject</th>
-<th align="right">record</th>
-<th align="left">start_date</th>
-<th align="left">mid_date</th>
-<th align="left">end_date</th>
-<th align="left">text_var</th>
-<th align="left">factor_var</th>
+<th style="text-align: left;">join_var</th>
+<th style="text-align: left;">subject</th>
+<th style="text-align: right;">record</th>
+<th style="text-align: left;">start_date</th>
+<th style="text-align: left;">mid_date</th>
+<th style="text-align: left;">end_date</th>
+<th style="text-align: left;">text_var</th>
+<th style="text-align: left;">factor_var</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">1</td>
-<td align="left">D</td>
-<td align="right">5</td>
-<td align="left">2022-01-30</td>
-<td align="left">2022-03-16</td>
-<td align="left">2022-03-26</td>
-<td align="left">Patient reports mild rash on the left forearm.</td>
-<td align="left">rash</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">2022-01-30</td>
+<td style="text-align: left;">2022-03-16</td>
+<td style="text-align: left;">2022-03-26</td>
+<td style="text-align: left;">Patient reports mild rash on the left forearm.</td>
+<td style="text-align: left;">rash</td>
 </tr>
 <tr class="even">
-<td align="left">2</td>
-<td align="left">D</td>
-<td align="right">6</td>
-<td align="left">2022-01-27</td>
-<td align="left">2022-03-17</td>
-<td align="left">2022-03-31</td>
-<td align="left">Patient reports low-grade fever in the evening.</td>
-<td align="left">fever</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">2022-01-27</td>
+<td style="text-align: left;">2022-03-17</td>
+<td style="text-align: left;">2022-03-31</td>
+<td style="text-align: left;">Patient reports low-grade fever in the evening.</td>
+<td style="text-align: left;">fever</td>
 </tr>
 <tr class="odd">
-<td align="left">3</td>
-<td align="left">D</td>
-<td align="right">5</td>
-<td align="left">2022-04-04</td>
-<td align="left">2022-04-13</td>
-<td align="left">2022-04-22</td>
-<td align="left">Patient reports lower back pain after activity.</td>
-<td align="left">back pain</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">2022-04-04</td>
+<td style="text-align: left;">2022-04-13</td>
+<td style="text-align: left;">2022-04-22</td>
+<td style="text-align: left;">Patient reports lower back pain after activity.</td>
+<td style="text-align: left;">back pain</td>
 </tr>
 <tr class="even">
-<td align="left">4</td>
-<td align="left">C</td>
-<td align="right">4</td>
-<td align="left">2022-01-29</td>
-<td align="left">2022-03-18</td>
-<td align="left">2022-03-27</td>
-<td align="left">Patient reports brief dizziness upon standing.</td>
-<td align="left">dizziness</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">2022-01-29</td>
+<td style="text-align: left;">2022-03-18</td>
+<td style="text-align: left;">2022-03-27</td>
+<td style="text-align: left;">Patient reports brief dizziness upon standing.</td>
+<td style="text-align: left;">dizziness</td>
 </tr>
 <tr class="odd">
-<td align="left">5</td>
-<td align="left">B</td>
-<td align="right">3</td>
-<td align="left">2022-01-26</td>
-<td align="left">2022-03-19</td>
-<td align="left">2022-03-25</td>
-<td align="left">Patient reports persistent fatigue throughout the
-day.</td>
-<td align="left">fatigue</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">2022-01-26</td>
+<td style="text-align: left;">2022-03-19</td>
+<td style="text-align: left;">2022-03-25</td>
+<td style="text-align: left;">Patient reports persistent fatigue throughout the day.</td>
+<td style="text-align: left;">fatigue</td>
 </tr>
 <tr class="even">
-<td align="left">6</td>
-<td align="left">B</td>
-<td align="right">4</td>
-<td align="left">2022-04-02</td>
-<td align="left">2022-04-14</td>
-<td align="left">2022-04-20</td>
-<td align="left">Patient reports difficulty sleeping through the
-night.</td>
-<td align="left">insomnia</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">2022-04-02</td>
+<td style="text-align: left;">2022-04-14</td>
+<td style="text-align: left;">2022-04-20</td>
+<td style="text-align: left;">Patient reports difficulty sleeping through the night.</td>
+<td style="text-align: left;">insomnia</td>
 </tr>
 <tr class="odd">
-<td align="left">7</td>
-<td align="left">A</td>
-<td align="right">1</td>
-<td align="left">2022-01-28</td>
-<td align="left">2022-03-20</td>
-<td align="left">2022-03-30</td>
-<td align="left">Patient reports mild headache after morning dose.</td>
-<td align="left">headache</td>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">2022-01-28</td>
+<td style="text-align: left;">2022-03-20</td>
+<td style="text-align: left;">2022-03-30</td>
+<td style="text-align: left;">Patient reports mild headache after morning dose.</td>
+<td style="text-align: left;">headache</td>
 </tr>
 <tr class="even">
-<td align="left">8</td>
-<td align="left">A</td>
-<td align="right">2</td>
-<td align="left">2022-01-25</td>
-<td align="left">2022-03-15</td>
-<td align="left">2022-03-29</td>
-<td align="left">Patient reports occasional nausea following meals.</td>
-<td align="left">nausea</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">2022-01-25</td>
+<td style="text-align: left;">2022-03-15</td>
+<td style="text-align: left;">2022-03-29</td>
+<td style="text-align: left;">Patient reports occasional nausea following meals.</td>
+<td style="text-align: left;">nausea</td>
 </tr>
 <tr class="odd">
-<td align="left">9</td>
-<td align="left">A</td>
-<td align="right">2</td>
-<td align="left">2022-04-04</td>
-<td align="left">2022-04-15</td>
-<td align="left">2022-04-21</td>
-<td align="left">Patient reports dry cough lasting several days.</td>
-<td align="left">cough</td>
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">2022-04-04</td>
+<td style="text-align: left;">2022-04-15</td>
+<td style="text-align: left;">2022-04-21</td>
+<td style="text-align: left;">Patient reports dry cough lasting several days.</td>
+<td style="text-align: left;">cough</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<div class="section level3">
-<h3 id="create_new_column">
+</section></section><section class="level2"><h3 id="create_new_column">
 <code>create_new_column()</code><a class="anchor" aria-label="anchor" href="#create_new_column"></a>
 </h3>
-<p><code>T1DataJoin</code> and <code>T2DataJoin</code> use a plain row
-number as the join key. When the unique identifier is a
-<em>combination</em> of existing columns (like <code>subject</code> and
-<code>record</code>), <code><a href="../reference/create_new_column.html">create_new_column()</a></code> pastes those
-columns together into a single new column. The function takes the data,
-the columns to combine, and a name for the new column:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<p><code>T1DataJoin</code> and <code>T2DataJoin</code> use a plain row number as the join key. When the unique identifier is a <em>combination</em> of existing columns (like <code>subject</code> and <code>record</code>), <code><a href="../reference/create_new_column.html">create_new_column()</a></code> pastes those columns together into a single new column. The function takes the data, the columns to combine, and a name for the new column:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/create_new_column.html">create_new_column</a></span><span class="op">(</span>data <span class="op">=</span> , cols <span class="op">=</span> , new_name <span class="op">=</span> <span class="op">)</span></span></code></pre></div>
-<p>Below we combine <code>subject</code> and <code>record</code> into
-<code>join_var</code> for both datasets:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+</div>
+<p>Below we combine <code>subject</code> and <code>record</code> into <code>join_var</code> for both datasets:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">T1DataSubjRec</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/create_new_column.html">create_new_column</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">T1Data</span>,</span>
 <span>  cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"subject"</span>, <span class="st">"record"</span><span class="op">)</span>,</span>
 <span>  new_name <span class="op">=</span> <span class="st">"join_var"</span><span class="op">)</span></span>
 <span><span class="va">T2DataSubjRec</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/create_new_column.html">create_new_column</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">T2Data</span>,</span>
 <span>  cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"subject"</span>, <span class="st">"record"</span><span class="op">)</span>,</span>
 <span>  new_name <span class="op">=</span> <span class="st">"join_var"</span><span class="op">)</span></span></code></pre></div>
-<table class="table">
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table caption-top">
 <colgroup>
-<col width="7%">
-<col width="6%">
-<col width="5%">
-<col width="8%">
-<col width="8%">
-<col width="8%">
-<col width="44%">
-<col width="8%">
+<col style="width: 7%">
+<col style="width: 6%">
+<col style="width: 5%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 44%">
+<col style="width: 8%">
 </colgroup>
 <thead><tr class="header">
-<th align="left">join_var</th>
-<th align="left">subject</th>
-<th align="right">record</th>
-<th align="left">start_date</th>
-<th align="left">mid_date</th>
-<th align="left">end_date</th>
-<th align="left">text_var</th>
-<th align="left">factor_var</th>
+<th style="text-align: left;">join_var</th>
+<th style="text-align: left;">subject</th>
+<th style="text-align: right;">record</th>
+<th style="text-align: left;">start_date</th>
+<th style="text-align: left;">mid_date</th>
+<th style="text-align: left;">end_date</th>
+<th style="text-align: left;">text_var</th>
+<th style="text-align: left;">factor_var</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">A-1</td>
-<td align="left">A</td>
-<td align="right">1</td>
-<td align="left">2022-01-28</td>
-<td align="left">2022-03-20</td>
-<td align="left">2022-03-30</td>
-<td align="left">Patient reports mild headache after morning dose.</td>
-<td align="left">headache</td>
+<td style="text-align: left;">A-1</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">2022-01-28</td>
+<td style="text-align: left;">2022-03-20</td>
+<td style="text-align: left;">2022-03-30</td>
+<td style="text-align: left;">Patient reports mild headache after morning dose.</td>
+<td style="text-align: left;">headache</td>
 </tr>
 <tr class="even">
-<td align="left">A-2</td>
-<td align="left">A</td>
-<td align="right">2</td>
-<td align="left">2022-01-25</td>
-<td align="left">2022-03-15</td>
-<td align="left">2022-03-29</td>
-<td align="left">Patient reports occasional nausea following meals.</td>
-<td align="left">nausea</td>
+<td style="text-align: left;">A-2</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">2022-01-25</td>
+<td style="text-align: left;">2022-03-15</td>
+<td style="text-align: left;">2022-03-29</td>
+<td style="text-align: left;">Patient reports occasional nausea following meals.</td>
+<td style="text-align: left;">nausea</td>
 </tr>
 <tr class="odd">
-<td align="left">B-3</td>
-<td align="left">B</td>
-<td align="right">3</td>
-<td align="left">2022-01-26</td>
-<td align="left">2022-03-19</td>
-<td align="left">2022-03-25</td>
-<td align="left">Patient reports persistent fatigue throughout the
-day.</td>
-<td align="left">fatigue</td>
+<td style="text-align: left;">B-3</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">2022-01-26</td>
+<td style="text-align: left;">2022-03-19</td>
+<td style="text-align: left;">2022-03-25</td>
+<td style="text-align: left;">Patient reports persistent fatigue throughout the day.</td>
+<td style="text-align: left;">fatigue</td>
 </tr>
 <tr class="even">
-<td align="left">C-4</td>
-<td align="left">C</td>
-<td align="right">4</td>
-<td align="left">2022-01-29</td>
-<td align="left">2022-03-18</td>
-<td align="left">2022-03-27</td>
-<td align="left">Patient reports brief dizziness upon standing.</td>
-<td align="left">dizziness</td>
+<td style="text-align: left;">C-4</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">2022-01-29</td>
+<td style="text-align: left;">2022-03-18</td>
+<td style="text-align: left;">2022-03-27</td>
+<td style="text-align: left;">Patient reports brief dizziness upon standing.</td>
+<td style="text-align: left;">dizziness</td>
 </tr>
 <tr class="odd">
-<td align="left">D-5</td>
-<td align="left">D</td>
-<td align="right">5</td>
-<td align="left">2022-01-30</td>
-<td align="left">2022-03-16</td>
-<td align="left">2022-03-26</td>
-<td align="left">Patient reports mild rash on the left forearm.</td>
-<td align="left">rash</td>
+<td style="text-align: left;">D-5</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">2022-01-30</td>
+<td style="text-align: left;">2022-03-16</td>
+<td style="text-align: left;">2022-03-26</td>
+<td style="text-align: left;">Patient reports mild rash on the left forearm.</td>
+<td style="text-align: left;">rash</td>
 </tr>
 <tr class="even">
-<td align="left">D-6</td>
-<td align="left">D</td>
-<td align="right">6</td>
-<td align="left">2022-01-27</td>
-<td align="left">2022-03-17</td>
-<td align="left">2022-03-31</td>
-<td align="left">Patient reports low-grade fever in the evening.</td>
-<td align="left">fever</td>
+<td style="text-align: left;">D-6</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">2022-01-27</td>
+<td style="text-align: left;">2022-03-17</td>
+<td style="text-align: left;">2022-03-31</td>
+<td style="text-align: left;">Patient reports low-grade fever in the evening.</td>
+<td style="text-align: left;">fever</td>
 </tr>
 </tbody>
 </table>
-<p><code><a href="../reference/create_new_data.html">create_new_data()</a></code>, <code><a href="../reference/create_deleted_data.html">create_deleted_data()</a></code>,
-<code><a href="../reference/create_changed_data.html">create_changed_data()</a></code>, and
-<code><a href="../reference/create_modified_data.html">create_modified_data()</a></code> all call this same helper internally
-whenever <code>by</code> has more than one column (see the call trees
-below and in <a href="create-deleted-data.html#call-structure">create-deleted-data</a>).</p>
 </div>
-<div class="section level3">
-<h3 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a>
+</div>
+<p><code><a href="../reference/create_new_data.html">create_new_data()</a></code>, <code><a href="../reference/create_deleted_data.html">create_deleted_data()</a></code>, <code><a href="../reference/create_changed_data.html">create_changed_data()</a></code>, and <code><a href="../reference/create_modified_data.html">create_modified_data()</a></code> all call this same helper internally whenever <code>by</code> has more than one column (see the call trees below and in <a href="create-deleted-data.html#call-structure">create-deleted-data</a>).</p>
+</section><section class="level2"><h3 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a>
 </h3>
-<p><code><a href="../reference/create_new_data.html">create_new_data()</a></code> takes five arguments, and every
-comparison function in the package shares them: <code>compare</code>,
-<code>base</code>, <code>by</code>, <code>by_col</code>, and
-<code>cols</code>. The last three are optional, and the combination we
-supply determines how rows are matched and which columns are
-compared:</p>
-<table class="table">
+<p><code><a href="../reference/create_new_data.html">create_new_data()</a></code> takes five arguments, and every comparison function in the package shares them: <code>compare</code>, <code>base</code>, <code>by</code>, <code>by_col</code>, and <code>cols</code>. The last three are optional, and the combination we supply determines how rows are matched and which columns are compared:</p>
+<table class="table caption-top">
 <colgroup>
-<col width="25%">
-<col width="25%">
-<col width="25%">
-<col width="25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
 </colgroup>
 <thead><tr class="header">
-<th align="left"><code>by</code></th>
-<th align="left"><code>by_col</code></th>
-<th align="left"><code>cols</code></th>
-<th align="left">What happens</th>
+<th style="text-align: left;"><code>by</code></th>
+<th style="text-align: left;"><code>by_col</code></th>
+<th style="text-align: left;"><code>cols</code></th>
+<th style="text-align: left;">What happens</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">(none)</td>
-<td align="left">(none)</td>
-<td align="left">(none)</td>
-<td align="left">rows are matched on their values across every shared
-column (<code><a href="../reference/create_changed_data.html">create_changed_data()</a></code> and
-<code><a href="../reference/create_modified_data.html">create_modified_data()</a></code> match by row position instead)</td>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">rows are matched on their values across every shared column (<code><a href="../reference/create_changed_data.html">create_changed_data()</a></code> and <code><a href="../reference/create_modified_data.html">create_modified_data()</a></code> match by row position instead)</td>
 </tr>
 <tr class="even">
-<td align="left">(none)</td>
-<td align="left">(none)</td>
-<td align="left">given</td>
-<td align="left">the same matching, restricted to <code>cols</code>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">given</td>
+<td style="text-align: left;">the same matching, restricted to <code>cols</code>
 </td>
 </tr>
 <tr class="odd">
-<td align="left">single column</td>
-<td align="left">(none)</td>
-<td align="left">(none)</td>
-<td align="left">join on <code>by</code>, compare every shared
-column</td>
+<td style="text-align: left;">single column</td>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">join on <code>by</code>, compare every shared column</td>
 </tr>
 <tr class="even">
-<td align="left">single column</td>
-<td align="left">given</td>
-<td align="left">(none)</td>
-<td align="left">join, renaming the key column to
-<code>by_col</code>
+<td style="text-align: left;">single column</td>
+<td style="text-align: left;">given</td>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">join, renaming the key column to <code>by_col</code>
 </td>
 </tr>
 <tr class="odd">
-<td align="left">single column</td>
-<td align="left">(none)</td>
-<td align="left">given</td>
-<td align="left">join on <code>by</code>, compare only
-<code>cols</code>
+<td style="text-align: left;">single column</td>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">given</td>
+<td style="text-align: left;">join on <code>by</code>, compare only <code>cols</code>
 </td>
 </tr>
 <tr class="even">
-<td align="left">single column</td>
-<td align="left">given</td>
-<td align="left">given</td>
-<td align="left">join renamed to <code>by_col</code>, compare only
-<code>cols</code>
+<td style="text-align: left;">single column</td>
+<td style="text-align: left;">given</td>
+<td style="text-align: left;">given</td>
+<td style="text-align: left;">join renamed to <code>by_col</code>, compare only <code>cols</code>
 </td>
 </tr>
 <tr class="odd">
-<td align="left">multiple columns</td>
-<td align="left">(none)</td>
-<td align="left">(none)</td>
-<td align="left">
-<code>by</code> columns combined into one
-<code>join</code> key</td>
+<td style="text-align: left;">multiple columns</td>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">
+<code>by</code> columns combined into one <code>join</code> key</td>
 </tr>
 <tr class="even">
-<td align="left">multiple columns</td>
-<td align="left">given</td>
-<td align="left">(none)</td>
-<td align="left">
-<code>by</code> columns combined into a key named
-<code>by_col</code>
+<td style="text-align: left;">multiple columns</td>
+<td style="text-align: left;">given</td>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">
+<code>by</code> columns combined into a key named <code>by_col</code>
 </td>
 </tr>
 <tr class="odd">
-<td align="left">multiple columns</td>
-<td align="left">(none)</td>
-<td align="left">given</td>
-<td align="left">combined key, compare only <code>cols</code>
+<td style="text-align: left;">multiple columns</td>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">given</td>
+<td style="text-align: left;">combined key, compare only <code>cols</code>
 </td>
 </tr>
 <tr class="even">
-<td align="left">multiple columns</td>
-<td align="left">given</td>
-<td align="left">given</td>
-<td align="left">combined key named <code>by_col</code>, compare only
-<code>cols</code>
+<td style="text-align: left;">multiple columns</td>
+<td style="text-align: left;">given</td>
+<td style="text-align: left;">given</td>
+<td style="text-align: left;">combined key named <code>by_col</code>, compare only <code>cols</code>
 </td>
 </tr>
 </tbody>
 </table>
-<p>The worked examples below cover three of these cases: no
-<code>by</code> column, a single <code>by</code> column, and multiple
-<code>by</code> columns with <code>by_col</code> and <code>cols</code>.
-Every other row in the table is a combination of the same pieces.</p>
-</div>
-</div>
-<div class="section level2">
-<h2 id="create_new_data">create_new_data()<a class="anchor" aria-label="anchor" href="#create_new_data"></a>
+<p>The worked examples below cover three of these cases: no <code>by</code> column, a single <code>by</code> column, and multiple <code>by</code> columns with <code>by_col</code> and <code>cols</code>. Every other row in the table is a combination of the same pieces.</p>
+</section></section><section class="section level2"><h2 id="create_new_data">create_new_data()<a class="anchor" aria-label="anchor" href="#create_new_data"></a>
 </h2>
-<p>The signature and source for <code><a href="../reference/create_new_data.html">create_new_data()</a></code> are
-below:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<p>The signature and source for <code><a href="../reference/create_new_data.html">create_new_data()</a></code> are below:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/create_new_data.html">create_new_data</a></span><span class="op">(</span><span class="va">compare</span>, <span class="va">base</span>, by <span class="op">=</span> <span class="cn">NULL</span>, by_col <span class="op">=</span> <span class="cn">NULL</span>, cols <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">create_new_data</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">compare</span>, <span class="va">base</span>, <span class="va">by</span> <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">by_col</span> <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">cols</span> <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="co"># convert all columns to character</span></span>
 <span>  <span class="va">compare</span><span class="op">[</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">compare</span>, <span class="va">as.character</span><span class="op">)</span></span>
@@ -727,244 +704,380 @@ below:</p>
 <span></span>
 <span>  <span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="va">new_data</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
-<p>The source above is for display only (<code>eval=FALSE</code>). The
-examples below call the exported
-<code><a href="../reference/create_new_data.html">dfdiffs::create_new_data()</a></code>.</p>
-<p><code>compare</code> = the current (new) dataset in the
-comparison</p>
+</div>
+<p>The source above is for display only (<code>eval=FALSE</code>). The examples below call the exported <code><a href="../reference/create_new_data.html">dfdiffs::create_new_data()</a></code>.</p>
+<p><code>compare</code> = the current (new) dataset in the comparison</p>
 <p><code>base</code> = the previous (old) dataset in the comparison</p>
-<p><code>by</code> = the unique identifier for joining the two
-tables</p>
+<p><code>by</code> = the unique identifier for joining the two tables</p>
 <p><code>by_col</code> = a new name for the joining column</p>
-<p><code>cols</code> = the columns to compare (if none are provided, all
-columns are compared)</p>
-<div class="section level3">
-<h3 id="call-structure">Call structure<a class="anchor" aria-label="anchor" href="#call-structure"></a>
+<p><code>cols</code> = the columns to compare (if none are provided, all columns are compared)</p>
+<section class="level2"><h3 id="call-structure">Call structure<a class="anchor" aria-label="anchor" href="#call-structure"></a>
 </h3>
-<p><code><a href="../reference/create_new_data.html">create_new_data()</a></code> relies on four helpers from the
-package. <code><a href="../reference/anti_join_base.html">anti_join_base()</a></code> and <code><a href="../reference/select_cols.html">select_cols()</a></code>
-are base R replacements for <code><a href="https://dplyr.tidyverse.org/reference/filter-joins.html" class="external-link">dplyr::anti_join()</a></code> and
-<code><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">dplyr::select()</a></code>, <code><a href="../reference/rename_join_col.html">rename_join_col()</a></code> renames the
-join column, and <code><a href="../reference/create_new_column.html">create_new_column()</a></code> builds the join column
-from the <code>by</code> columns.</p>
-<p>The call tree below was generated from the package source with <a href="https://github.com/mjfrigaard/stackcallr" class="external-link">stackcallr</a>
-(<code>pak::pak("mjfrigaard/stackcallr")</code>). Only functions defined
-in <code>dfdiffs</code> are shown.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<p><code><a href="../reference/create_new_data.html">create_new_data()</a></code> relies on four helpers from the package. <code><a href="../reference/anti_join_base.html">anti_join_base()</a></code> and <code><a href="../reference/select_cols.html">select_cols()</a></code> are base R replacements for <code><a href="https://dplyr.tidyverse.org/reference/filter-joins.html" class="external-link">dplyr::anti_join()</a></code> and <code><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">dplyr::select()</a></code>, <code><a href="../reference/rename_join_col.html">rename_join_col()</a></code> renames the join column, and <code><a href="../reference/create_new_column.html">create_new_column()</a></code> builds the join column from the <code>by</code> columns.</p>
+<p>The call tree below was generated from the package source with <a href="https://github.com/mjfrigaard/stackcallr" class="external-link">stackcallr</a> (<code>pak::pak("mjfrigaard/stackcallr")</code>). Only functions defined in <code>dfdiffs</code> are shown.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"create_new_data"</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
 <pre><code>█─create_new_data
 ├─anti_join_base
 ├─select_cols
 ├─rename_join_col
 └─create_new_column</code></pre>
 </div>
-<div class="section level3">
-<h3 id="worked-examples">Worked examples<a class="anchor" aria-label="anchor" href="#worked-examples"></a>
+</div>
+</section><section class="level2"><h3 id="worked-examples">Worked examples<a class="anchor" aria-label="anchor" href="#worked-examples"></a>
 </h3>
-<div class="section level4">
-<h4 id="no-by-column-matching-whole-rows">No <code>by</code> column: matching whole rows<a class="anchor" aria-label="anchor" href="#no-by-column-matching-whole-rows"></a>
+<section class="level3"><h4 id="no-by-column-matching-whole-rows">No <code>by</code> column: matching whole rows<a class="anchor" aria-label="anchor" href="#no-by-column-matching-whole-rows"></a>
 </h4>
-<p>When we supply only the two datasets, <code><a href="../reference/create_new_data.html">create_new_data()</a></code>
-treats a row in <code>compare</code> as new if no row in
-<code>base</code> has identical values across every shared column:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<p>When we supply only the two datasets, <code><a href="../reference/create_new_data.html">create_new_data()</a></code> treats a row in <code>compare</code> as new if no row in <code>base</code> has identical values across every shared column:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/create_new_data.html">create_new_data</a></span><span class="op">(</span></span>
 <span>  compare <span class="op">=</span> <span class="va">T2Data</span>,</span>
 <span>  base <span class="op">=</span> <span class="va">T1Data</span><span class="op">)</span></span></code></pre></div>
-<table class="table">
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table caption-top">
 <colgroup>
-<col width="2%">
-<col width="6%">
-<col width="5%">
-<col width="9%">
-<col width="9%">
-<col width="9%">
-<col width="47%">
-<col width="9%">
+<col style="width: 2%">
+<col style="width: 6%">
+<col style="width: 5%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 47%">
+<col style="width: 9%">
 </colgroup>
 <thead><tr class="header">
-<th align="left"></th>
-<th align="left">subject</th>
-<th align="left">record</th>
-<th align="left">start_date</th>
-<th align="left">mid_date</th>
-<th align="left">end_date</th>
-<th align="left">text_var</th>
-<th align="left">factor_var</th>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">subject</th>
+<th style="text-align: left;">record</th>
+<th style="text-align: left;">start_date</th>
+<th style="text-align: left;">mid_date</th>
+<th style="text-align: left;">end_date</th>
+<th style="text-align: left;">text_var</th>
+<th style="text-align: left;">factor_var</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">3</td>
-<td align="left">D</td>
-<td align="left">5</td>
-<td align="left">2022-04-04</td>
-<td align="left">2022-04-13</td>
-<td align="left">2022-04-22</td>
-<td align="left">Patient reports lower back pain after activity.</td>
-<td align="left">back pain</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">2022-04-04</td>
+<td style="text-align: left;">2022-04-13</td>
+<td style="text-align: left;">2022-04-22</td>
+<td style="text-align: left;">Patient reports lower back pain after activity.</td>
+<td style="text-align: left;">back pain</td>
 </tr>
 <tr class="even">
-<td align="left">6</td>
-<td align="left">B</td>
-<td align="left">4</td>
-<td align="left">2022-04-02</td>
-<td align="left">2022-04-14</td>
-<td align="left">2022-04-20</td>
-<td align="left">Patient reports difficulty sleeping through the
-night.</td>
-<td align="left">insomnia</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">2022-04-02</td>
+<td style="text-align: left;">2022-04-14</td>
+<td style="text-align: left;">2022-04-20</td>
+<td style="text-align: left;">Patient reports difficulty sleeping through the night.</td>
+<td style="text-align: left;">insomnia</td>
 </tr>
 <tr class="odd">
-<td align="left">9</td>
-<td align="left">A</td>
-<td align="left">2</td>
-<td align="left">2022-04-04</td>
-<td align="left">2022-04-15</td>
-<td align="left">2022-04-21</td>
-<td align="left">Patient reports dry cough lasting several days.</td>
-<td align="left">cough</td>
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">2022-04-04</td>
+<td style="text-align: left;">2022-04-15</td>
+<td style="text-align: left;">2022-04-21</td>
+<td style="text-align: left;">Patient reports dry cough lasting several days.</td>
+<td style="text-align: left;">cough</td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="section level4">
-<h4 id="a-single-by-column">A single <code>by</code> column<a class="anchor" aria-label="anchor" href="#a-single-by-column"></a>
+</div>
+</section><section class="level3"><h4 id="a-single-by-column">A single <code>by</code> column<a class="anchor" aria-label="anchor" href="#a-single-by-column"></a>
 </h4>
-<p><code>T1DataJoin</code> and <code>T2DataJoin</code> both contain the
-<code>join_var</code> identifier we created above. Passing it as a
-single <code>by</code> column matches rows on that key instead of on row
-position:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<p><code>T1DataJoin</code> and <code>T2DataJoin</code> both contain the <code>join_var</code> identifier we created above. Passing it as a single <code>by</code> column matches rows on that key instead of on row position:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/create_new_data.html">create_new_data</a></span><span class="op">(</span></span>
 <span>  compare <span class="op">=</span> <span class="va">T2DataJoin</span>,</span>
 <span>  base <span class="op">=</span> <span class="va">T1DataJoin</span>,</span>
 <span>  by <span class="op">=</span> <span class="st">"join_var"</span><span class="op">)</span></span></code></pre></div>
-<table class="table">
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table caption-top">
 <colgroup>
-<col width="2%">
-<col width="7%">
-<col width="6%">
-<col width="5%">
-<col width="9%">
-<col width="9%">
-<col width="9%">
-<col width="41%">
-<col width="9%">
+<col style="width: 2%">
+<col style="width: 7%">
+<col style="width: 6%">
+<col style="width: 5%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 41%">
+<col style="width: 9%">
 </colgroup>
 <thead><tr class="header">
-<th align="left"></th>
-<th align="left">join_var</th>
-<th align="left">subject</th>
-<th align="left">record</th>
-<th align="left">start_date</th>
-<th align="left">mid_date</th>
-<th align="left">end_date</th>
-<th align="left">text_var</th>
-<th align="left">factor_var</th>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">join_var</th>
+<th style="text-align: left;">subject</th>
+<th style="text-align: left;">record</th>
+<th style="text-align: left;">start_date</th>
+<th style="text-align: left;">mid_date</th>
+<th style="text-align: left;">end_date</th>
+<th style="text-align: left;">text_var</th>
+<th style="text-align: left;">factor_var</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">7</td>
-<td align="left">7</td>
-<td align="left">A</td>
-<td align="left">1</td>
-<td align="left">2022-01-28</td>
-<td align="left">2022-03-20</td>
-<td align="left">2022-03-30</td>
-<td align="left">Patient reports mild headache after morning dose.</td>
-<td align="left">headache</td>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">2022-01-28</td>
+<td style="text-align: left;">2022-03-20</td>
+<td style="text-align: left;">2022-03-30</td>
+<td style="text-align: left;">Patient reports mild headache after morning dose.</td>
+<td style="text-align: left;">headache</td>
 </tr>
 <tr class="even">
-<td align="left">8</td>
-<td align="left">8</td>
-<td align="left">A</td>
-<td align="left">2</td>
-<td align="left">2022-01-25</td>
-<td align="left">2022-03-15</td>
-<td align="left">2022-03-29</td>
-<td align="left">Patient reports occasional nausea following meals.</td>
-<td align="left">nausea</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">2022-01-25</td>
+<td style="text-align: left;">2022-03-15</td>
+<td style="text-align: left;">2022-03-29</td>
+<td style="text-align: left;">Patient reports occasional nausea following meals.</td>
+<td style="text-align: left;">nausea</td>
 </tr>
 <tr class="odd">
-<td align="left">9</td>
-<td align="left">9</td>
-<td align="left">A</td>
-<td align="left">2</td>
-<td align="left">2022-04-04</td>
-<td align="left">2022-04-15</td>
-<td align="left">2022-04-21</td>
-<td align="left">Patient reports dry cough lasting several days.</td>
-<td align="left">cough</td>
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">2022-04-04</td>
+<td style="text-align: left;">2022-04-15</td>
+<td style="text-align: left;">2022-04-21</td>
+<td style="text-align: left;">Patient reports dry cough lasting several days.</td>
+<td style="text-align: left;">cough</td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="section level4">
-<h4 id="multiple-by-columns-a-new-by_col-and-cols">Multiple <code>by</code> columns, a new <code>by_col</code>, and
-<code>cols</code><a class="anchor" aria-label="anchor" href="#multiple-by-columns-a-new-by_col-and-cols"></a>
+</div>
+</section><section class="level3"><h4 id="multiple-by-columns-a-new-by_col-and-cols">Multiple <code>by</code> columns, a new <code>by_col</code>, and <code>cols</code>
+<a class="anchor" aria-label="anchor" href="#multiple-by-columns-a-new-by_col-and-cols"></a>
 </h4>
-<p>This is the most complete case. The <code>by</code> columns are
-combined into a single key named with <code>by_col</code>, and only the
-columns in <code>cols</code> are compared:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<p>This is the most complete case. The <code>by</code> columns are combined into a single key named with <code>by_col</code>, and only the columns in <code>cols</code> are compared:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/create_new_data.html">create_new_data</a></span><span class="op">(</span></span>
 <span>  compare <span class="op">=</span> <span class="va">T2Data</span>,</span>
 <span>  base <span class="op">=</span> <span class="va">T1Data</span>,</span>
 <span>  by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'subject'</span>, <span class="st">'record'</span><span class="op">)</span>,</span>
 <span>  by_col <span class="op">=</span> <span class="st">"new_join_col"</span>,</span>
 <span>  cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"subject"</span>, <span class="st">"record"</span>, <span class="st">"text_var"</span>, <span class="st">"factor_var"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<table class="table">
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table caption-top">
 <colgroup>
-<col width="3%">
-<col width="13%">
-<col width="8%">
-<col width="7%">
-<col width="56%">
-<col width="11%">
+<col style="width: 3%">
+<col style="width: 13%">
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 56%">
+<col style="width: 11%">
 </colgroup>
 <thead><tr class="header">
-<th align="left"></th>
-<th align="left">new_join_col</th>
-<th align="left">subject</th>
-<th align="left">record</th>
-<th align="left">text_var</th>
-<th align="left">factor_var</th>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">new_join_col</th>
+<th style="text-align: left;">subject</th>
+<th style="text-align: left;">record</th>
+<th style="text-align: left;">text_var</th>
+<th style="text-align: left;">factor_var</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">3</td>
-<td align="left">D-5</td>
-<td align="left">D</td>
-<td align="left">5</td>
-<td align="left">Patient reports lower back pain after activity.</td>
-<td align="left">back pain</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">D-5</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Patient reports lower back pain after activity.</td>
+<td style="text-align: left;">back pain</td>
 </tr>
 <tr class="even">
-<td align="left">6</td>
-<td align="left">B-4</td>
-<td align="left">B</td>
-<td align="left">4</td>
-<td align="left">Patient reports difficulty sleeping through the
-night.</td>
-<td align="left">insomnia</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">B-4</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Patient reports difficulty sleeping through the night.</td>
+<td style="text-align: left;">insomnia</td>
 </tr>
 <tr class="odd">
-<td align="left">9</td>
-<td align="left">A-2</td>
-<td align="left">A</td>
-<td align="left">2</td>
-<td align="left">Patient reports dry cough lasting several days.</td>
-<td align="left">cough</td>
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">A-2</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Patient reports dry cough lasting several days.</td>
+<td style="text-align: left;">cough</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-</div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+</section></section></section><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
-
 
 
     <footer><div class="pkgdown-footer-left">

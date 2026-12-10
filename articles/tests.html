@@ -12,7 +12,9 @@
 <link href="../deps/IBM_Plex_Sans_Condensed-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="tests">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="tests_files/libs/quarto-html/popper.min.js"></script><script src="tests_files/libs/quarto-html/tippy.umd.min.js"></script><link href="tests_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="tests_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="tests">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -51,6 +53,8 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Development</h6></li>
     <li><a class="dropdown-item" href="../articles/tests.html">Tests</a></li>
+    <li><a class="dropdown-item" href="../articles/code-health.html">Code health</a></li>
+    <li><a class="dropdown-item" href="../articles/code-complexity.html">Code complexity</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -72,314 +76,196 @@
 
 
   </div>
-</nav><div class="container template-article">
-
-
-
-
+</nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>tests</h1>
-            
-      
 
-      <div class="d-none name"><code>tests.Rmd</code></div>
+
+
+
+
+      <div class="d-none name"><code></code></div>
     </div>
 
-    
-    
-<div class="section level2">
-<h2 id="motivation">Motivation<a class="anchor" aria-label="anchor" href="#motivation"></a>
+
+
+
+
+
+    <section class="section level2"><h2 id="motivation">Motivation<a class="anchor" aria-label="anchor" href="#motivation"></a>
 </h2>
-<p><code>dfdiffs</code> has two kinds of code to test: the Shiny modules
-(upload, select, and compare) and the base-R comparison engine. The
-modules keep their reactive logic in server functions, which are tested
-with <code><a href="https://rdrr.io/pkg/shiny/man/testServer.html" class="external-link">shiny::testServer()</a></code>. <code><a href="https://rdrr.io/pkg/shiny/man/testServer.html" class="external-link">testServer()</a></code> runs a
-module’s server function without starting an app or a browser. Each test
-sets inputs with <code>session$setInputs()</code>, then checks the
-reactive values (or rendered outputs) the module returns.</p>
-<p>The comparison engine (<code><a href="../reference/compare_values.html">compare_values()</a></code>,
-<code><a href="../reference/diff_values_by_key.html">diff_values_by_key()</a></code>, and the join helpers) is tested
-directly with plain <code><a href="https://testthat.r-lib.org/reference/test_that.html" class="external-link">test_that()</a></code> blocks, so no Shiny session
-is needed.</p>
-<p>The tests live in <code>tests/testthat/</code>, and we can run the
-full suite with <code><a href="https://devtools.r-lib.org/reference/test.html" class="external-link">devtools::test()</a></code>:</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<p><code>dfdiffs</code> has two kinds of code to test: the Shiny modules (upload, select, and compare) and the base-R comparison engine. The modules keep their reactive logic in server functions, which are tested with <code><a href="https://rdrr.io/pkg/shiny/man/testServer.html" class="external-link">shiny::testServer()</a></code>. <code><a href="https://rdrr.io/pkg/shiny/man/testServer.html" class="external-link">testServer()</a></code> runs a module’s server function without starting an app or a browser. Each test sets inputs with <code>session$setInputs()</code>, then checks the reactive values (or rendered outputs) the module returns.</p>
+<p>The comparison engine (<code><a href="../reference/compare_values.html">compare_values()</a></code>, <code><a href="../reference/diff_values_by_key.html">diff_values_by_key()</a></code>, and the join helpers) is tested directly with plain <code><a href="https://testthat.r-lib.org/reference/test_that.html" class="external-link">test_that()</a></code> blocks, so no Shiny session is needed.</p>
+<p>The tests live in <code>tests/testthat/</code>, and we can run the full suite with <code><a href="https://devtools.r-lib.org/reference/test.html" class="external-link">devtools::test()</a></code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/test.html" class="external-link">test</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>There are currently 10 test files containing 48 tests
-(<code><a href="https://testthat.r-lib.org/reference/test_that.html" class="external-link">test_that()</a></code> blocks) and 118 expectations.</p>
 </div>
-<div class="section level2">
-<h2 id="test-inventory">Test inventory<a class="anchor" aria-label="anchor" href="#test-inventory"></a>
+<p>There are currently 10 test files containing 48 tests (<code><a href="https://testthat.r-lib.org/reference/test_that.html" class="external-link">test_that()</a></code> blocks) and 118 expectations.</p>
+</section><section class="section level2"><h2 id="test-inventory">Test inventory<a class="anchor" aria-label="anchor" href="#test-inventory"></a>
 </h2>
-<p>Each row is one <code><a href="https://testthat.r-lib.org/reference/test_that.html" class="external-link">test_that()</a></code> block, except the last few
-rows, which each summarize several tests from one file (the row says how
-many). The first column gives the file and the test name (the string
-passed to <code><a href="https://testthat.r-lib.org/reference/test_that.html" class="external-link">test_that()</a></code>). The second column names the app
-feature or function the test protects, and the third describes what the
-test does and what it expects.</p>
-<table class="table">
+<p>Each row is one <code><a href="https://testthat.r-lib.org/reference/test_that.html" class="external-link">test_that()</a></code> block, except the last few rows, which each summarize several tests from one file (the row says how many). The first column gives the file and the test name (the string passed to <code><a href="https://testthat.r-lib.org/reference/test_that.html" class="external-link">test_that()</a></code>). The second column names the app feature or function the test protects, and the third describes what the test does and what it expects.</p>
+<table class="table caption-top">
 <colgroup>
-<col width="54%">
-<col width="27%">
-<col width="18%">
+<col style="width: 54%">
+<col style="width: 27%">
+<col style="width: 18%">
 </colgroup>
 <thead><tr class="header">
-<th align="left">Test name / file</th>
-<th align="left">Feature</th>
-<th align="left">Test</th>
+<th style="text-align: left;">Test name / file</th>
+<th style="text-align: left;">Feature</th>
+<th style="text-align: left;">Test</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">
-<code>test-mod_upload.R</code><br><em>mod_upload_server()
-reads an uploaded base file into base_data()</em>
+<td style="text-align: left;">
+<code>test-mod_upload.R</code><br><em>mod_upload_server() reads an uploaded base file into base_data()</em>
 </td>
-<td align="left">Upload module: base file</td>
-<td align="left">Uploads <code>InitialData.csv</code> as
-<code>base_file</code> (with <code>base_new_name = "InitialData"</code>)
-and expects <code>base_data()</code> to be a data frame with 5 rows and
-a <code>subject_id</code> column.</td>
+<td style="text-align: left;">Upload module: base file</td>
+<td style="text-align: left;">Uploads <code>InitialData.csv</code> as <code>base_file</code> (with <code>base_new_name = "InitialData"</code>) and expects <code>base_data()</code> to be a data frame with 5 rows and a <code>subject_id</code> column.</td>
 </tr>
 <tr class="even">
-<td align="left">
-<code>test-mod_upload.R</code><br><em>mod_upload_server()
-reads an uploaded compare file into comp_data()</em>
+<td style="text-align: left;">
+<code>test-mod_upload.R</code><br><em>mod_upload_server() reads an uploaded compare file into comp_data()</em>
 </td>
-<td align="left">Upload module: compare file</td>
-<td align="left">Uploads <code>ChangedData.csv</code> as
-<code>comp_file</code> (with <code>comp_new_name = "ChangedData"</code>)
-and expects <code>comp_data()</code> to be a data frame with 5 rows and
-a <code>subject_id</code> column.</td>
+<td style="text-align: left;">Upload module: compare file</td>
+<td style="text-align: left;">Uploads <code>ChangedData.csv</code> as <code>comp_file</code> (with <code>comp_new_name = "ChangedData"</code>) and expects <code>comp_data()</code> to be a data frame with 5 rows and a <code>subject_id</code> column.</td>
 </tr>
 <tr class="odd">
-<td align="left">
-<code>test-mod_upload.R</code><br><em>mod_upload_server()
-reads an uploaded xlsx sheet into base_data()</em>
+<td style="text-align: left;">
+<code>test-mod_upload.R</code><br><em>mod_upload_server() reads an uploaded xlsx sheet into base_data()</em>
 </td>
-<td align="left">Upload module: xlsx file</td>
-<td align="left">Writes <code>InitialData</code> to a temp
-<code>.xlsx</code> file with <code><a href="https://rdrr.io/pkg/openxlsx/man/write.xlsx.html" class="external-link">openxlsx::write.xlsx()</a></code>,
-uploads it as <code>base_file</code> with a sheet name, and expects
-<code>base_data()</code> to match <code>InitialData</code>’s row count
-and columns.</td>
+<td style="text-align: left;">Upload module: xlsx file</td>
+<td style="text-align: left;">Writes <code>InitialData</code> to a temp <code>.xlsx</code> file with <code><a href="https://rdrr.io/pkg/openxlsx/man/write.xlsx.html" class="external-link">openxlsx::write.xlsx()</a></code>, uploads it as <code>base_file</code> with a sheet name, and expects <code>base_data()</code> to match <code>InitialData</code>’s row count and columns.</td>
 </tr>
 <tr class="even">
-<td align="left">
-<code>test-mod_upload.R</code><br><em>mod_upload_server()
-uses base_new_name for base_name() when supplied</em>
+<td style="text-align: left;">
+<code>test-mod_upload.R</code><br><em>mod_upload_server() uses base_new_name for base_name() when supplied</em>
 </td>
-<td align="left">Upload module: dataset naming</td>
-<td align="left">Uploads <code>InitialData.csv</code> with
-<code>base_new_name = "InitialData"</code> and expects
-<code>base_name()</code> to return <code>"InitialData"</code>.</td>
+<td style="text-align: left;">Upload module: dataset naming</td>
+<td style="text-align: left;">Uploads <code>InitialData.csv</code> with <code>base_new_name = "InitialData"</code> and expects <code>base_name()</code> to return <code>"InitialData"</code>.</td>
 </tr>
 <tr class="odd">
-<td align="left">
-<code>test-mod_select.R</code><br><em>mod_select_server()
-builds joined base/compare data from selected columns</em>
+<td style="text-align: left;">
+<code>test-mod_select.R</code><br><em>mod_select_server() builds joined base/compare data from selected columns</em>
 </td>
-<td align="left">Select module: join column</td>
-<td align="left">Passes <code>InitialData</code> and
-<code>ChangedData</code> in as the uploaded data, selects every column,
-and sets <code>by = c("subject_id", "record")</code>. Expects
-<code>base_join_col_data()</code> and <code>comp_join_col_data()</code>
-to be data frames with the same number of rows as their source data,
-containing <code>join_column</code>, <code>join_source</code>, and
-<code>data_source</code> columns (with <code>data_source</code> equal to
-the dataset names).</td>
+<td style="text-align: left;">Select module: join column</td>
+<td style="text-align: left;">Passes <code>InitialData</code> and <code>ChangedData</code> in as the uploaded data, selects every column, and sets <code>by = c("subject_id", "record")</code>. Expects <code>base_join_col_data()</code> and <code>comp_join_col_data()</code> to be data frames with the same number of rows as their source data, containing <code>join_column</code>, <code>join_source</code>, and <code>data_source</code> columns (with <code>data_source</code> equal to the dataset names).</td>
 </tr>
 <tr class="even">
-<td align="left">
-<code>test-mod_select.R</code><br><em>mod_select_server()
-falls back to a row-by-row comparison with no ‘by’ columns</em>
+<td style="text-align: left;">
+<code>test-mod_select.R</code><br><em>mod_select_server() falls back to a row-by-row comparison with no ‘by’ columns</em>
 </td>
-<td align="left">Select module: row-by-row comparison</td>
-<td align="left">Selects every column but leaves <code>by</code> empty.
-Expects <code>base_join_col_data()</code> to have no
-<code>join_column</code>, but to keep the <code>data_source</code>
-column.</td>
+<td style="text-align: left;">Select module: row-by-row comparison</td>
+<td style="text-align: left;">Selects every column but leaves <code>by</code> empty. Expects <code>base_join_col_data()</code> to have no <code>join_column</code>, but to keep the <code>data_source</code> column.</td>
 </tr>
 <tr class="odd">
-<td align="left">
-<code>test-mod_compare.R</code><br><em>mod_compare_server()
-detects changed values via the ‘join_column’ path</em>
+<td style="text-align: left;">
+<code>test-mod_compare.R</code><br><em>mod_compare_server() detects changed values via the ‘join_column’ path</em>
 </td>
-<td align="left">Compare module: changed data</td>
-<td align="left">Builds joined base/compare data with
-<code><a href="../reference/create_join_column.html">create_join_column()</a></code> (on <code>subject_id</code> and
-<code>record</code>) and passes it in as the selected data. Expects
-<code>compare_cols()</code> to include <code>join_column</code>,
-<code>changed_data()</code> to contain <code>diffs</code> and
-<code>diffs_byvar</code> (with at least one row in
-<code>diffs_byvar</code>), and <code>new_data()</code> and
-<code>deleted_data()</code> to have 0 rows.</td>
+<td style="text-align: left;">Compare module: changed data</td>
+<td style="text-align: left;">Builds joined base/compare data with <code><a href="../reference/create_join_column.html">create_join_column()</a></code> (on <code>subject_id</code> and <code>record</code>) and passes it in as the selected data. Expects <code>compare_cols()</code> to include <code>join_column</code>, <code>changed_data()</code> to contain <code>diffs</code> and <code>diffs_byvar</code> (with at least one row in <code>diffs_byvar</code>), and <code>new_data()</code> and <code>deleted_data()</code> to have 0 rows.</td>
 </tr>
 <tr class="even">
-<td align="left">
-<code>test-mod_compare.R</code><br><em>mod_compare_server()
-download report works via the ‘join_column’ path</em>
+<td style="text-align: left;">
+<code>test-mod_compare.R</code><br><em>mod_compare_server() download report works via the ‘join_column’ path</em>
 </td>
-<td align="left">Compare module: report download</td>
-<td align="left">With joined base/compare data as the selected data,
-reads the downloaded <code>.xlsx</code> file and expects it to contain
-the “New Data”, “Deleted Data”, “Changed Data”, and “Review Changes”
-sheets, with the “Review Changes” sheet including a
-<code>join_column</code>.</td>
+<td style="text-align: left;">Compare module: report download</td>
+<td style="text-align: left;">With joined base/compare data as the selected data, reads the downloaded <code>.xlsx</code> file and expects it to contain the “New Data”, “Deleted Data”, “Changed Data”, and “Review Changes” sheets, with the “Review Changes” sheet including a <code>join_column</code>.</td>
 </tr>
 <tr class="odd">
-<td align="left">
-<code>test-mod_compare.R</code><br><em>mod_compare_server()
-download report works via the row-by-row path</em>
+<td style="text-align: left;">
+<code>test-mod_compare.R</code><br><em>mod_compare_server() download report works via the row-by-row path</em>
 </td>
-<td align="left">Compare module: report download (no join)</td>
-<td align="left">With no join column in the selected data, expects
-<code>compare_cols()</code> to exclude <code>join_column</code>, and the
-downloaded report’s “Review Changes” sheet to include a
-<code>rownumber</code> column instead.</td>
+<td style="text-align: left;">Compare module: report download (no join)</td>
+<td style="text-align: left;">With no join column in the selected data, expects <code>compare_cols()</code> to exclude <code>join_column</code>, and the downloaded report’s “Review Changes” sheet to include a <code>rownumber</code> column instead.</td>
 </tr>
 <tr class="even">
-<td align="left">
-<code>test-compare_data.R</code><br><em>compare_data()
-returns new, deleted, and changed comparison tables</em>
+<td style="text-align: left;">
+<code>test-compare_data.R</code><br><em>compare_data() returns new, deleted, and changed comparison tables</em>
 </td>
-<td align="left"><code><a href="../reference/compare_data.html">compare_data()</a></code></td>
-<td align="left">Runs <code><a href="../reference/compare_data.html">compare_data()</a></code> on
-<code>Roster2021</code>/<code>Roster2022</code> with
-<code>by = "subject_id"</code> and expects a named list of
-<code>new_data</code>, <code>deleted_data</code>,
-<code>changed_num_diffs</code>, <code>changed_var_diffs</code>,
-<code>changed_class_diffs</code>, <code>column_diffs</code>, with
-<code>new_data</code>/<code>deleted_data</code> non-empty data frames
-and <code>column_diffs</code> a <code>dfdiffs_column_diff</code>
-object.</td>
+<td style="text-align: left;"><code><a href="../reference/compare_data.html">compare_data()</a></code></td>
+<td style="text-align: left;">Runs <code><a href="../reference/compare_data.html">compare_data()</a></code> on <code>Roster2021</code>/<code>Roster2022</code> with <code>by = "subject_id"</code> and expects a named list of <code>new_data</code>, <code>deleted_data</code>, <code>changed_num_diffs</code>, <code>changed_var_diffs</code>, <code>changed_class_diffs</code>, <code>column_diffs</code>, with <code>new_data</code>/<code>deleted_data</code> non-empty data frames and <code>column_diffs</code> a <code>dfdiffs_column_diff</code> object.</td>
 </tr>
 <tr class="odd">
-<td align="left">
-<code>test-create_comparison_report.R</code><br><em>create_comparison_report()
-writes all nine sheets to the xlsx file</em>
+<td style="text-align: left;">
+<code>test-create_comparison_report.R</code><br><em>create_comparison_report() writes all nine sheets to the xlsx file</em>
 </td>
-<td align="left"><code><a href="../reference/create_comparison_report.html">create_comparison_report()</a></code></td>
-<td align="left">Runs <code><a href="../reference/create_comparison_report.html">create_comparison_report()</a></code> on
-<code>Roster2021</code>/<code>Roster2022</code> and expects the output
-file to exist with all nine expected sheets, the “New Data” sheet to be
-non-empty, the “Column Diffs” sheet to mark every shared column
-“common”, and the “Summary” sheet to include <code>n_base</code>.</td>
+<td style="text-align: left;"><code><a href="../reference/create_comparison_report.html">create_comparison_report()</a></code></td>
+<td style="text-align: left;">Runs <code><a href="../reference/create_comparison_report.html">create_comparison_report()</a></code> on <code>Roster2021</code>/<code>Roster2022</code> and expects the output file to exist with all nine expected sheets, the “New Data” sheet to be non-empty, the “Column Diffs” sheet to mark every shared column “common”, and the “Summary” sheet to include <code>n_base</code>.</td>
 </tr>
 <tr class="even">
-<td align="left">
-<code>test-launch_app.R</code><br><em>(four tests, one
-per launcher)</em>
+<td style="text-align: left;">
+<code>test-launch_app.R</code><br><em>(four tests, one per launcher)</em>
 </td>
-<td align="left">App launchers</td>
-<td align="left">Calls <code><a href="../reference/launch_app.html">launch_app()</a></code>,
-<code><a href="../reference/launch_app_dev.html">launch_app_dev()</a></code>, <code><a href="../reference/launch_upload_demo.html">launch_upload_demo()</a></code>, and
-<code><a href="../reference/launch_select_demo.html">launch_select_demo()</a></code> and expects each to return a
-<code>shiny.appobj</code> without error.</td>
+<td style="text-align: left;">App launchers</td>
+<td style="text-align: left;">Calls <code><a href="../reference/launch_app.html">launch_app()</a></code>, <code><a href="../reference/launch_app_dev.html">launch_app_dev()</a></code>, <code><a href="../reference/launch_upload_demo.html">launch_upload_demo()</a></code>, and <code><a href="../reference/launch_select_demo.html">launch_select_demo()</a></code> and expects each to return a <code>shiny.appobj</code> without error.</td>
 </tr>
 <tr class="odd">
-<td align="left">
-<code>test-join_helpers.R</code><br><em>(seven
-tests)</em>
+<td style="text-align: left;">
+<code>test-join_helpers.R</code><br><em>(seven tests)</em>
 </td>
-<td align="left">
-<code><a href="../reference/select_cols.html">select_cols()</a></code>,
-<code><a href="../reference/anti_join_base.html">anti_join_base()</a></code>, <code><a href="../reference/left_join_base.html">left_join_base()</a></code>
+<td style="text-align: left;">
+<code><a href="../reference/select_cols.html">select_cols()</a></code>, <code><a href="../reference/anti_join_base.html">anti_join_base()</a></code>, <code><a href="../reference/left_join_base.html">left_join_base()</a></code>
 </td>
-<td align="left">Covers column subsetting (including a missing-column
-error), multi-column-key matching, <code>NA</code>-in-key handling, and
-left-join column attachment/<code>NA</code> fill for unmatched
-rows.</td>
+<td style="text-align: left;">Covers column subsetting (including a missing-column error), multi-column-key matching, <code>NA</code>-in-key handling, and left-join column attachment/<code>NA</code> fill for unmatched rows.</td>
 </tr>
 <tr class="even">
-<td align="left">
-<code>test-compare_values.R</code><br><em>(nineteen
-tests)</em>
+<td style="text-align: left;">
+<code>test-compare_values.R</code><br><em>(nineteen tests)</em>
 </td>
-<td align="left">
-<code><a href="../reference/compare_values.html">compare_values()</a></code>,
-<code><a href="../reference/diff_values_by_key.html">diff_values_by_key()</a></code>
+<td style="text-align: left;">
+<code><a href="../reference/compare_values.html">compare_values()</a></code>, <code><a href="../reference/diff_values_by_key.html">diff_values_by_key()</a></code>
 </td>
-<td align="left">Covers <code>NA</code>-vs-<code>NA</code> and
-<code>NA</code>-vs-value handling, exact string comparison, numeric
-tolerance (default and custom
-<code>tolerance</code>/<code>scale</code>), integer/double comparison,
-<code>Date</code> vs. same-instant <code>POSIXct</code> (equal) and
-different <code>POSIXct</code> (not equal), factor/character label
-comparison (default and <code>strict_factor = TRUE</code>),
-<code>ignore_case</code>/<code>trim_ws</code> (including on factor
-labels), vectorization, and <code><a href="../reference/diff_values_by_key.html">diff_values_by_key()</a></code>’s
-row-matching, zero-diff, class-mismatch, duplicate-key-warning, and
-<code>ignore_case</code>/<code>trim_ws</code> pass-through
-behavior.</td>
+<td style="text-align: left;">Covers <code>NA</code>-vs-<code>NA</code> and <code>NA</code>-vs-value handling, exact string comparison, numeric tolerance (default and custom <code>tolerance</code>/<code>scale</code>), integer/double comparison, <code>Date</code> vs. same-instant <code>POSIXct</code> (equal) and different <code>POSIXct</code> (not equal), factor/character label comparison (default and <code>strict_factor = TRUE</code>), <code>ignore_case</code>/<code>trim_ws</code> (including on factor labels), vectorization, and <code><a href="../reference/diff_values_by_key.html">diff_values_by_key()</a></code>’s row-matching, zero-diff, class-mismatch, duplicate-key-warning, and <code>ignore_case</code>/<code>trim_ws</code> pass-through behavior.</td>
 </tr>
 <tr class="odd">
-<td align="left">
-<code>test-compare_columns.R</code><br><em>(three
-tests)</em>
+<td style="text-align: left;">
+<code>test-compare_columns.R</code><br><em>(three tests)</em>
 </td>
-<td align="left"><code><a href="../reference/compare_columns.html">compare_columns()</a></code></td>
-<td align="left">Covers base-only/compare-only/common column reporting,
-the all-common case, and a <code><a href="../reference/print.dfdiffs_column_diff.html">print.dfdiffs_column_diff()</a></code>
-smoke test.</td>
+<td style="text-align: left;"><code><a href="../reference/compare_columns.html">compare_columns()</a></code></td>
+<td style="text-align: left;">Covers base-only/compare-only/common column reporting, the all-common case, and a <code><a href="../reference/print.dfdiffs_column_diff.html">print.dfdiffs_column_diff()</a></code> smoke test.</td>
 </tr>
 <tr class="even">
-<td align="left">
-<code>test-compare_summary.R</code><br><em>(four
-tests)</em>
+<td style="text-align: left;">
+<code>test-compare_summary.R</code><br><em>(four tests)</em>
 </td>
-<td align="left"><code><a href="../reference/compare_summary.html">compare_summary()</a></code></td>
-<td align="left">Covers row/column counts against the
-<code>Roster2021</code>/<code>Roster2022</code> fixture,
-base-only/compare-only column counts, value-diff/class-mismatch counts,
-and a <code><a href="../reference/print.dfdiffs_summary.html">print.dfdiffs_summary()</a></code> smoke test.</td>
+<td style="text-align: left;"><code><a href="../reference/compare_summary.html">compare_summary()</a></code></td>
+<td style="text-align: left;">Covers row/column counts against the <code>Roster2021</code>/<code>Roster2022</code> fixture, base-only/compare-only column counts, value-diff/class-mismatch counts, and a <code><a href="../reference/print.dfdiffs_summary.html">print.dfdiffs_summary()</a></code> smoke test.</td>
 </tr>
 </tbody>
 </table>
-<div class="section level3">
-<h3 id="test-data">Test data<a class="anchor" aria-label="anchor" href="#test-data"></a>
+<section class="level2"><h3 id="test-data">Test data<a class="anchor" aria-label="anchor" href="#test-data"></a>
 </h3>
-<p>The tests use the package’s own datasets, so they don’t depend on any
-files outside of <code>dfdiffs</code>:</p>
+<p>The tests use the package’s own datasets, so they don’t depend on any files outside of <code>dfdiffs</code>:</p>
 <ul>
 <li>
-<code>InitialData</code> and <code>ChangedData</code> (from
-<code>data/</code>) are the base and compare data for the select and
-compare tests.</li>
+<code>InitialData</code> and <code>ChangedData</code> (from <code>data/</code>) are the base and compare data for the select and compare tests.</li>
 <li>
-<code>Roster2021</code>/<code>Roster2022</code> are the base and
-compare data for the <code><a href="../reference/compare_data.html">compare_data()</a></code>,
-<code><a href="../reference/compare_summary.html">compare_summary()</a></code>, and
-<code><a href="../reference/create_comparison_report.html">create_comparison_report()</a></code> tests.</li>
+<code>Roster2021</code>/<code>Roster2022</code> are the base and compare data for the <code><a href="../reference/compare_data.html">compare_data()</a></code>, <code><a href="../reference/compare_summary.html">compare_summary()</a></code>, and <code><a href="../reference/create_comparison_report.html">create_comparison_report()</a></code> tests.</li>
 <li>
-<code>inst/extdata/csv/InitialData.csv</code> and
-<code>inst/extdata/csv/ChangedData.csv</code> are the files uploaded in
-the CSV upload tests.</li>
-</ul>
-</div>
-</div>
-<div class="section level2">
-<h2 id="call-structure">Call structure<a class="anchor" aria-label="anchor" href="#call-structure"></a>
+<code>inst/extdata/csv/InitialData.csv</code> and <code>inst/extdata/csv/ChangedData.csv</code> are the files uploaded in the CSV upload tests.</li>
+</ul></section></section><section class="section level2"><h2 id="call-structure">Call structure<a class="anchor" aria-label="anchor" href="#call-structure"></a>
 </h2>
-<p>Each Shiny module test targets a module’s server function, but those
-server functions call other <code>dfdiffs</code> functions along the
-way. The call trees below show the functions each module test exercises
-indirectly. For example, the compare module tests also run
-<code><a href="../reference/create_new_data.html">create_new_data()</a></code>, <code><a href="../reference/create_deleted_data.html">create_deleted_data()</a></code>, and
-<code><a href="../reference/create_modified_data.html">create_modified_data()</a></code>.</p>
-<p>The trees were generated from the package source with <a href="https://github.com/mjfrigaard/stackcallr" class="external-link">stackcallr</a>
-(<code>pak::pak("mjfrigaard/stackcallr")</code>). Only functions defined
-in <code>dfdiffs</code> are shown.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<p>Each Shiny module test targets a module’s server function, but those server functions call other <code>dfdiffs</code> functions along the way. The call trees below show the functions each module test exercises indirectly. For example, the compare module tests also run <code><a href="../reference/create_new_data.html">create_new_data()</a></code>, <code><a href="../reference/create_deleted_data.html">create_deleted_data()</a></code>, and <code><a href="../reference/create_modified_data.html">create_modified_data()</a></code>.</p>
+<p>The trees were generated from the package source with <a href="https://github.com/mjfrigaard/stackcallr" class="external-link">stackcallr</a> (<code>pak::pak("mjfrigaard/stackcallr")</code>). Only functions defined in <code>dfdiffs</code> are shown.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"mod_upload_server"</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
 <pre><code>█─mod_upload_server
 ├─█─upload_data
 │ └─load_flat_file
 ├─base_react_theme
 └─comp_react_theme</code></pre>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"mod_select_server"</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
 <pre><code>█─mod_select_server
 ├─select_cols
 ├─base_react_theme
@@ -387,10 +273,13 @@ in <code>dfdiffs</code> are shown.</p>
 ├─info_react_theme
 └─█─create_join_column
   └─select_cols</code></pre>
-<p>The full tree for <code><a href="../reference/mod_compare_server.html">mod_compare_server()</a></code> is long, so
-<code>max_depth = 2</code> stops it two levels below the module:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+</div>
+</div>
+<p>The full tree for <code><a href="../reference/mod_compare_server.html">mod_compare_server()</a></code> is long, so <code>max_depth = 2</code> stops it two levels below the module:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"mod_compare_server"</span>, max_depth <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
 <pre><code>█─mod_compare_server
 ├─compare_columns
 ├─%nin%
@@ -422,44 +311,167 @@ in <code>dfdiffs</code> are shown.</p>
   ├─create_empty_tbl
   ├─compare_columns
   └─compare_summary</code></pre>
-<p>The download-handler tests for <code><a href="../reference/mod_compare_server.html">mod_compare_server()</a></code> also
-exercise <code><a href="../reference/create_comparison_report.html">create_comparison_report()</a></code> (shown as a subtree
-above), because the module calls it instead of building the report
-itself.</p>
-<p>The remaining test files (<code>test-compare_data.R</code>,
-<code>test-create_comparison_report.R</code>,
-<code>test-join_helpers.R</code>, <code>test-compare_values.R</code>,
-<code>test-compare_columns.R</code>, and
-<code>test-compare_summary.R</code>) call their target functions
-directly instead of going through a Shiny module. Their call trees are
-already covered in the <a href="getting-started.html">getting-started</a> and <a href="compare-data.html">compare-data</a> vignettes.</p>
 </div>
-<div class="section level2">
-<h2 id="what-isnt-tested">What isn’t tested<a class="anchor" aria-label="anchor" href="#what-isnt-tested"></a>
+</div>
+<p>The download-handler tests for <code><a href="../reference/mod_compare_server.html">mod_compare_server()</a></code> also exercise <code><a href="../reference/create_comparison_report.html">create_comparison_report()</a></code> (shown as a subtree above), because the module calls it instead of building the report itself.</p>
+<p>The remaining test files (<code>test-compare_data.R</code>, <code>test-create_comparison_report.R</code>, <code>test-join_helpers.R</code>, <code>test-compare_values.R</code>, <code>test-compare_columns.R</code>, and <code>test-compare_summary.R</code>) call their target functions directly instead of going through a Shiny module. Their call trees are already covered in the <a href="getting-started.html">getting-started</a> and <a href="compare-data.html">compare-data</a> vignettes.</p>
+</section><section class="section level2"><h2 id="what-isnt-tested">What isn’t tested<a class="anchor" aria-label="anchor" href="#what-isnt-tested"></a>
 </h2>
-<p>The current tests cover the reactive logic of the three modules, the
-base-R comparison engine, <code><a href="../reference/compare_data.html">compare_data()</a></code>,
-<code><a href="../reference/compare_columns.html">compare_columns()</a></code>, <code><a href="../reference/compare_summary.html">compare_summary()</a></code>, and
-<code><a href="../reference/create_comparison_report.html">create_comparison_report()</a></code>. They also include a build smoke
-test for every <code>launch_*()</code> entry point. The following areas
-don’t have tests yet:</p>
+<p>The current tests cover the reactive logic of the three modules, the base-R comparison engine, <code><a href="../reference/compare_data.html">compare_data()</a></code>, <code><a href="../reference/compare_columns.html">compare_columns()</a></code>, <code><a href="../reference/compare_summary.html">compare_summary()</a></code>, and <code><a href="../reference/create_comparison_report.html">create_comparison_report()</a></code>. They also include a build smoke test for every <code>launch_*()</code> entry point. The following areas don’t have tests yet:</p>
 <ul>
-<li>The UI functions (<code><a href="../reference/mod_upload_ui.html">mod_upload_ui()</a></code>,
-<code><a href="../reference/mod_select_ui.html">mod_select_ui()</a></code>, <code><a href="../reference/mod_compare_ui.html">mod_compare_ui()</a></code>, and
-<code><a href="../reference/app_ui.html">app_ui()</a></code>).</li>
+<li>The UI functions (<code><a href="../reference/mod_upload_ui.html">mod_upload_ui()</a></code>, <code><a href="../reference/mod_select_ui.html">mod_select_ui()</a></code>, <code><a href="../reference/mod_compare_ui.html">mod_compare_ui()</a></code>, and <code><a href="../reference/app_ui.html">app_ui()</a></code>).</li>
 <li>
-<code><a href="../reference/cross_tabyl.html">cross_tabyl()</a></code>, and a standalone (non-module) test of
-<code><a href="../reference/create_join_column.html">create_join_column()</a></code>. It’s only exercised indirectly,
-through the select and compare module tests.</li>
+<code><a href="../reference/cross_tabyl.html">cross_tabyl()</a></code>, and a standalone (non-module) test of <code><a href="../reference/create_join_column.html">create_join_column()</a></code>. It’s only exercised indirectly, through the select and compare module tests.</li>
 <li>
-<code>class_diffs()</code> beyond the one genuine-class-mismatch
-case covered in <code>test-compare_values.R</code>.</li>
-</ul>
+<code>class_diffs()</code> beyond the one genuine-class-mismatch case covered in <code>test-compare_values.R</code>.</li>
+</ul></section><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script></main>
 </div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
-    </nav></aside>
-</div>
-
 
 
     <footer><div class="pkgdown-footer-left">
